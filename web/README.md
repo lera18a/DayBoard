@@ -22,9 +22,12 @@ flutter pub get
 ## 3. Запустите проект
 
 ```bash
-flutter run -d chrome \
+flutter run -d chrome --web-port=8080 \
   --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
 ```
+
+`--dart-define` читается при запуске или сборке. Если вы открываете готовый
+`build/web`, пересоберите его с ключами.
 
 ## 4. Соберите веб-версию
 
@@ -32,6 +35,8 @@ flutter run -d chrome \
 flutter build web \
   --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
 ```
+
+Для Vedika используйте порт 8080: CORS Vedika принимает не все локальные порты.
 
 Ключ не коммитится в репозиторий. В браузере он виден в запросах — для
 тестового приложения это ожидаемо.
@@ -44,7 +49,7 @@ flutter build web \
 4. Запустите проект с ключом:
 
 ```bash
-flutter run -d chrome \
+flutter run -d chrome --web-port=8080 \
   --dart-define=CURRENTS_API_KEY=КЛЮЧ_НОВОСТЕЙ \
   --dart-define=VEDIKA_API_KEY=КЛЮЧ_ГОРОСКОПА
 ```

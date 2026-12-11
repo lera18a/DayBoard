@@ -216,6 +216,16 @@ class _HoroscopeSection extends StatelessWidget {
                 ),
               ),
             ],
+            if (horoscope.failure is NetworkFailure) ...<Widget>[
+              const SizedBox(height: 8),
+              Text(
+                l10n.horoscopeCorsHint,
+                key: const Key('horoscope-cors-hint'),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.muted,
+                ),
+              ),
+            ],
           ],
         ),
       );

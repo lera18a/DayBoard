@@ -156,6 +156,8 @@
   "newsSetupBody": "Add CURRENTS_API_KEY with --dart-define and run the app again. Step-by-step instructions are in README.md.",
   "newsSetupCommand": "flutter run -d chrome --dart-define=CURRENTS_API_KEY=your_key",
   "newsSetupReadme": "Open README",
+  "newsSetupBuildNote": "Keys are read at build time. If you open an existing build/web, rebuild it with --dart-define.",
+  "horoscopeCorsHint": "If the key is set, run the web app on port 8080 (--web-port=8080) or allow this origin in Vedika. Vedika CORS does not accept every local port.",
   "timeJustNow": "just now",
   "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
   "@timeMinutesAgo": {

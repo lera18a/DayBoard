@@ -826,6 +826,18 @@ abstract class AppLocalizations {
   /// **'Open README'**
   String get newsSetupReadme;
 
+  /// No description provided for @newsSetupBuildNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys are read at build time. If you open an existing build/web, rebuild it with --dart-define.'**
+  String get newsSetupBuildNote;
+
+  /// No description provided for @horoscopeCorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the key is set, run the web app on port 8080 (--web-port=8080) or allow this origin in Vedika. Vedika CORS does not accept every local port.'**
+  String get horoscopeCorsHint;
+
   /// No description provided for @timeJustNow.
   ///
   /// In en, this message translates to:

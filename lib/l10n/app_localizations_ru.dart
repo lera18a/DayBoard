@@ -410,6 +410,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newsSetupReadme => 'Открыть README';
 
   @override
+  String get newsSetupBuildNote =>
+      'Ключи читаются при сборке. Если вы открываете готовый build/web, пересоберите его с --dart-define.';
+
+  @override
+  String get horoscopeCorsHint =>
+      'Если ключ указан, запустите веб-приложение на порту 8080 (--web-port=8080) или добавьте этот origin в Vedika. CORS Vedika принимает не все локальные порты.';
+
+  @override
   String get timeJustNow => 'только что';
 
   @override
@@ -749,112 +757,112 @@ class AppLocalizationsRu extends AppLocalizations {
       'Завершённость, целостность и широкий взгляд.';
 
   @override
-  String get tarotRankAceName => 'Ace';
+  String get tarotRankAceName => 'Туз';
 
   @override
-  String get tarotRankAceMeaning => 'a new beginning';
+  String get tarotRankAceMeaning => 'новое начало';
 
   @override
-  String get tarotRankTwoName => 'Two';
+  String get tarotRankTwoName => 'Двойка';
 
   @override
-  String get tarotRankTwoMeaning => 'a choice or balance';
+  String get tarotRankTwoMeaning => 'выбор и баланс';
 
   @override
-  String get tarotRankThreeName => 'Three';
+  String get tarotRankThreeName => 'Тройка';
 
   @override
-  String get tarotRankThreeMeaning => 'growth and first results';
+  String get tarotRankThreeMeaning => 'рост и первые результаты';
 
   @override
-  String get tarotRankFourName => 'Four';
+  String get tarotRankFourName => 'Четвёрка';
 
   @override
-  String get tarotRankFourMeaning => 'stability and a pause';
+  String get tarotRankFourMeaning => 'стабильность и пауза';
 
   @override
-  String get tarotRankFiveName => 'Five';
+  String get tarotRankFiveName => 'Пятёрка';
 
   @override
-  String get tarotRankFiveMeaning => 'conflict and change';
+  String get tarotRankFiveMeaning => 'конфликт и перемены';
 
   @override
-  String get tarotRankSixName => 'Six';
+  String get tarotRankSixName => 'Шестёрка';
 
   @override
-  String get tarotRankSixMeaning => 'harmony and movement';
+  String get tarotRankSixMeaning => 'гармония и движение';
 
   @override
-  String get tarotRankSevenName => 'Seven';
+  String get tarotRankSevenName => 'Семёрка';
 
   @override
-  String get tarotRankSevenMeaning => 'a test and assessment';
+  String get tarotRankSevenMeaning => 'испытание и оценка';
 
   @override
-  String get tarotRankEightName => 'Eight';
+  String get tarotRankEightName => 'Восьмёрка';
 
   @override
-  String get tarotRankEightMeaning => 'movement and speed';
+  String get tarotRankEightMeaning => 'движение и скорость';
 
   @override
-  String get tarotRankNineName => 'Nine';
+  String get tarotRankNineName => 'Девятка';
 
   @override
-  String get tarotRankNineMeaning => 'near completion';
+  String get tarotRankNineMeaning => 'близость к завершению';
 
   @override
-  String get tarotRankTenName => 'Ten';
+  String get tarotRankTenName => 'Десятка';
 
   @override
-  String get tarotRankTenMeaning => 'the end of a cycle';
+  String get tarotRankTenMeaning => 'завершение цикла';
 
   @override
-  String get tarotRankPageName => 'Page';
+  String get tarotRankPageName => 'Паж';
 
   @override
-  String get tarotRankPageMeaning => 'curiosity and a first step';
+  String get tarotRankPageMeaning => 'любопытство и первый шаг';
 
   @override
-  String get tarotRankKnightName => 'Knight';
+  String get tarotRankKnightName => 'Рыцарь';
 
   @override
-  String get tarotRankKnightMeaning => 'action and pursuit';
+  String get tarotRankKnightMeaning => 'действие и стремление';
 
   @override
-  String get tarotRankQueenName => 'Queen';
+  String get tarotRankQueenName => 'Королева';
 
   @override
-  String get tarotRankQueenMeaning => 'care and maturity';
+  String get tarotRankQueenMeaning => 'забота и зрелость';
 
   @override
-  String get tarotRankKingName => 'King';
+  String get tarotRankKingName => 'Король';
 
   @override
-  String get tarotRankKingMeaning => 'mastery and control';
+  String get tarotRankKingMeaning => 'мастерство и контроль';
 
   @override
-  String get tarotSuitWandsName => 'Wands';
+  String get tarotSuitWandsName => 'Жезлов';
 
   @override
-  String get tarotSuitWandsTheme => 'energy, will and action';
+  String get tarotSuitWandsTheme => 'энергии, воли и действий';
 
   @override
-  String get tarotSuitCupsName => 'Cups';
+  String get tarotSuitCupsName => 'Кубков';
 
   @override
-  String get tarotSuitCupsTheme => 'feelings, relationships and inspiration';
+  String get tarotSuitCupsTheme => 'чувств, отношений и вдохновения';
 
   @override
-  String get tarotSuitSwordsName => 'Swords';
+  String get tarotSuitSwordsName => 'Мечей';
 
   @override
-  String get tarotSuitSwordsTheme => 'thoughts, decisions and conflict';
+  String get tarotSuitSwordsTheme => 'мыслей, решений и конфликтов';
 
   @override
-  String get tarotSuitPentaclesName => 'Pentacles';
+  String get tarotSuitPentaclesName => 'Пентаклей';
 
   @override
-  String get tarotSuitPentaclesTheme => 'money, work and the material world';
+  String get tarotSuitPentaclesTheme => 'денег, работы и материального мира';
 
   @override
   String get affirmation0 =>

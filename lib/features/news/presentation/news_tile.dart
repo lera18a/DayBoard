@@ -393,6 +393,13 @@ class _SetupState extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.newsSetupBuildNote,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.muted,
+            ),
+          ),
           const SizedBox(height: 12),
           FilledButton.tonalIcon(
             key: const Key('news-readme-button'),

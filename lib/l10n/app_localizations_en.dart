@@ -409,6 +409,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newsSetupReadme => 'Open README';
 
   @override
+  String get newsSetupBuildNote =>
+      'Keys are read at build time. If you open an existing build/web, rebuild it with --dart-define.';
+
+  @override
+  String get horoscopeCorsHint =>
+      'If the key is set, run the web app on port 8080 (--web-port=8080) or allow this origin in Vedika. Vedika CORS does not accept every local port.';
+
+  @override
   String get timeJustNow => 'just now';
 
   @override

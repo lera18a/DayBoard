@@ -1,6 +1,7 @@
 import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
+import 'package:day_board/features/entertainment/domain/entertainment_snapshot.dart';
 import 'package:day_board/features/entertainment/domain/horoscope.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -153,6 +154,29 @@ void main() {
     expect(find.text('Установка дня'), findsOneWidget);
     expect(find.text('Таро'), findsOneWidget);
     expect(find.text('Кубик'), findsOneWidget);
+  });
+
+  testWidgets('localizes minor arcana names and meanings', (tester) async {
+    final repository = FakeEntertainmentRepository(
+      snapshot: EntertainmentSnapshot(
+        tarot: TarotDraw(
+          date: DateOnly(2026, 12, 11),
+          cardId: 'minor-wands-ten',
+          drawnAt: DateTime.utc(2026, 12, 11, 10),
+        ),
+      ),
+    );
+    await pumpEntertainment(
+      tester,
+      repository: repository,
+      locale: const Locale('ru'),
+    );
+
+    expect(find.text('Десятка Жезлов'), findsOneWidget);
+    expect(
+      find.textContaining('завершение цикла'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('does not overflow at narrow and wide sizes', (tester) async {
