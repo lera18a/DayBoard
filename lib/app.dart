@@ -1,5 +1,7 @@
 import 'package:day_board/core/di/dependency_injector.dart';
+import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
+import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_gate.dart';
 import 'package:day_board/l10n/app_localizations.dart';
@@ -18,11 +20,29 @@ class DayBoardApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ProfileBloc>(
-      create: (_) => ProfileBloc(
-        repository: dependencies.profileRepository,
-        clock: dependencies.clock,
-      )..add(const ProfileStarted()),
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<DaySelectionCubit>(
+          create: (_) => DaySelectionCubit(
+            repository: dependencies.selectedDayRepository,
+            clock: dependencies.clock,
+          )..load(),
+        ),
+        BlocProvider<CalendarBloc>(
+          create: (context) => CalendarBloc(
+            repository: dependencies.calendarRepository,
+            idGenerator: dependencies.idGenerator,
+            daySelectionCubit: context.read<DaySelectionCubit>(),
+            clock: dependencies.clock,
+          )..add(const CalendarStarted()),
+        ),
+        BlocProvider<ProfileBloc>(
+          create: (_) => ProfileBloc(
+            repository: dependencies.profileRepository,
+            clock: dependencies.clock,
+          )..add(const ProfileStarted()),
+        ),
+      ],
       child: MaterialApp(
         title: 'Day Board',
         debugShowCheckedModeBanner: false,

@@ -460,6 +460,186 @@ abstract class AppLocalizations {
   /// **'Gaming'**
   String get interestGaming;
 
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarEventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events of the day'**
+  String get calendarEventsTitle;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events for this day'**
+  String get calendarNoEvents;
+
+  /// No description provided for @calendarAddEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add event'**
+  String get calendarAddEvent;
+
+  /// No description provided for @calendarNewEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get calendarNewEvent;
+
+  /// No description provided for @calendarEditEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get calendarEditEvent;
+
+  /// No description provided for @calendarEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get calendarEventTitle;
+
+  /// No description provided for @calendarEventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get calendarEventDate;
+
+  /// No description provided for @calendarEventTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an event title.'**
+  String get calendarEventTitleRequired;
+
+  /// No description provided for @calendarEventTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must be 120 characters or fewer.'**
+  String get calendarEventTitleTooLong;
+
+  /// No description provided for @calendarDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get calendarDescription;
+
+  /// No description provided for @calendarDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get calendarDescriptionHint;
+
+  /// No description provided for @calendarDescriptionTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Description must be 500 characters or fewer.'**
+  String get calendarDescriptionTooLong;
+
+  /// No description provided for @calendarAllDay.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get calendarAllDay;
+
+  /// No description provided for @calendarStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get calendarStartTime;
+
+  /// No description provided for @calendarEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get calendarEndTime;
+
+  /// No description provided for @calendarNoEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'No end time'**
+  String get calendarNoEndTime;
+
+  /// No description provided for @calendarEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be later than start time.'**
+  String get calendarEndBeforeStart;
+
+  /// No description provided for @calendarEndWithoutStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a start time first.'**
+  String get calendarEndWithoutStart;
+
+  /// No description provided for @calendarColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get calendarColor;
+
+  /// No description provided for @calendarDeleteEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event'**
+  String get calendarDeleteEvent;
+
+  /// No description provided for @calendarDeleteEventConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this event? This cannot be undone.'**
+  String get calendarDeleteEventConfirm;
+
+  /// No description provided for @eventColorPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get eventColorPurple;
+
+  /// No description provided for @eventColorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get eventColorPink;
+
+  /// No description provided for @eventColorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get eventColorBlue;
+
+  /// No description provided for @eventColorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get eventColorGreen;
+
+  /// No description provided for @eventColorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get eventColorOrange;
+
   /// No description provided for @failureNetwork.
   ///
   /// In en, this message translates to:

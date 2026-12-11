@@ -1,7 +1,12 @@
 import 'package:day_board/core/config/app_config.dart';
+import 'package:day_board/core/shared/day_selection/local_selected_day_repository.dart';
+import 'package:day_board/core/shared/day_selection/selected_day_repository.dart';
 import 'package:day_board/core/storage/shared_preferences_store.dart';
 import 'package:day_board/core/storage/versioned_document.dart';
 import 'package:day_board/core/utils/clock.dart';
+import 'package:day_board/core/utils/id_generator.dart';
+import 'package:day_board/features/calendar/data/local_calendar_repository.dart';
+import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/profile/data/local_profile_repository.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
 
@@ -11,22 +16,32 @@ final class DependencyInjector {
     required this.config,
     required this.clock,
     required this.documents,
+    required this.idGenerator,
     required this.profileRepository,
+    required this.calendarRepository,
+    required this.selectedDayRepository,
   });
 
   final AppConfig config;
   final Clock clock;
   final VersionedDocumentStore documents;
+  final IdGenerator idGenerator;
   final ProfileRepository profileRepository;
+  final CalendarRepository calendarRepository;
+  final SelectedDayRepository selectedDayRepository;
 
   static Future<DependencyInjector> create() async {
     final store = await SharedPreferencesKeyValueStore.create();
     final documents = VersionedDocumentStore(store);
+    const clock = SystemClock();
     return DependencyInjector._(
       config: AppConfig.fromEnvironment(),
-      clock: const SystemClock(),
+      clock: clock,
       documents: documents,
+      idGenerator: TimestampIdGenerator(clock: clock),
       profileRepository: LocalProfileRepository(documents),
+      calendarRepository: LocalCalendarRepository(documents),
+      selectedDayRepository: LocalSelectedDayRepository(documents),
     );
   }
 }

@@ -207,6 +207,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestGaming => 'Gaming';
 
   @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarEventsTitle => 'Events of the day';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarNoEvents => 'No events for this day';
+
+  @override
+  String get calendarAddEvent => 'Add event';
+
+  @override
+  String get calendarNewEvent => 'New event';
+
+  @override
+  String get calendarEditEvent => 'Edit event';
+
+  @override
+  String get calendarEventTitle => 'Title';
+
+  @override
+  String get calendarEventDate => 'Date';
+
+  @override
+  String get calendarEventTitleRequired => 'Enter an event title.';
+
+  @override
+  String get calendarEventTitleTooLong =>
+      'Title must be 120 characters or fewer.';
+
+  @override
+  String get calendarDescription => 'Description';
+
+  @override
+  String get calendarDescriptionHint => 'Optional details';
+
+  @override
+  String get calendarDescriptionTooLong =>
+      'Description must be 500 characters or fewer.';
+
+  @override
+  String get calendarAllDay => 'All day';
+
+  @override
+  String get calendarStartTime => 'Start';
+
+  @override
+  String get calendarEndTime => 'End';
+
+  @override
+  String get calendarNoEndTime => 'No end time';
+
+  @override
+  String get calendarEndBeforeStart =>
+      'End time must be later than start time.';
+
+  @override
+  String get calendarEndWithoutStart => 'Choose a start time first.';
+
+  @override
+  String get calendarColor => 'Colour';
+
+  @override
+  String get calendarDeleteEvent => 'Delete event';
+
+  @override
+  String get calendarDeleteEventConfirm =>
+      'Delete this event? This cannot be undone.';
+
+  @override
+  String get eventColorPurple => 'Purple';
+
+  @override
+  String get eventColorPink => 'Pink';
+
+  @override
+  String get eventColorBlue => 'Blue';
+
+  @override
+  String get eventColorGreen => 'Green';
+
+  @override
+  String get eventColorOrange => 'Orange';
+
+  @override
   String get failureNetwork =>
       'No connection to the server. Check your network and try again.';
 

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Defines the calendar tile: a selected date shared with habits and entertainment,
-month navigation with event markers, and creation, editing and deletion of
-single events with a day agenda.
+Defines the calendar: a selected date shared with other tiles, a month grid with
+event markers and Monday-first weeks, event creation, editing and deletion with
+all-day or timed values, and a separate events-of-the-day tile.
 
 ## ADDED Requirements
 
@@ -24,10 +24,16 @@ tiles immediately.
 - **WHEN** the user reloads the page after selecting a date
 - **THEN** the same date remains selected
 
-### Requirement: Month navigation
+### Requirement: Month grid and Monday-first weeks
 
-The calendar SHALL show a month grid, SHALL mark days that have events, and
-SHALL allow moving to the previous and next month and back to today.
+The calendar SHALL show a month grid whose weeks start on Monday, SHALL mark
+days that have events, and SHALL allow moving to the previous month, the next
+month and back to today.
+
+#### Scenario: Week starts on Monday
+
+- **WHEN** a month grid is rendered
+- **THEN** the first weekday column is Monday and the last is Sunday
 
 #### Scenario: Event markers
 
@@ -37,28 +43,44 @@ SHALL allow moving to the previous and next month and back to today.
 #### Scenario: Navigate months
 
 - **WHEN** the user moves to the next month
-- **THEN** the grid shows the next month with its own event markers and the title updates
+- **THEN** the grid shows the next month with its own event markers, the title updates and the selected date becomes the first day of that month
 
 #### Scenario: Return to today
 
 - **WHEN** the user activates the today control
 - **THEN** the calendar selects today's date and shows the current month
 
-### Requirement: Create event
+### Requirement: Event fields and colours
 
-The application SHALL let the user create an event with a required title, the
-selected date, optional start and end time, optional description and a color,
-and SHALL persist it.
-
-#### Scenario: Create timed event
-
-- **WHEN** the user saves an event titled «Встреча» on 5 December from 10:00 to 11:00
-- **THEN** the event appears in the day agenda at the correct time and survives a reload
+An event SHALL have a required title, the selected date, a five-colour preset,
+an optional description, and either an all-day flag or a start time with an
+optional end time.
 
 #### Scenario: Create all-day event
 
-- **WHEN** the user saves an event with no start or end time
-- **THEN** the event is shown as an all-day event in the day agenda
+- **WHEN** the user saves an event with «Весь день» enabled
+- **THEN** the event is stored with no start or end time and shown as an all-day event
+
+#### Scenario: Create timed event
+
+- **WHEN** the user saves an event on 5 December with start 10:00 and end 11:00
+- **THEN** the event appears in the events-of-the-day tile as 10:00–11:00 and survives a reload
+
+#### Scenario: Create event with start only
+
+- **WHEN** the user saves an event with start 15:00 and no end time
+- **THEN** the event is shown as 15:00 without an end
+
+#### Scenario: Five preset colours
+
+- **WHEN** the user opens the colour control
+- **THEN** exactly five preset colours are available and the chosen one is stored with the event
+
+### Requirement: Event validation
+
+The application SHALL reject an event with an empty title, a title longer than
+120 characters, a description longer than 500 characters, an end time without a
+start time, or an end time that is not later than the start time.
 
 #### Scenario: Missing title
 
@@ -70,45 +92,56 @@ and SHALL persist it.
 - **WHEN** the user sets the end time earlier than the start time
 - **THEN** the application rejects the save with a localized time-order message
 
+#### Scenario: End without start
+
+- **WHEN** no start time is selected
+- **THEN** the end-time control is disabled and the event cannot be saved with an end time only
+
+#### Scenario: Same-day only
+
+- **WHEN** the user picks the latest allowed time
+- **THEN** no event can cross midnight because the end time must remain on the same date
+
 ### Requirement: Edit event
 
 The application SHALL allow editing every event field and SHALL show the
-updated values in the agenda and markers without a reload.
+updated values in the events-of-the-day tile and month markers without a
+reload.
 
 #### Scenario: Change event time
 
 - **WHEN** the user changes an existing event from 10:00 to 15:00
-- **THEN** the agenda reorders the event and keeps the change after a reload
+- **THEN** the list reorders the event and keeps the change after a reload
 
 ### Requirement: Delete event
 
 The application SHALL ask for confirmation before deleting an event and SHALL
-remove it from the agenda and markers after confirmation.
+remove it from the list and markers after confirmation.
 
 #### Scenario: Confirmed deletion
 
 - **WHEN** the user confirms deletion of an event
-- **THEN** the event disappears from the day agenda and the month marker updates when it was the only event that day
+- **THEN** the event disappears from the events-of-the-day tile and the month marker updates when it was the only event that day
 
 #### Scenario: Cancelled deletion
 
 - **WHEN** the user cancels deletion
 - **THEN** the event remains unchanged
 
-### Requirement: Day agenda
+### Requirement: Events-of-the-day tile
 
-The calendar SHALL show the selected day's events as an agenda ordered with
-all-day events first and timed events by start time.
+The dashboard SHALL show the selected day's events in a separate tile from the
+month grid, ordered with all-day events first and timed events by start time.
 
 #### Scenario: Ordering
 
 - **WHEN** 5 December has an all-day event, a 15:00 event and a 09:00 event
-- **THEN** the agenda shows the all-day event first, then 09:00, then 15:00
+- **THEN** the tile shows the all-day event first, then 09:00, then 15:00
 
 #### Scenario: Empty day
 
 - **WHEN** the selected day has no events
-- **THEN** the agenda shows an empty state with a control to create an event
+- **THEN** the tile shows an empty state with a control to create an event
 
 ### Requirement: Local calendar dates
 

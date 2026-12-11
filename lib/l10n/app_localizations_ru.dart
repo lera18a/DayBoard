@@ -209,6 +209,97 @@ class AppLocalizationsRu extends AppLocalizations {
   String get interestGaming => 'Игры';
 
   @override
+  String get calendarTitle => 'Календарь';
+
+  @override
+  String get calendarEventsTitle => 'События дня';
+
+  @override
+  String get calendarToday => 'Сегодня';
+
+  @override
+  String get calendarPreviousMonth => 'Предыдущий месяц';
+
+  @override
+  String get calendarNextMonth => 'Следующий месяц';
+
+  @override
+  String get calendarNoEvents => 'На этот день событий нет';
+
+  @override
+  String get calendarAddEvent => 'Добавить событие';
+
+  @override
+  String get calendarNewEvent => 'Новое событие';
+
+  @override
+  String get calendarEditEvent => 'Редактировать событие';
+
+  @override
+  String get calendarEventTitle => 'Название';
+
+  @override
+  String get calendarEventDate => 'Дата';
+
+  @override
+  String get calendarEventTitleRequired => 'Укажите название события.';
+
+  @override
+  String get calendarEventTitleTooLong => 'Название не длиннее 120 символов.';
+
+  @override
+  String get calendarDescription => 'Описание';
+
+  @override
+  String get calendarDescriptionHint => 'Необязательные детали';
+
+  @override
+  String get calendarDescriptionTooLong => 'Описание не длиннее 500 символов.';
+
+  @override
+  String get calendarAllDay => 'Весь день';
+
+  @override
+  String get calendarStartTime => 'Начало';
+
+  @override
+  String get calendarEndTime => 'Окончание';
+
+  @override
+  String get calendarNoEndTime => 'Без окончания';
+
+  @override
+  String get calendarEndBeforeStart => 'Окончание должно быть позже начала.';
+
+  @override
+  String get calendarEndWithoutStart => 'Сначала выберите начало.';
+
+  @override
+  String get calendarColor => 'Цвет';
+
+  @override
+  String get calendarDeleteEvent => 'Удалить событие';
+
+  @override
+  String get calendarDeleteEventConfirm =>
+      'Удалить это событие? Действие нельзя отменить.';
+
+  @override
+  String get eventColorPurple => 'Фиолетовый';
+
+  @override
+  String get eventColorPink => 'Розовый';
+
+  @override
+  String get eventColorBlue => 'Синий';
+
+  @override
+  String get eventColorGreen => 'Зелёный';
+
+  @override
+  String get eventColorOrange => 'Оранжевый';
+
+  @override
   String get failureNetwork =>
       'Нет соединения с сервером. Проверьте сеть и попробуйте снова.';
 

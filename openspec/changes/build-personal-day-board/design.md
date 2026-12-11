@@ -112,6 +112,30 @@ Rejected to stay consistent with the project's bloc rule.
 - Dates are formatted with `intl` after `initializeDateFormatting()` runs during
   bootstrap, so Russian month names work in the web build.
 
+### Calendar and day selection
+
+- The month grid and the events-of-the-day list are separate tiles. Both read
+  the same `DaySelectionCubit`; the calendar writes selection, the events tile
+  and later habits/entertainment react to it.
+- Weeks start on Monday. A month change selects the first day of the new month;
+  the today control returns to today and the current month.
+- `CalendarEvent` stores `id`, `title`, `date`, `color`, `description`,
+  `startMinutes?` and `endMinutes?`. All-day events have both times null.
+  Timed events require a start; the end is optional but must be later. Events
+  never cross midnight.
+- Five preset colours are stored by enum id and mapped to theme colours in the
+  UI.
+- Events are persisted as one versioned document through `readAll` / `saveAll`
+  to avoid read-modify-write races. Month filtering and ordering are pure
+  functions.
+- IDs come from an injected generator based on `Clock` plus a counter, so tests
+  are deterministic and IDs never collide within a session.
+- The event form is a bottom sheet with a date picker, all-day switch, start and
+  optional end time pickers, description and colour swatches. Delete is guarded
+  by a confirmation.
+- The selected day is persisted separately and restored during bootstrap; an
+  unreadable stored value falls back to today.
+
 ### Persistence: versioned JSON in shared_preferences
 
 - `KeyValueStore` interface with a `SharedPreferences` implementation. Web

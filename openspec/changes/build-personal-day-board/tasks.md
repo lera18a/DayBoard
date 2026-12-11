@@ -20,12 +20,14 @@
 
 ## 3. Calendar and events
 
-- [ ] 3.1 Implement the `Event` domain (title, date, optional start/end minutes, description, color) and validation (required title, end after start); verify unit tests for all validation rules.
-- [ ] 3.2 Implement versioned event persistence and a calendar repository with create, update, delete and query-by-month; verify unit tests for persistence and month filtering.
-- [ ] 3.3 Implement `CalendarBloc` with month navigation, today selection, day selection and event CRUD; verify bloc tests for month change, selection, create, edit and delete.
-- [ ] 3.4 Build the month grid with selected-day and today states, event markers and previous/next/today controls; verify widget tests at 360, 900 and 1440 px and a no-overflow check.
-- [ ] 3.5 Build the event create/edit sheet, delete confirmation, day agenda ordering (all-day first) and empty state; verify widget tests for title validation, time-order validation, ordering and confirmed/cancelled deletion.
-- [ ] 3.6 Connect calendar selection to the shared `DaySelectionCubit` and persist the selected date; verify a widget test that changes the day, recreates the app and restores the same day and agenda.
+- [x] 3.1 Implement the calendar domain: `CalendarEvent`, five-value `EventColor`, month value object, title/description/time validation, all-day rule, ordering and month filtering; verify unit tests for every validation rule, all-day and start-only events, ordering and month boundaries.
+- [x] 3.2 Implement the deterministic ID generator and the selected-day repository/cubit with persisted `DateOnly`; verify unit/bloc tests for unique ids, saved-date restore, invalid saved value fallback and selection persistence.
+- [x] 3.3 Implement the versioned calendar repository with `readAll` / `saveAll`; verify round-trip, corrupt document, unknown colour and save-failure unit tests.
+- [x] 3.4 Implement `CalendarBloc` with load, retry, month navigation (first day selected), today, shared day selection, create, update, delete and save failures; verify bloc tests for every transition and for persistence across a recreated bloc.
+- [x] 3.5 Build the month grid tile with Monday-first weeks, month title, previous/next/today controls, today and selected states, other-month days and event markers; verify widget tests at 360, 900 and 1440 px and a no-overflow check.
+- [x] 3.6 Build the separate events-of-the-day tile with the selected date, sorted list, all-day and start-only labels, edit-on-tap and empty state; verify widget tests for ordering, empty state and date switching.
+- [x] 3.7 Build the event form bottom sheet with title, date, all-day switch, required start, optional end, description and five colour swatches; verify widget tests for required title, long values, end-before-start, end-without-start and all-day time clearing.
+- [x] 3.8 Add delete confirmation, wire both calendar tiles into the temporary dashboard and verify a reload restores events and the selected day; verify widget tests for confirmed/cancelled deletion, ru/en labels and app recreation with the same store.
 
 ## 4. Habits
 
