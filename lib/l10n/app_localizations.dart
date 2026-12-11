@@ -835,8 +835,14 @@ abstract class AppLocalizations {
   /// No description provided for @horoscopeCorsHint.
   ///
   /// In en, this message translates to:
-  /// **'If the key is set, run the web app on port 8080 (--web-port=8080) or allow this origin in Vedika. Vedika CORS does not accept every local port.'**
+  /// **'If the key is set, run the web app on port 5173 (--web-port=5173) or allow this origin in Vedika. Vedika CORS does not accept every local port.'**
   String get horoscopeCorsHint;
+
+  /// No description provided for @horoscopeBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vedika has no active trial or balance. Check Billing in the Vedika dashboard, activate the 14-day trial or add funds.'**
+  String get horoscopeBalanceHint;
 
   /// No description provided for @timeJustNow.
   ///

@@ -157,7 +157,8 @@
   "newsSetupCommand": "flutter run -d chrome --dart-define=CURRENTS_API_KEY=your_key",
   "newsSetupReadme": "Open README",
   "newsSetupBuildNote": "Keys are read at build time. If you open an existing build/web, rebuild it with --dart-define.",
-  "horoscopeCorsHint": "If the key is set, run the web app on port 8080 (--web-port=8080) or allow this origin in Vedika. Vedika CORS does not accept every local port.",
+  "horoscopeCorsHint": "If the key is set, run the web app on port 5173 (--web-port=5173) or allow this origin in Vedika. Vedika CORS does not accept every local port.",
+  "horoscopeBalanceHint": "Vedika has no active trial or balance. Check Billing in the Vedika dashboard, activate the 14-day trial or add funds.",
   "timeJustNow": "just now",
   "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
   "@timeMinutesAgo": {

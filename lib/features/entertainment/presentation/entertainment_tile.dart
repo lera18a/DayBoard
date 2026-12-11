@@ -226,6 +226,16 @@ class _HoroscopeSection extends StatelessWidget {
                 ),
               ),
             ],
+            if (horoscope.failure is PaymentRequiredFailure) ...<Widget>[
+              const SizedBox(height: 8),
+              Text(
+                l10n.horoscopeBalanceHint,
+                key: const Key('horoscope-balance-hint'),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.muted,
+                ),
+              ),
+            ],
           ],
         ),
       );

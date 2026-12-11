@@ -19,6 +19,7 @@
 - Flutter 3.50+ (Dart 3.14+)
 - Chrome для веб-запуска
 - Ключ Currents API (бесплатный тариф)
+- Ключ Vedika (14-дневный trial или платный баланс)
 
 ## Быстрый старт
 
@@ -37,29 +38,47 @@ flutter pub get
 5. Скопируйте **API key**.
 
 
-### 3. Запустите приложение с ключом
+### 3. Создайте `keys.json`
 
-```bash
-flutter run -d chrome --web-port=8080 \
-  --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+В корне проекта уже лежит `keys.json` с пустыми значениями. Вставьте ключи:
+
+```json
+{
+  "CURRENTS_API_KEY": "вставьте_ключ_Currents",
+  "VEDIKA_API_KEY": "вставьте_ключ_Vedika"
+}
 ```
 
-Ключ передаётся только через `--dart-define` и не хранится в репозитории.
+`keys.json` добавлен в `.gitignore` и не попадёт в репозиторий. Если файла нет,
+создайте его вручную с этим содержимым.
 
-`--dart-define` читается при запуске или сборке. Если вы открываете уже
-готовый `build/web`, пересоберите его с ключами — старый бандл новые ключи не
-увидит.
-
-### 4. Соберите веб-версию
+### 4. Запустите приложение
 
 ```bash
-flutter build web \
-  --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+flutter run -d chrome --web-port=5173 \
+  --dart-define-from-file=keys.json
+```
+
+Ключи читаются при запуске/сборке. Если вы открываете готовый `build/web`,
+пересоберите его с ключами — старый бандл новые ключи не увидит.
+
+Эквивалент без файла:
+
+```bash
+flutter run -d chrome --web-port=5173 \
+  --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ \
+  --dart-define=VEDIKA_API_KEY=ВАШ_КЛЮЧ
+```
+
+### 5. Соберите веб-версию
+
+```bash
+flutter build web --dart-define-from-file=keys.json
 ```
 
 Готовая сборка — в `build/web`.
 
-Для Vedika запускайте web на **порту 8080**. CORS Vedika принимает не все
+Для Vedika запускайте web на **порту 5173**. CORS Vedika принимает не все
 локальные порты; при другом порту гороскоп покажет сетевую ошибку.
 
 ## Другие ключи
@@ -67,7 +86,7 @@ flutter build web \
 Если в проекте появляется ещё один API, используется тот же шаблон:
 
 ```bash
-flutter run -d chrome --web-port=8080 \
+flutter run -d chrome --web-port=5173 \
   --dart-define=CURRENTS_API_KEY=КЛЮЧ_НОВОСТЕЙ \
   --dart-define=VEDIKA_API_KEY=КЛЮЧ_ГОРОСКОПА
 ```
@@ -78,6 +97,9 @@ flutter run -d chrome --web-port=8080 \
 
 Без ключа Vedika гороскоп показывает состояние настройки, а Таро, кубик и
 установка продолжают работать.
+
+**402 от Vedika** — trial не активирован или на балансе нет средств. Откройте
+Dashboard → Billing, активируйте 14-дневный trial или пополните баланс.
 
 ## Почему новости могут не появиться
 
@@ -90,7 +112,9 @@ flutter run -d chrome --web-port=8080 \
   `flutter run` или при `flutter build web`; готовый старый билд нужно
   пересобрать.
 - **Гороскоп: «Нет соединения»** — проверьте `VEDIKA_API_KEY` и запуск на
-  порту 8080; при другом origin Vedika может блокировать CORS.
+  порту 5173; при другом origin Vedika может блокировать CORS.
+- **Гороскоп: 402** — у Vedika не активирован trial или пустой баланс;
+  проверьте Billing в Dashboard.
 
 ## Проверки
 
