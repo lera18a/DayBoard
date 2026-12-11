@@ -40,12 +40,13 @@
 
 ## 5. News
 
-- [ ] 5.1 Implement the Currents API client and article DTO mapping: two-request strategy (interest categories + baseline), merge and dedupe by id and URL; verify unit tests with a fake HTTP adapter for success, partial failure, 401, 429, 5xx and empty list.
-- [ ] 5.2 Implement the locale-keyed news cache with fetch timestamp and cached-feed fallback; verify unit tests for separate ru/en caches, round-trip, expiry metadata and corrupt cache recovery.
-- [ ] 5.3 Implement `NewsBloc` with cache-first load, manual refresh, loading/empty/error states, quota and invalid-key messages; verify bloc tests for every state and for exactly one request per refresh per source.
-- [ ] 5.4 Build the news tile cards with title, source, publication time, description when present and an external link opened with `noopener`; verify widget tests for complete and partially filled articles.
-- [ ] 5.5 Build skeleton, empty, unavailable, quota, invalid-key and cached-feed states with retry; verify widget tests for each state and for the cache timestamp notice.
-- [ ] 5.6 Verify locale switching requests the other language and shows its own cache; verify a widget/bloc test that switches ru → en → ru.
+- [x] 5.1 Implement the Currents API client with language, page size 20, optional categories, bearer auth, DTO parsing, source fallback, UTC publication dates and malformed-article skipping; verify unit tests for successful parsing, null fields, categories, missing id, unsafe URLs, missing key and transport errors.
+- [x] 5.2 Implement the locale-keyed news cache with versioned documents and corrupt-cache recovery; verify round-trip, separate ru/en caches and corrupt-document tests.
+- [x] 5.3 Implement the news repository with baseline plus optional category requests, merge, dedupe by id/URL, sorting and partial-failure results; verify repository tests for one/two requests, dedupe, partial success and total failure.
+- [x] 5.4 Implement `NewsBloc` with cache-first loading, 15-minute TTL, background refresh, manual refresh, locale switching, category updates, no-key setup and source failures that keep cached articles; verify bloc tests for every state and transition.
+- [x] 5.5 Build article cards with image fallback, source, relative time plus absolute tooltip, five-second-safe external links through `LinkLauncher`, and open-in-new-tab behavior; verify widget tests for card content, link opening and missing images.
+- [x] 5.6 Build the fixed-height 560 px inner scroll list with a floating scroll-down arrow that hides at the end; verify widget tests for the arrow, scrolling and long feeds.
+- [x] 5.7 Build loading, empty, error, quota, cached-feed, partial, and missing-key setup states with the run command and a README action; verify widget tests for each state, the README link, ru/en labels, and responsive layout at 360/900/1440 px.
 
 ## 6. Personalization
 

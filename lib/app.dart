@@ -3,6 +3,7 @@ import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
 import 'package:day_board/features/habits/presentation/habits_bloc.dart';
+import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_gate.dart';
 import 'package:day_board/l10n/app_localizations.dart';
@@ -44,6 +45,14 @@ class DayBoardApp extends StatelessWidget {
             daySelectionCubit: context.read<DaySelectionCubit>(),
             clock: dependencies.clock,
           )..add(const HabitsStarted()),
+        ),
+        BlocProvider<NewsBloc>(
+          create: (_) => NewsBloc(
+            repository: dependencies.newsRepository,
+            config: dependencies.config,
+            clock: dependencies.clock,
+            initialLocale: (locale ?? const Locale('ru')).languageCode,
+          )..add(const NewsStarted()),
         ),
         BlocProvider<ProfileBloc>(
           create: (_) => ProfileBloc(

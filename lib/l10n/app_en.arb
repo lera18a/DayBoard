@@ -130,6 +130,57 @@
   "habitsDeleteBody": "Delete this habit and its entire history?",
   "habitsCompleted": "Completed",
   "habitsNotCompleted": "Not completed",
+  "newsTitle": "News",
+  "newsRefresh": "Refresh news",
+  "newsOpen": "Open article",
+  "newsEmpty": "No news found. Try refreshing.",
+  "newsUpdated": "Updated {time}",
+  "@newsUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCached": "Saved news from {time}",
+  "@newsCached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newsPartial": "Some sources are temporarily unavailable.",
+  "newsScrollDown": "Scroll down",
+  "newsSetupTitle": "News API key is not configured",
+  "newsSetupBody": "Add CURRENTS_API_KEY with --dart-define and run the app again. Step-by-step instructions are in README.md.",
+  "newsSetupCommand": "flutter run -d chrome --dart-define=CURRENTS_API_KEY=your_key",
+  "newsSetupReadme": "Open README",
+  "timeJustNow": "just now",
+  "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "failureNetwork": "No connection to the server. Check your network and try again.",
   "failureTimeout": "The request took too long. Try again.",
   "failureUnauthorized": "The API key is missing or invalid.",

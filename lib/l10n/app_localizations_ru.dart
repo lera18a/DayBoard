@@ -368,6 +368,90 @@ class AppLocalizationsRu extends AppLocalizations {
   String get habitsNotCompleted => 'Не выполнено';
 
   @override
+  String get newsTitle => 'Новости';
+
+  @override
+  String get newsRefresh => 'Обновить новости';
+
+  @override
+  String get newsOpen => 'Открыть статью';
+
+  @override
+  String get newsEmpty => 'Новостей не найдено. Попробуйте обновить.';
+
+  @override
+  String newsUpdated(String time) {
+    return 'Обновлено $time';
+  }
+
+  @override
+  String newsCached(String time) {
+    return 'Сохранённые новости от $time';
+  }
+
+  @override
+  String get newsPartial => 'Часть источников временно недоступна.';
+
+  @override
+  String get newsScrollDown => 'Прокрутить вниз';
+
+  @override
+  String get newsSetupTitle => 'Ключ новостного API не настроен';
+
+  @override
+  String get newsSetupBody =>
+      'Добавьте CURRENTS_API_KEY через --dart-define и запустите приложение заново. Пошаговая инструкция — в README.md.';
+
+  @override
+  String get newsSetupCommand =>
+      'flutter run -d chrome --dart-define=CURRENTS_API_KEY=ваш_ключ';
+
+  @override
+  String get newsSetupReadme => 'Открыть README';
+
+  @override
+  String get timeJustNow => 'только что';
+
+  @override
+  String timeMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минуты назад',
+      many: '$count минут назад',
+      few: '$count минуты назад',
+      one: '1 минуту назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа назад',
+      many: '$count часов назад',
+      few: '$count часа назад',
+      one: '1 час назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня назад',
+      many: '$count дней назад',
+      few: '$count дня назад',
+      one: '1 день назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get failureNetwork =>
       'Нет соединения с сервером. Проверьте сеть и попробуйте снова.';
 

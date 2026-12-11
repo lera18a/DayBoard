@@ -1,4 +1,5 @@
 import 'package:day_board/core/config/app_config.dart';
+import 'package:day_board/core/network/dio_http_client.dart';
 import 'package:day_board/core/shared/day_selection/local_selected_day_repository.dart';
 import 'package:day_board/core/shared/day_selection/selected_day_repository.dart';
 import 'package:day_board/core/storage/shared_preferences_store.dart';
@@ -9,6 +10,9 @@ import 'package:day_board/features/calendar/data/local_calendar_repository.dart'
 import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/habits/data/local_habit_repository.dart';
 import 'package:day_board/features/habits/domain/habit_repository.dart';
+import 'package:day_board/features/news/data/currents_api_client.dart';
+import 'package:day_board/features/news/data/news_repository_impl.dart';
+import 'package:day_board/features/news/domain/news_repository.dart';
 import 'package:day_board/features/profile/data/local_profile_repository.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
 
@@ -22,6 +26,7 @@ final class DependencyInjector {
     required this.profileRepository,
     required this.calendarRepository,
     required this.habitRepository,
+    required this.newsRepository,
     required this.selectedDayRepository,
   });
 
@@ -32,20 +37,28 @@ final class DependencyInjector {
   final ProfileRepository profileRepository;
   final CalendarRepository calendarRepository;
   final HabitRepository habitRepository;
+  final NewsRepository newsRepository;
   final SelectedDayRepository selectedDayRepository;
 
   static Future<DependencyInjector> create() async {
     final store = await SharedPreferencesKeyValueStore.create();
     final documents = VersionedDocumentStore(store);
     const clock = SystemClock();
+    final config = AppConfig.fromEnvironment();
+    final httpClient = DioHttpClient(config: config);
+    final newsRepository = NewsRepositoryImpl(
+      client: CurrentsApiClient(httpClient: httpClient, config: config),
+      cache: LocalNewsCache(documents),
+    );
     return DependencyInjector._(
-      config: AppConfig.fromEnvironment(),
+      config: config,
       clock: clock,
       documents: documents,
       idGenerator: TimestampIdGenerator(clock: clock),
       profileRepository: LocalProfileRepository(documents),
       calendarRepository: LocalCalendarRepository(documents),
       habitRepository: LocalHabitRepository(documents),
+      newsRepository: newsRepository,
       selectedDayRepository: LocalSelectedDayRepository(documents),
     );
   }

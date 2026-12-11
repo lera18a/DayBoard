@@ -155,6 +155,30 @@ Rejected to stay consistent with the project's bloc rule.
 - The habits tile shows a checkbox, streak badge and overflow actions; the
   history and 30-day grid live in a detail sheet to keep the tile compact.
 
+### News feed
+
+- `CurrentsApiClient` calls `/v1/latest-news` with `language`, `page_size=20`
+  and optional comma-separated `category`, using a bearer key from
+  `--dart-define`. Missing keys produce a setup state without a request.
+- The repository caches one feed per locale under `news-cache-<locale>`, merges
+  the baseline and optional category request, deduplicates by id and URL, and
+  sorts by publication date. A partial request failure still returns the
+  successful articles with `partial = true`.
+- The bloc is cache-first. A fresh cache (under 15 minutes) is shown without a
+  request; a stale cache is shown immediately and refreshed in the background.
+  Manual refresh always requests. Failures keep cached articles and expose a
+  source failure banner.
+- The tile shows the feed in a fixed-height inner scroll area (560 px), keeps a
+  thin "updated" line, and displays a floating scroll-down arrow until the end
+  of the list. No bottom banner is used.
+- Articles open through a `LinkLauncher` abstraction backed by `url_launcher`;
+  tests inject a recording fake. Images use `Image.network` with an error
+  placeholder and never block the card.
+- Relative publication times use minute/hour/day thresholds; the absolute date
+  is available in a tooltip.
+- Ranking, marks, reasons and the top-20 display are added in the
+  personalization group; group 5 fetches and presents the raw feed.
+
 ### Persistence: versioned JSON in shared_preferences
 
 - `KeyValueStore` interface with a `SharedPreferences` implementation. Web

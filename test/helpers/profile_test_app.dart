@@ -1,3 +1,4 @@
+import 'package:day_board/core/config/app_config.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/shared/day_selection/selected_day_repository.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
@@ -7,6 +8,8 @@ import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
 import 'package:day_board/features/habits/domain/habit_repository.dart';
 import 'package:day_board/features/habits/presentation/habits_bloc.dart';
+import 'package:day_board/features/news/domain/news_repository.dart';
+import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_gate.dart';
@@ -16,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_calendar_repository.dart';
 import 'fake_habit_repository.dart';
+import 'fake_news_repository.dart';
 import 'fake_selected_day_repository.dart';
 
 Widget buildProfileTestApp({
@@ -23,11 +27,13 @@ Widget buildProfileTestApp({
   required Clock clock,
   CalendarRepository? calendarRepository,
   HabitRepository? habitRepository,
+  NewsRepository? newsRepository,
   SelectedDayRepository? selectedDayRepository,
   Locale locale = const Locale('en'),
 }) {
   final calendar = calendarRepository ?? FakeCalendarRepository();
   final habits = habitRepository ?? FakeHabitRepository();
+  final news = newsRepository ?? FakeNewsRepository();
   final selectedDay = selectedDayRepository ?? FakeSelectedDayRepository();
 
   return MultiBlocProvider(
@@ -53,6 +59,17 @@ Widget buildProfileTestApp({
           daySelectionCubit: context.read<DaySelectionCubit>(),
           clock: clock,
         )..add(const HabitsStarted()),
+      ),
+      BlocProvider<NewsBloc>(
+        create: (_) => NewsBloc(
+          repository: news,
+          config: const AppConfig(
+            currentsApiKey: '',
+            vedikaApiKey: '',
+          ),
+          clock: clock,
+          initialLocale: locale.languageCode,
+        )..add(const NewsStarted()),
       ),
       BlocProvider<ProfileBloc>(
         create: (_) => ProfileBloc(repository: repository, clock: clock)

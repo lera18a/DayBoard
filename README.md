@@ -1,18 +1,104 @@
-# day_board
+# Day Board
 
-A new Flutter project.
+Персональный веб-дашборд: профиль, календарь с событиями, ежедневные привычки,
+новости и развлекательные карточки.
 
-## Getting Started
+## Что уже работает
 
-This project is a starting point for a Flutter application.
+- Профиль: имя, дата рождения, возраст, западный зодиак, интересы.
+- Календарь: месяц, выбор дня, события с цветом и временем, события дня.
+- Привычки: ежедневные отметки, история за 30 дней, серия.
+- Новости: реальные статьи Currents API, кэш, обновление, состояния ошибок.
+- ru/en локализация и адаптивная вёрстка.
 
-A few resources to get you started if this is your first Flutter project:
+## Требования
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter 3.50+ (Dart 3.14+)
+- Chrome для веб-запуска
+- Ключ Currents API (бесплатный тариф)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# DayBoard
+## Быстрый старт
+
+### 1. Откройте проект
+
+```bash
+cd day_board
+flutter pub get
+```
+
+### 2. Получите ключ Currents API
+
+1. Откройте <https://currentsapi.services/en>.
+2. Нажмите **Sign up** и зарегистрируйтесь.
+3. Подтвердите почту.
+4. Откройте личный кабинет / Dashboard.
+5. Скопируйте **API key**.
+
+Бесплатный тариф Currents: **250 запросов в день**, до **20 статей** за запрос,
+глубина поиска 7 дней. Для тестового задания этого достаточно.
+
+### 3. Запустите приложение с ключом
+
+```bash
+flutter run -d chrome \
+  --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+```
+
+Ключ передаётся только через `--dart-define` и не хранится в репозитории.
+
+### 4. Соберите веб-версию
+
+```bash
+flutter build web \
+  --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+```
+
+Готовая сборка — в `build/web`.
+
+## Другие ключи
+
+Если в проекте появляется ещё один API, используется тот же шаблон:
+
+```bash
+flutter run -d chrome \
+  --dart-define=CURRENTS_API_KEY=КЛЮЧ_НОВОСТЕЙ \
+  --dart-define=VEDIKA_API_KEY=КЛЮЧ_ГОРОСКОПА
+```
+
+Для Vedika (гороскоп, будет подключён в группе 7): зарегистрируйтесь на
+<https://vedika.io/signup>, возьмите ключ в Dashboard и передайте его через
+`--dart-define=VEDIKA_API_KEY=...`.
+
+## Почему новости могут не появиться
+
+- **401** — ключ отсутствует или неверен. Проверьте `CURRENTS_API_KEY`.
+- **429** — дневной лимит исчерпан. Приложение покажет сохранённый кэш.
+- **Пусто** — по выбранному языку/категории нет статей за 7 дней.
+- **Ключ виден в браузере** — это ожидаемо для клиентского тестового
+  приложения. Для продакшена нужен серверный прокси, чтобы не раскрывать ключ.
+
+## Проверки
+
+```bash
+flutter analyze --no-pub
+flutter test --no-pub
+flutter build web --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+```
+
+## Структура
+
+```text
+lib/
+  core/        тема, локализация, сеть, хранилище, общие виджеты
+  features/
+    profile/   профиль и онбординг
+    calendar/  месяц и события
+    habits/    привычки, история, серии
+    news/      Currents API, кэш и карточки
+  l10n/        ARB ru/en
+```
+
+## Состояние проекта
+
+Готовы группы 1–5. Дальше: персонализация новостей, гороскоп/Таро/кубик,
+адаптивная сетка дашборда, интеграционные тесты, скриншоты и история работы с AI.

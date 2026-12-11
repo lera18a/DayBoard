@@ -754,6 +754,102 @@ abstract class AppLocalizations {
   /// **'Not completed'**
   String get habitsNotCompleted;
 
+  /// No description provided for @newsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get newsTitle;
+
+  /// No description provided for @newsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh news'**
+  String get newsRefresh;
+
+  /// No description provided for @newsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open article'**
+  String get newsOpen;
+
+  /// No description provided for @newsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news found. Try refreshing.'**
+  String get newsEmpty;
+
+  /// No description provided for @newsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String newsUpdated(String time);
+
+  /// No description provided for @newsCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved news from {time}'**
+  String newsCached(String time);
+
+  /// No description provided for @newsPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sources are temporarily unavailable.'**
+  String get newsPartial;
+
+  /// No description provided for @newsScrollDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down'**
+  String get newsScrollDown;
+
+  /// No description provided for @newsSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News API key is not configured'**
+  String get newsSetupTitle;
+
+  /// No description provided for @newsSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add CURRENTS_API_KEY with --dart-define and run the app again. Step-by-step instructions are in README.md.'**
+  String get newsSetupBody;
+
+  /// No description provided for @newsSetupCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'flutter run -d chrome --dart-define=CURRENTS_API_KEY=your_key'**
+  String get newsSetupCommand;
+
+  /// No description provided for @newsSetupReadme.
+  ///
+  /// In en, this message translates to:
+  /// **'Open README'**
+  String get newsSetupReadme;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get timeJustNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String timeMinutesAgo(int count);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String timeHoursAgo(int count);
+
+  /// No description provided for @timeDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String timeDaysAgo(int count);
+
   /// No description provided for @failureNetwork.
   ///
   /// In en, this message translates to:

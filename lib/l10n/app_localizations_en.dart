@@ -367,6 +367,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsNotCompleted => 'Not completed';
 
   @override
+  String get newsTitle => 'News';
+
+  @override
+  String get newsRefresh => 'Refresh news';
+
+  @override
+  String get newsOpen => 'Open article';
+
+  @override
+  String get newsEmpty => 'No news found. Try refreshing.';
+
+  @override
+  String newsUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String newsCached(String time) {
+    return 'Saved news from $time';
+  }
+
+  @override
+  String get newsPartial => 'Some sources are temporarily unavailable.';
+
+  @override
+  String get newsScrollDown => 'Scroll down';
+
+  @override
+  String get newsSetupTitle => 'News API key is not configured';
+
+  @override
+  String get newsSetupBody =>
+      'Add CURRENTS_API_KEY with --dart-define and run the app again. Step-by-step instructions are in README.md.';
+
+  @override
+  String get newsSetupCommand =>
+      'flutter run -d chrome --dart-define=CURRENTS_API_KEY=your_key';
+
+  @override
+  String get newsSetupReadme => 'Open README';
+
+  @override
+  String get timeJustNow => 'just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get failureNetwork =>
       'No connection to the server. Check your network and try again.';
 

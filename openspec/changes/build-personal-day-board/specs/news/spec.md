@@ -129,3 +129,49 @@ refresh without issuing a request on every widget rebuild.
 
 - **WHEN** the user presses refresh
 - **THEN** exactly one new API request is made for the active locale and the result replaces the cache on success
+
+### Requirement: Automatic refresh after TTL
+
+The application SHALL show a fresh cached feed without a request and SHALL
+refresh in the background when the cached feed is older than 15 minutes.
+
+#### Scenario: Fresh cache
+
+- **WHEN** the cached feed was fetched less than 15 minutes ago
+- **THEN** the tile shows it and makes no API request
+
+#### Scenario: Stale cache
+
+- **WHEN** the cached feed is older than 15 minutes
+- **THEN** the tile shows the cached articles and refreshes in the background while keeping the list visible
+
+### Requirement: Scrollable feed presentation
+
+The news tile SHALL show the loaded articles in a fixed-height scrollable area
+and SHALL display a scroll-down arrow while more articles remain below; the
+arrow SHALL disappear at the end of the list.
+
+#### Scenario: More content below
+
+- **WHEN** the loaded feed is taller than the visible news area
+- **THEN** a scroll-down arrow is visible and scrolls the list to the end when activated
+
+#### Scenario: End of list
+
+- **WHEN** the user reaches the last article
+- **THEN** the scroll-down arrow is hidden
+
+### Requirement: Missing API key setup
+
+When no Currents key is configured, the tile SHALL show a setup state with the
+run command and a working README link, and SHALL not call the API.
+
+#### Scenario: No key
+
+- **WHEN** the application starts without `CURRENTS_API_KEY`
+- **THEN** the news tile shows the setup instructions, a README action and no request is made
+
+#### Scenario: README action
+
+- **WHEN** the user activates the README action
+- **THEN** the built application opens its README page in a new browser tab
