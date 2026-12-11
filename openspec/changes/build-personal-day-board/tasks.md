@@ -1,0 +1,85 @@
+# Tasks
+
+## 1. Foundation
+
+- [x] 1.1 Add `flutter_bloc`, `dio`, `shared_preferences`, `flutter_localizations`, `intl` and `fpdart` to `pubspec.yaml`; verify `flutter pub get` and `flutter analyze` succeed.
+- [x] 1.2 Set up `l10n.yaml`, `app_ru.arb`, `app_en.arb` and `context.l10n`; verify `flutter gen-l10n` generates both locales and a widget test resolves several keys in ru and en.
+- [x] 1.3 Add TikTok Sans variable TTF and its OFL license under `assets/fonts`, register the family and the license; verify a widget test renders the family and `flutter analyze` is clean.
+- [x] 1.4 Implement theme tokens (white, purple, soft pink, gray-black plus derived border, muted and status colors) and Material theme mapping; verify contrast unit tests for all text token pairs pass WCAG AA.
+- [x] 1.5 Implement `DateOnly`, `AppFailure` with `AppFailureL10n` in the same file, a clock abstraction, stable hash and the `KeyValueStore` interface with a shared_preferences implementation; verify unit tests for date round-trips, failure localization and corrupt-value fallback.
+- [x] 1.6 Implement runtime config for `CURRENTS_API_KEY` and `VEDIKA_API_KEY` via `--dart-define`, endpoint constants, a Dio factory and HTTP-to-`AppFailure` mapping; verify unit tests cover network, 401, 402, 429, 5xx and empty responses.
+
+## 2. Profile
+
+- [ ] 2.1 Implement profile domain: interest catalog mapped to Currents categories, birth-date validation, completed-age calculation and western zodiac calculation; verify unit tests for leap dates, future dates, age before/on/after birthday and sign boundaries.
+- [ ] 2.2 Implement versioned profile persistence (birth date, interests, locale-independent ids); verify round-trip, missing-document and corrupt-document unit tests.
+- [ ] 2.3 Build the profile tile with first-run birth-date setup, localized validation messages, age plural forms, localized zodiac name and multi-select interests; verify widget tests for invalid date, valid save, plural forms and ru/en labels.
+- [ ] 2.4 Wire profile loading into app bootstrap and verify a widget test recreates the app with the same store and shows the saved profile.
+
+## 3. Calendar and events
+
+- [ ] 3.1 Implement the `Event` domain (title, date, optional start/end minutes, description, color) and validation (required title, end after start); verify unit tests for all validation rules.
+- [ ] 3.2 Implement versioned event persistence and a calendar repository with create, update, delete and query-by-month; verify unit tests for persistence and month filtering.
+- [ ] 3.3 Implement `CalendarBloc` with month navigation, today selection, day selection and event CRUD; verify bloc tests for month change, selection, create, edit and delete.
+- [ ] 3.4 Build the month grid with selected-day and today states, event markers and previous/next/today controls; verify widget tests at 360, 900 and 1440 px and a no-overflow check.
+- [ ] 3.5 Build the event create/edit sheet, delete confirmation, day agenda ordering (all-day first) and empty state; verify widget tests for title validation, time-order validation, ordering and confirmed/cancelled deletion.
+- [ ] 3.6 Connect calendar selection to the shared `DaySelectionCubit` and persist the selected date; verify a widget test that changes the day, recreates the app and restores the same day and agenda.
+
+## 4. Habits
+
+- [ ] 4.1 Implement the habit domain (trimmed unique name, per-date completion set, current streak, last-N-days history) and repository; verify unit tests for duplicate names, streak start/stop, missed days and persistence.
+- [ ] 4.2 Implement `HabitsBloc` that loads habits for the selected date and toggles completion for that date; verify bloc tests for day switching, toggling and future-date rejection.
+- [ ] 4.3 Build the habits tile with create, rename, delete confirmation, completion toggles and the future-date disabled hint; verify widget tests for the full CRUD flow and the disabled state.
+- [ ] 4.4 Build the history and streak view for a habit; verify a widget test that switches dates and asserts the correct marks and streak, plus a recreate-with-same-store persistence test.
+
+## 5. News
+
+- [ ] 5.1 Implement the Currents API client and article DTO mapping: two-request strategy (interest categories + baseline), merge and dedupe by id and URL; verify unit tests with a fake HTTP adapter for success, partial failure, 401, 429, 5xx and empty list.
+- [ ] 5.2 Implement the locale-keyed news cache with fetch timestamp and cached-feed fallback; verify unit tests for separate ru/en caches, round-trip, expiry metadata and corrupt cache recovery.
+- [ ] 5.3 Implement `NewsBloc` with cache-first load, manual refresh, loading/empty/error states, quota and invalid-key messages; verify bloc tests for every state and for exactly one request per refresh per source.
+- [ ] 5.4 Build the news tile cards with title, source, publication time, description when present and an external link opened with `noopener`; verify widget tests for complete and partially filled articles.
+- [ ] 5.5 Build skeleton, empty, unavailable, quota, invalid-key and cached-feed states with retry; verify widget tests for each state and for the cache timestamp notice.
+- [ ] 5.6 Verify locale switching requests the other language and shows its own cache; verify a widget/bloc test that switches ru → en → ru.
+
+## 6. Personalization
+
+- [ ] 6.1 Implement the pure `NewsRanker`: interest score, category affinity, direct mark adjustment, recency score, diversity cap, deterministic tie-break and reason generation; verify unit tests for each factor, the diversity cap and stable ordering.
+- [ ] 6.2 Implement the influence summary (active interests, positive/negative category counts, recency window, reset availability) as part of the ranker output; verify unit tests for summary accuracy and at least one reason per article.
+- [ ] 6.3 Implement mark persistence by article id (interesting / not interesting / clear) and derived category weights; verify unit tests for adaptation in both directions, change of mark and reload.
+- [ ] 6.4 Integrate ranking into `NewsBloc`, recompute on interest change without a reload and track rank movement; verify bloc and widget tests for add/remove interest, movement indicators and updated reasons.
+- [ ] 6.5 Implement the influence panel and reset-adaptation confirmation; verify widget tests for panel contents, cancel leaves data, confirm clears marks and weights while keeping profile, events, habits and cached articles.
+
+## 7. Entertainment
+
+- [ ] 7.1 Implement the Vedika client for `/v2/daily/horoscope/{sign}` with date, lang, bearer auth, production/sandbox base selection and error mapping; verify unit tests for request parameters, ru/en lang, 401, 402, 429 and network failure.
+- [ ] 7.2 Implement horoscope caching per sign/date/lang with in-flight de-duplication and manual retry; verify bloc tests that a repeated selection makes no second request and that a new date does.
+- [ ] 7.3 Implement the local affirmation catalog for ru/en with deterministic date+sign selection; verify unit tests for stability within a day, change across days and both locales.
+- [ ] 7.4 Implement the 22-card tarot deck with localized names and meanings, per-date current result, re-draw confirmation logic and last-10 history; verify unit tests for draw, replace, cancel and history order.
+- [ ] 7.5 Implement the dice roll with per-date current value, re-roll confirmation logic and last-10 history; verify unit tests for range 1..6, replace, cancel and history order.
+- [ ] 7.6 Build the entertainment tile: horoscope card with demo badge and selected-date note, affirmation card, face-down tarot fan and flip, dice roll animation, rules dialog and visible entertainment disclaimer; verify widget tests for initial hidden state, reveal after action, rules content and disclaimer.
+- [ ] 7.7 Verify date switching, locale switching and reload restore the horoscope, tarot and dice for the selected day; verify a widget test that toggles between two dates and recreates the app.
+
+## 8. Dashboard shell
+
+- [ ] 8.1 Compose the dashboard page with tile order profile → calendar → habits → entertainment → news and the 12-column / 2-column / 1-column grid; verify widget tests at 360, 900 and 1440 px for ordering and overflow.
+- [ ] 8.2 Add the ru/en settings control with persistence and localized date/number formatting; verify a widget test that switches locale, checks formatted output and restores the locale after recreation.
+- [ ] 8.3 Apply shared loading, empty and error widgets consistently and add focus order, semantic labels and reduced-motion behavior; verify widget tests for keyboard traversal and state announcements.
+- [ ] 8.4 Implement first-run onboarding coordination and the missing-birth-date horoscope explanation while keeping the rest of the dashboard usable; verify widget tests for first launch and completion.
+
+## 9. Integration verification
+
+- [ ] 9.1 Add integration tests on Chrome for habit creation, completion and persistence across an app recreation with the same storage; verify the test passes with fakes and no network.
+- [ ] 9.2 Add integration tests for interest change re-ranking, article marks and adaptation reset; verify order changes and reset behavior end to end.
+- [ ] 9.3 Add integration tests for selected-day propagation into habits, horoscope cache, tarot and dice; verify each tile switches and restores its per-day state.
+- [ ] 9.4 Run the manual acceptance script with real Currents and Vedika keys, including invalid-key and quota error states, and record the result in `docs/ai-history.md`.
+
+## 10. Delivery
+
+- [ ] 10.1 Write `README.md` with setup, key acquisition steps (Currents signup, Vedika trial and key), run/build commands, architecture, ranking formula, entertainment rules, limitations and verification commands; verify every documented command works from a clean checkout.
+- [ ] 10.2 Maintain `docs/ai-history.md` with prompts, decisions, OpenSpec changes and verification runs; verify it covers every group and links the relevant commits.
+- [ ] 10.3 Capture screenshots of wide and narrow layouts, loading/empty/error states, tarot and dice actions under `docs/screenshots/`; verify the files are referenced from README.
+- [ ] 10.4 Run `flutter analyze`, `flutter test`, the integration suite and `flutter build web`; verify zero analyzer issues, green tests and a successful build, then commit with conventional messages.
+
+## Workflow follow-up
+- Archive the change after the review requirements are satisfied.
+- Verify the archived specs and tasks.

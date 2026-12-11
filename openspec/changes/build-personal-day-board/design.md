@@ -1,0 +1,316 @@
+# Design
+
+## Context
+
+See `proposal.md` for motivation and `specs/` for behavior. The starting point
+is a Flutter 3.50 web-capable project using the `material_ui` package, with no
+architecture, localization, routing, storage or networking yet.
+
+Constraints that shape the design:
+
+- Web is the primary target; data survives reload via browser-local storage.
+- Currents API and Vedika both allow browser CORS (verified with preflight
+  requests); both need keys supplied at build time.
+- Currents free tier: 250 requests/day, 20 articles per request, 7-day window.
+- Vedika has no free production tier; the keyless sandbox ignores the requested
+  date and returns fixtures. Production calls cost about $0.02 each.
+- The project rules require layered features, bloc, `context.l10n`, sealed
+  `AppFailure` with a l10n extension, and no cross-feature imports.
+- The only durable process artifacts required by the assignment are README,
+  screenshots and an AI work history; OpenSpec changes are the working record.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- One dashboard page with clearly separated, responsive tiles.
+- A testable core: date math, zodiac, age, scoring and entertainment rules are
+  pure units independent of Flutter and network.
+- Predictable persistence with versioned local documents and graceful recovery
+  from corrupt or missing data.
+- Transparent personalization: every ranking input is observable in the UI.
+- Cheap API usage: cache-first news and horoscope, explicit refresh, no
+  request-per-rebuild.
+
+**Non-Goals:**
+
+- No backend, accounts, cross-device sync or authentication.
+- No recurring events, reminders, invitations or time-zone conversion for
+  events.
+- No dark theme, custom tile ordering or drag-and-drop layout.
+- No deep-link routing; the dashboard is a single page with modal sheets and
+  dialogs.
+- No CMS or generated news; the app never fabricates articles.
+- No AI-generated horoscope fallback; only Vedika output or an explicit demo
+  label.
+
+## Decisions
+
+### Feature-first layered structure
+
+```text
+lib/
+  main.dart                  // bootstrap: storage, dependencies, runApp
+  app.dart                   // MaterialApp, locale, theme, providers
+  l10n/                      // ARB + generated localizations + context.l10n
+  core/
+    config/                  // dart-define keys, endpoints, build flags
+    domain/                  // DateOnly, shared ids, AppFailure
+    network/                 // Dio factory, failure mapping
+    storage/                 // KeyValueStore abstraction + shared_preferences
+    shared/                  // cross-feature contracts (day selection)
+    ui/                      // theme tokens, typography, shared state widgets
+    utils/                   // clock, stable hash, result helpers
+  features/
+    dashboard/presentation/  // composition root for the page
+    profile/{domain,data,presentation}
+    calendar/{domain,data,presentation}
+    habits/{domain,data,presentation}
+    news/{domain,data,presentation}
+    entertainment/{domain,data,presentation}
+```
+
+Reasons: follows the project rules, keeps domain pure, and lets the dashboard
+compose features without features importing each other. `dashboard` is the only
+place that knows several features at once.
+
+### State management with bloc and a shared day selection
+
+- `ProfileBloc`, `CalendarBloc`, `HabitsBloc`, `NewsBloc`,
+  `EntertainmentBloc`, plus `SettingsCubit` for locale.
+- `DaySelectionCubit` lives in `core/shared/day_selection` and holds the
+  selected `DateOnly`. Calendar writes to it; habits and entertainment listen
+  and load their state for that day. This avoids a cross-feature dependency and
+  keeps the selected date as a single source of truth.
+- `DashboardBloc` coordinates onboarding (profile missing), locale changes and
+  the interest-change → news re-rank handoff.
+- Repository writes happen after `emit`; UI is not blocked by persistence.
+
+Alternative considered: one large `DashboardBloc`. Rejected because it mixes
+unrelated concerns and makes tests slow. Alternative: provider/riverpod.
+Rejected to stay consistent with the project's bloc rule.
+
+### Persistence: versioned JSON in shared_preferences
+
+- `KeyValueStore` interface with a `SharedPreferences` implementation. Web
+  storage is `localStorage`, which is sufficient for the expected payload
+  (profile, habits, events, marks, 20 cached articles per locale).
+- Each repository owns a key and serializes a versioned envelope
+  `{ "version": 1, "data": ... }`.
+- Writes are awaited in the background after state emission; a failed write is
+  reported non-blockingly and retried on the next save.
+- Corrupt or unknown-version documents are ignored and replaced with defaults;
+  the user sees a one-time, non-blocking notice rather than a crash.
+- Bootstrap awaits the first read before `runApp`, so the dashboard never
+  flashes empty data for a saved profile.
+
+Alternatives: Hive/Isar (extra dependency and codegen for a small dataset),
+drift (SQL overkill), backend (out of scope).
+
+### Local date value object
+
+Use an immutable `DateOnly(year, month, day)` everywhere a calendar day is
+stored: selected date, event date, habit completion keys, entertainment
+results. It serializes as `YYYY-MM-DD`, compares by value, and never converts
+through UTC. `DateTime` is used only for timestamps (fetch time, drawn time) and
+is always displayed in local time.
+
+This removes the classic bug where a late-evening event shifts one day after a
+round trip.
+
+### News pipeline
+
+```text
+Refresh/locale/profile
+        |
+        v
++----------------------+     2 requests max
+| CurrentsNewsSource   | --> latest-news?language=..&category=..&page_size=20
++----------+-----------+     + latest-news?language=.. (diversity baseline)
+           |
+           v
+   merge + dedupe by id/url -> NewsCache {locale, fetchedAt, articles}
+           |
+           v
++----------------------+     interests, marks, now
+| NewsRanker (pure)    | --> ranked articles + reasons + influence summary
++----------+-----------+
+           v
+      NewsBloc / UI
+```
+
+- Two requests per refresh: one constrained by the selected interest
+  categories, one broad baseline. If only one succeeds, the feed still renders
+  with a partial-source notice. If no interests are selected, only the baseline
+  request runs.
+- Cache-first: show cached articles immediately, refresh in the background on
+  first open; manual refresh always requests.
+- Error taxonomy: network/CORS → unavailable, 401 → invalid key, 429 → quota
+  with retry-after, 5xx → unavailable, 200 with empty list → empty state.
+- The cache stores the raw API articles, never rewritten text. Ranking happens
+  locally at display time and never mutates article content.
+
+### Ranking model
+
+Pure `NewsRanker` takes articles, profile interests, marks and a reference
+time, and returns sorted items with reasons and a summary.
+
+```text
+interestMatch  = article.categories ∩ interests        -> +40
+categoryWeight = clamp((likes - dislikes) / 3, -1, 1)  -> +30 * weight
+articleMark    = like +15 / dislike -25                -> direct adjustment
+recency        = clamp(1 - ageHours / 168, 0, 1)       -> +20 * recency
+--------------------------------------------------------------
+score = 40·match + 30·weight + direct + 20·recency
+```
+
+- Category affinity counts come from article marks, capped at ±3 for
+  normalization; the raw counts remain visible in the influence panel.
+- Diversity pass: after sorting, at most four articles of one category may
+  occupy the top ten; later candidates from other categories are promoted
+  deterministically.
+- Tie-break: score desc → published desc → article id asc. Scores are rounded
+  to six decimals so tests are stable.
+- Reasons are generated from the factors that actually contributed: interest
+  name, learned positive/negative category count, direct mark, recency label.
+  An article always has at least the recency reason.
+- After an interest change, the bloc keeps the previous rank per article id and
+  shows ↑/↓ movement until the next fetch; this makes recomputation visible.
+- Reset adaptation clears marks and derived weights, keeps interests, profile,
+  events, habits and the cached feed, then re-ranks the same articles.
+- The influence panel renders the summary object, so UI and algorithm cannot
+  drift apart.
+
+Alternative: server-side personalization. Rejected: no backend and the
+assignment requires visible, explainable logic.
+
+### Vedika horoscope
+
+- Endpoint `GET /v2/daily/horoscope/{sign}?date=YYYY-MM-DD&lang=ru|en`, bearer
+  key from `--dart-define=VEDIKA_API_KEY`.
+- Cache key `sign|date|lang`; the payload is stored with the cache entry and is
+  reused for that date. No automatic retries, so a paid call is never repeated
+  by a rebuild, locale listener or animation.
+- In-flight de-duplication: a second request for the same key while one is
+  running waits for the first.
+- Production vs demo is decided at bootstrap: with a key, production base URL;
+  without a key, the keyless sandbox and a visible `Демо` badge plus a note
+  that demo fixtures do not follow the selected date. `meta.sample` and
+  `meta.contentMode` from Vedika are not hidden.
+- Error mapping: 401 invalid key, 402 insufficient balance, 429/5xx/network →
+  unavailable with retry; the rest of the entertainment tile stays usable.
+- Locale change invalidates only the display selection, not the cache of the
+  other language.
+
+### Local entertainment
+
+- Affirmation: 24+ curated phrases per locale; index from a stable hash of
+  `date|sign` modulo the list length. Deterministic, no storage needed.
+- Tarot: 22 Major Arcana with localized name and meaning, drawn with
+  `Random()`. The day stores the current card and a history of the last 10
+  draws; re-draw requires a confirmation dialog and replaces the current card.
+- Dice: value 1..6 stored per date with the last 10 rolls as history; re-roll
+  uses the same confirmation pattern.
+- All results live in the entertainment repository keyed by `DateOnly`, so
+  switching dates restores each day's state.
+- The tile always renders one visible disclaimer and an info action that opens
+  the localized repeat rules.
+
+### Localization and theme
+
+- ARB files for ru and en; generated localizations are never edited by hand.
+  `context.l10n` is the only access path. Dates and relative times use `intl`
+  with the active locale; age plurals use ICU plural rules.
+- Theme tokens: white background, purple primary, soft-pink surfaces,
+  gray-black ink, plus derived borders, muted text and semantic status colors.
+  Contrast is checked against WCAG AA in tests for the token pairs used for
+  text.
+- TikTok Sans is bundled as a variable TTF (SIL OFL) with the license file in
+  `assets/fonts`. Weights are applied through `fontVariations`; if the web
+  renderer does not honor a variation, the fallback is the nearest static
+  weight from the same family, not a different font.
+- Responsive breakpoints live in one constants file: `< 720` narrow, `720–1099`
+  medium, `>= 1100` wide. Wide uses a 12-column grid; medium two columns; narrow
+  a single column. Tiles use the same shell widget so states and spacing stay
+  consistent.
+- Motion: 150–300 ms transitions; tarot flip, dice roll, skeleton shimmer and
+  hover lift are disabled or reduced when `MediaQuery.disableAnimations` is set.
+
+### API keys and security
+
+- Keys come from `--dart-define`; no key, token or personal data is committed.
+- Missing keys do not crash the app: Currents shows a setup message, Vedika
+  falls back to the clearly labeled sandbox demo.
+- External article links open in a new tab with `noopener`; article text is
+  rendered as plain text, never as HTML.
+- Birth date is personal data stored only in the browser; it is never logged or
+  sent anywhere except the zodiac sign to Vedika.
+- README documents how to obtain both keys, the free-tier limits and the fact
+  that client-side keys are visible in the browser.
+
+### Testing strategy
+
+- Unit: `DateOnly`, age and zodiac boundaries, plural forms, validation, stable
+  hash, affirmation determinism, tarot/dice replacement and history rules,
+  ranking (interest boost, positive/negative adaptation, diversity cap,
+  determinism), cache serialization and version fallback, HTTP error mapping.
+- Widget: responsive layout at 360/900/1440, first-run profile setup, habit
+  day switching, event CRUD validation, news loading/empty/error/cached states,
+  interest re-rank with movement indicators, reset confirmation, tarot/dice
+  reveal and rules, ru/en switch.
+- Integration (Chrome): add a habit → recreate the app with the same storage →
+  habit and mark persist; change interests → order changes; select a day →
+  habits, horoscope, tarot and dice follow it.
+- Fakes: hand-written fake repositories and fake HTTP clients; no network,
+  clock or random dependencies in tests. Time and randomness are injected.
+- Manual check: wide/narrow screenshots, error states with invalid keys, and
+  the acceptance script from the assignment.
+
+### Deliverables and process
+
+- `README.md`: setup, key instructions, run/build commands, architecture,
+  ranking formula, entertainment rules, known limitations, screenshots.
+- `docs/ai-history.md`: chronological log of prompts, decisions, OpenSpec
+  changes and verification runs.
+- `docs/screenshots/`: wide and narrow dashboards, states, tarot/dice actions.
+- Conventional commits per logical step; generated artifacts (`app_router`,
+  localizations, build output) are not committed.
+
+## Risks / Trade-offs
+
+- **Client-side API keys are visible** → documented limitation; keys are
+  supplied at build time, never committed; a proxy can replace the client later
+  behind the same repository interface.
+- **Currents free quota is small** → cache-first, two requests per refresh,
+  no request per rebuild, explicit refresh, quota error with retry-after.
+- **Vedika sandbox ignores the selected date** → visible demo badge and note;
+  production key enables per-date horoscopes; demo is never presented as real.
+- **Vedika has no free production tier** → 14-day trial documented; horoscope
+  cache prevents duplicate charges; the rest of the app works without the key.
+- **Ranking feels arbitrary** → every score component maps to a visible reason;
+  the influence panel shows the same summary the algorithm uses; deterministic
+  tests pin the behavior.
+- **`localStorage` size and corruption** → only compact raw article caches and
+  last-10 histories; versioned decode with defaults and a non-blocking notice.
+- **Variable font rendering differences on web** → verify in Chrome during the
+  first UI task; fall back to static weights of the same family if needed.
+- **API category names do not match interest ids exactly** → one explicit
+  mapping table with an `other` fallback; unknown categories never crash
+  ranking.
+- **Cross-feature coupling through the selected date** → the shared day
+  selection contract lives in `core/shared`; features only read it, the
+  dashboard wires the writes.
+
+## Migration Plan
+
+Fresh application; no legacy data to migrate. Local documents start at version
+1 and the decoder ignores unknown versions. Rollback is a branch revert; no
+server state or database migration is involved. Before submission, verify a
+clean `flutter pub get`, `flutter analyze`, `flutter test`, web build and the
+manual acceptance script.
+
+## Open Questions
+
+None blocking the plan. The exact production response shape for a past date
+should be captured during the first live-key verification; the cache and demo
+fallback already handle the current uncertainty.

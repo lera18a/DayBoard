@@ -1,0 +1,38 @@
+{
+  "@@locale": "en",
+  "appName": "Day Board",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionRetry": "Retry",
+  "actionClose": "Close",
+  "actionRefresh": "Refresh",
+  "languageRussian": "Russian",
+  "languageEnglish": "English",
+  "settingsLanguage": "Language",
+  "failureNetwork": "No connection to the server. Check your network and try again.",
+  "failureTimeout": "The request took too long. Try again.",
+  "failureUnauthorized": "The API key is missing or invalid.",
+  "failureQuota": "Daily limit reached. Try again in {retryAfter, plural, =1{1 second} other{{retryAfter} seconds}}.",
+  "@failureQuota": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "int"
+      }
+    }
+  },
+  "failurePaymentRequired": "The service balance is insufficient for this request.",
+  "failureServer": "Server error ({statusCode}). Try again later.",
+  "@failureServer": {
+    "placeholders": {
+      "statusCode": {
+        "type": "int"
+      }
+    }
+  },
+  "failureInvalidInput": "The request contains invalid data.",
+  "failureStorage": "Could not read or save local data.",
+  "failureNotFound": "The requested data was not found.",
+  "failureUnavailable": "The data source is temporarily unavailable.",
+  "failureUnknown": "Something went wrong. Try again."
+}
