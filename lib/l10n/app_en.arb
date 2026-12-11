@@ -104,6 +104,32 @@
   "eventColorBlue": "Blue",
   "eventColorGreen": "Green",
   "eventColorOrange": "Orange",
+  "habitsTitle": "Habits",
+  "habitsAdd": "Add habit",
+  "habitsNew": "New habit",
+  "habitsEdit": "Edit habit",
+  "habitsName": "Name",
+  "habitsNameRequired": "Enter a habit name.",
+  "habitsNameTooLong": "Name must be 60 characters or fewer.",
+  "habitsDuplicate": "A habit with this name already exists.",
+  "habitsEmpty": "No habits yet. Add your first one.",
+  "habitsFutureHint": "You can mark only today and past days.",
+  "habitsStreakLabel": "Streak",
+  "habitsStreakDays": "{count, plural, =0{0 days} =1{1 day} other{{count} days}}",
+  "@habitsStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsHistoryTitle": "Last 30 days",
+  "habitsMenuHistory": "History",
+  "habitsMenuRename": "Rename",
+  "habitsDelete": "Delete habit",
+  "habitsDeleteBody": "Delete this habit and its entire history?",
+  "habitsCompleted": "Completed",
+  "habitsNotCompleted": "Not completed",
   "failureNetwork": "No connection to the server. Check your network and try again.",
   "failureTimeout": "The request took too long. Try again.",
   "failureUnauthorized": "The API key is missing or invalid.",

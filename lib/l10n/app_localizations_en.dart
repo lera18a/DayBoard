@@ -301,6 +301,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventColorOrange => 'Orange';
 
   @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsAdd => 'Add habit';
+
+  @override
+  String get habitsNew => 'New habit';
+
+  @override
+  String get habitsEdit => 'Edit habit';
+
+  @override
+  String get habitsName => 'Name';
+
+  @override
+  String get habitsNameRequired => 'Enter a habit name.';
+
+  @override
+  String get habitsNameTooLong => 'Name must be 60 characters or fewer.';
+
+  @override
+  String get habitsDuplicate => 'A habit with this name already exists.';
+
+  @override
+  String get habitsEmpty => 'No habits yet. Add your first one.';
+
+  @override
+  String get habitsFutureHint => 'You can mark only today and past days.';
+
+  @override
+  String get habitsStreakLabel => 'Streak';
+
+  @override
+  String habitsStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+      zero: '0 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitsHistoryTitle => 'Last 30 days';
+
+  @override
+  String get habitsMenuHistory => 'History';
+
+  @override
+  String get habitsMenuRename => 'Rename';
+
+  @override
+  String get habitsDelete => 'Delete habit';
+
+  @override
+  String get habitsDeleteBody => 'Delete this habit and its entire history?';
+
+  @override
+  String get habitsCompleted => 'Completed';
+
+  @override
+  String get habitsNotCompleted => 'Not completed';
+
+  @override
   String get failureNetwork =>
       'No connection to the server. Check your network and try again.';
 

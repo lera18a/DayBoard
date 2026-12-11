@@ -5,6 +5,8 @@ import 'package:day_board/core/utils/clock.dart';
 import 'package:day_board/core/utils/id_generator.dart';
 import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
+import 'package:day_board/features/habits/domain/habit_repository.dart';
+import 'package:day_board/features/habits/presentation/habits_bloc.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_gate.dart';
@@ -13,16 +15,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_calendar_repository.dart';
+import 'fake_habit_repository.dart';
 import 'fake_selected_day_repository.dart';
 
 Widget buildProfileTestApp({
   required ProfileRepository repository,
   required Clock clock,
   CalendarRepository? calendarRepository,
+  HabitRepository? habitRepository,
   SelectedDayRepository? selectedDayRepository,
   Locale locale = const Locale('en'),
 }) {
   final calendar = calendarRepository ?? FakeCalendarRepository();
+  final habits = habitRepository ?? FakeHabitRepository();
   final selectedDay = selectedDayRepository ?? FakeSelectedDayRepository();
 
   return MultiBlocProvider(
@@ -40,6 +45,14 @@ Widget buildProfileTestApp({
           daySelectionCubit: context.read<DaySelectionCubit>(),
           clock: clock,
         )..add(const CalendarStarted()),
+      ),
+      BlocProvider<HabitsBloc>(
+        create: (context) => HabitsBloc(
+          repository: habits,
+          idGenerator: TimestampIdGenerator(clock: clock),
+          daySelectionCubit: context.read<DaySelectionCubit>(),
+          clock: clock,
+        )..add(const HabitsStarted()),
       ),
       BlocProvider<ProfileBloc>(
         create: (_) => ProfileBloc(repository: repository, clock: clock)

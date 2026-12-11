@@ -136,6 +136,25 @@ Rejected to stay consistent with the project's bloc rule.
 - The selected day is persisted separately and restored during bootstrap; an
   unreadable stored value falls back to today.
 
+### Habits
+
+- Habits are daily: there is no weekday schedule or frequency field. Completion
+  can be toggled for any past date or today; dates before creation are allowed.
+- `Habit` stores `id`, `title`, `createdAt` and a set of completed `DateOnly`
+  values. Titles are trimmed, 1–60 characters and unique ignoring case.
+- The current streak is counted from the latest completed day on or before the
+  selected date; a missing selected day does not reset a streak that ended
+  earlier.
+- The detail sheet shows a 30-day history ending on the selected date. Days
+  before creation are shown as completed or not completed, never neutral,
+  because marking them is allowed.
+- Habits are persisted as one versioned document through `readAll` / `saveAll`
+  and follow the shared `DaySelectionCubit` like the calendar.
+- Renaming keeps completions; deleting a habit asks for confirmation and
+  removes its history.
+- The habits tile shows a checkbox, streak badge and overflow actions; the
+  history and 30-day grid live in a detail sheet to keep the tile compact.
+
 ### Persistence: versioned JSON in shared_preferences
 
 - `KeyValueStore` interface with a `SharedPreferences` implementation. Web

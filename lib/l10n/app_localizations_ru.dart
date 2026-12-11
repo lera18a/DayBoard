@@ -300,6 +300,74 @@ class AppLocalizationsRu extends AppLocalizations {
   String get eventColorOrange => 'Оранжевый';
 
   @override
+  String get habitsTitle => 'Привычки';
+
+  @override
+  String get habitsAdd => 'Добавить привычку';
+
+  @override
+  String get habitsNew => 'Новая привычка';
+
+  @override
+  String get habitsEdit => 'Редактировать привычку';
+
+  @override
+  String get habitsName => 'Название';
+
+  @override
+  String get habitsNameRequired => 'Укажите название привычки.';
+
+  @override
+  String get habitsNameTooLong => 'Название не длиннее 60 символов.';
+
+  @override
+  String get habitsDuplicate => 'Привычка с таким названием уже есть.';
+
+  @override
+  String get habitsEmpty => 'Привычек пока нет. Добавьте первую.';
+
+  @override
+  String get habitsFutureHint => 'Отмечать можно только сегодня и в прошлом.';
+
+  @override
+  String get habitsStreakLabel => 'Серия';
+
+  @override
+  String habitsStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '1 день',
+      zero: '0 дней',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitsHistoryTitle => 'Последние 30 дней';
+
+  @override
+  String get habitsMenuHistory => 'История';
+
+  @override
+  String get habitsMenuRename => 'Переименовать';
+
+  @override
+  String get habitsDelete => 'Удалить привычку';
+
+  @override
+  String get habitsDeleteBody => 'Удалить привычку и всю её историю?';
+
+  @override
+  String get habitsCompleted => 'Выполнено';
+
+  @override
+  String get habitsNotCompleted => 'Не выполнено';
+
+  @override
   String get failureNetwork =>
       'Нет соединения с сервером. Проверьте сеть и попробуйте снова.';
 

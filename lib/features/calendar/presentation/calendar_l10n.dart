@@ -1,4 +1,4 @@
-import 'package:day_board/core/domain/date_only.dart';
+import 'package:day_board/core/ui/format/app_date_format.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/features/calendar/domain/calendar_event.dart';
 import 'package:day_board/features/calendar/domain/calendar_event_validation.dart';
@@ -7,6 +7,9 @@ import 'package:day_board/features/calendar/domain/event_color.dart';
 import 'package:day_board/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+
+export 'package:day_board/core/ui/format/app_date_format.dart'
+    show formatDateLong, formatDayHeading, formatMinutes, weekdayLabels;
 
 extension EventColorL10n on EventColor {
   String label(AppLocalizations l10n) {
@@ -48,39 +51,7 @@ String formatMonthTitle(CalendarMonth month, Locale locale) {
   final raw = DateFormat.yMMMM(locale.toLanguageTag()).format(
     DateTime(month.year, month.month),
   );
-  final withoutSuffix = raw.replaceFirst(RegExp(r'\s*г\.$'), '');
-  return _capitalize(withoutSuffix);
-}
-
-String formatDayHeading(DateOnly date, Locale locale) {
-  final raw = DateFormat.yMMMMEEEEd(locale.toLanguageTag()).format(
-    date.toDateTime(),
-  );
-  return _capitalize(_withoutRuYearSuffix(raw));
-}
-
-String formatDateLong(DateOnly date, Locale locale) {
-  final raw = DateFormat.yMMMMd(locale.toLanguageTag()).format(
-    date.toDateTime(),
-  );
-  return _capitalize(_withoutRuYearSuffix(raw));
-}
-
-List<String> weekdayLabels(Locale locale) {
-  final formatter = DateFormat.E(locale.toLanguageTag());
-  final monday = DateTime(2024, 1, 1);
-  return List<String>.generate(
-    7,
-    (index) => _capitalize(formatter.format(monday.add(Duration(days: index)))),
-  );
-}
-
-String formatMinutes(int minutes, BuildContext context) {
-  final localizations = MaterialLocalizations.of(context);
-  return localizations.formatTimeOfDay(
-    TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
-    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-  );
+  return capitalize(withoutRuYearSuffix(raw));
 }
 
 String formatEventTime(
@@ -98,15 +69,4 @@ String formatEventTime(
     return startLabel;
   }
   return '$startLabel – ${formatMinutes(end, context)}';
-}
-
-String _capitalize(String value) {
-  if (value.isEmpty) {
-    return value;
-  }
-  return value[0].toUpperCase() + value.substring(1);
-}
-
-String _withoutRuYearSuffix(String value) {
-  return value.replaceFirst(RegExp(r'\s*г\.$'), '');
 }

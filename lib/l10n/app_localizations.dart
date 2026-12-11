@@ -640,6 +640,120 @@ abstract class AppLocalizations {
   /// **'Orange'**
   String get eventColorOrange;
 
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get habitsAdd;
+
+  /// No description provided for @habitsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New habit'**
+  String get habitsNew;
+
+  /// No description provided for @habitsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get habitsEdit;
+
+  /// No description provided for @habitsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get habitsName;
+
+  /// No description provided for @habitsNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a habit name.'**
+  String get habitsNameRequired;
+
+  /// No description provided for @habitsNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 60 characters or fewer.'**
+  String get habitsNameTooLong;
+
+  /// No description provided for @habitsDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit with this name already exists.'**
+  String get habitsDuplicate;
+
+  /// No description provided for @habitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits yet. Add your first one.'**
+  String get habitsEmpty;
+
+  /// No description provided for @habitsFutureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can mark only today and past days.'**
+  String get habitsFutureHint;
+
+  /// No description provided for @habitsStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get habitsStreakLabel;
+
+  /// No description provided for @habitsStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 days} =1{1 day} other{{count} days}}'**
+  String habitsStreakDays(int count);
+
+  /// No description provided for @habitsHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get habitsHistoryTitle;
+
+  /// No description provided for @habitsMenuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get habitsMenuHistory;
+
+  /// No description provided for @habitsMenuRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get habitsMenuRename;
+
+  /// No description provided for @habitsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get habitsDelete;
+
+  /// No description provided for @habitsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit and its entire history?'**
+  String get habitsDeleteBody;
+
+  /// No description provided for @habitsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get habitsCompleted;
+
+  /// No description provided for @habitsNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get habitsNotCompleted;
+
   /// No description provided for @failureNetwork.
   ///
   /// In en, this message translates to:

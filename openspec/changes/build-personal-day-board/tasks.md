@@ -31,10 +31,12 @@
 
 ## 4. Habits
 
-- [ ] 4.1 Implement the habit domain (trimmed unique name, per-date completion set, current streak, last-N-days history) and repository; verify unit tests for duplicate names, streak start/stop, missed days and persistence.
-- [ ] 4.2 Implement `HabitsBloc` that loads habits for the selected date and toggles completion for that date; verify bloc tests for day switching, toggling and future-date rejection.
-- [ ] 4.3 Build the habits tile with create, rename, delete confirmation, completion toggles and the future-date disabled hint; verify widget tests for the full CRUD flow and the disabled state.
-- [ ] 4.4 Build the history and streak view for a habit; verify a widget test that switches dates and asserts the correct marks and streak, plus a recreate-with-same-store persistence test.
+- [x] 4.1 Implement the habit domain: daily habits, trimmed 1–60 character names, case-insensitive duplicates, per-date completion set, toggle, 30-day history and the streak from the latest completed day on or before the selected date; verify unit tests for names, toggles, history ranges, gaps, earlier completions and no-completion streaks.
+- [x] 4.2 Implement the versioned habit repository with `readAll` / `saveAll`; verify round-trip, corrupt document, malformed habit skipping and storage-failure tests.
+- [x] 4.3 Implement `HabitsBloc` with load, retry, shared day selection, create, rename, toggle, delete, future-date guard and save failures; verify bloc tests for every transition, the any-past-date rule and persistence across a recreated bloc.
+- [x] 4.4 Build the habits tile with checkbox rows, streak badge, selected-date heading, create/rename bottom sheet, duplicate and length validation, delete confirmation and empty state; verify widget tests for the full CRUD flow and disabled future dates.
+- [x] 4.5 Build the habit detail sheet with a 30-day history grid and streak; verify widget tests for history before creation, gaps, streak values, empty history and ru/en labels.
+- [x] 4.6 Wire the habits tile into the temporary dashboard and verify day switching, reload persistence and responsive layout at 360, 900 and 1440 px; verify widget tests for 5 → 6 → 5 December and app recreation with the same store.
 
 ## 5. News
 
