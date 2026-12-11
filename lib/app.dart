@@ -2,6 +2,7 @@ import 'package:day_board/core/di/dependency_injector.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
+import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:day_board/features/habits/presentation/habits_bloc.dart';
 import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
@@ -54,6 +55,15 @@ class DayBoardApp extends StatelessWidget {
             clock: dependencies.clock,
             initialLocale: (locale ?? const Locale('ru')).languageCode,
           ),
+        ),
+        BlocProvider<EntertainmentBloc>(
+          create: (_) => EntertainmentBloc(
+            horoscopeClient: dependencies.horoscopeSource,
+            horoscopeCache: dependencies.horoscopeCacheRepository,
+            repository: dependencies.entertainmentRepository,
+            clock: dependencies.clock,
+            initialLanguage: (locale ?? const Locale('ru')).languageCode,
+          )..add(const EntertainmentStarted()),
         ),
         BlocProvider<ProfileBloc>(
           create: (_) => ProfileBloc(

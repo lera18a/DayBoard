@@ -8,6 +8,11 @@ import 'package:day_board/core/utils/clock.dart';
 import 'package:day_board/core/utils/id_generator.dart';
 import 'package:day_board/features/calendar/data/local_calendar_repository.dart';
 import 'package:day_board/features/calendar/domain/calendar_repository.dart';
+import 'package:day_board/features/entertainment/data/local_entertainment_repository.dart';
+import 'package:day_board/features/entertainment/data/local_horoscope_cache.dart';
+import 'package:day_board/features/entertainment/data/vedika_horoscope_client.dart';
+import 'package:day_board/features/entertainment/domain/entertainment_repository.dart';
+import 'package:day_board/features/entertainment/domain/horoscope_source.dart';
 import 'package:day_board/features/habits/data/local_habit_repository.dart';
 import 'package:day_board/features/habits/domain/habit_repository.dart';
 import 'package:day_board/features/news/data/currents_api_client.dart';
@@ -31,6 +36,9 @@ final class DependencyInjector {
     required this.newsRepository,
     required this.newsMarksRepository,
     required this.selectedDayRepository,
+    required this.entertainmentRepository,
+    required this.horoscopeCacheRepository,
+    required this.horoscopeSource,
   });
 
   final AppConfig config;
@@ -43,6 +51,9 @@ final class DependencyInjector {
   final NewsRepository newsRepository;
   final NewsMarksRepository newsMarksRepository;
   final SelectedDayRepository selectedDayRepository;
+  final EntertainmentRepository entertainmentRepository;
+  final HoroscopeCacheRepository horoscopeCacheRepository;
+  final HoroscopeSource horoscopeSource;
 
   static Future<DependencyInjector> create() async {
     final store = await SharedPreferencesKeyValueStore.create();
@@ -65,6 +76,12 @@ final class DependencyInjector {
       newsRepository: newsRepository,
       newsMarksRepository: LocalNewsMarksRepository(documents),
       selectedDayRepository: LocalSelectedDayRepository(documents),
+      entertainmentRepository: LocalEntertainmentRepository(documents),
+      horoscopeCacheRepository: LocalHoroscopeCache(documents),
+      horoscopeSource: VedikaHoroscopeClient(
+        httpClient: httpClient,
+        config: config,
+      ),
     );
   }
 }

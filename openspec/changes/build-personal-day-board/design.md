@@ -303,35 +303,38 @@ assignment requires visible, explainable logic.
 
 ### Vedika horoscope
 
-- Endpoint `GET /v2/daily/horoscope/{sign}?date=YYYY-MM-DD&lang=ru|en`, bearer
-  key from `--dart-define=VEDIKA_API_KEY`.
-- Cache key `sign|date|lang`; the payload is stored with the cache entry and is
-  reused for that date. No automatic retries, so a paid call is never repeated
-  by a rebuild, locale listener or animation.
-- In-flight de-duplication: a second request for the same key while one is
-  running waits for the first.
-- Production vs demo is decided at bootstrap: with a key, production base URL;
-  without a key, the keyless sandbox and a visible `Демо` badge plus a note
-  that demo fixtures do not follow the selected date. `meta.sample` and
-  `meta.contentMode` from Vedika are not hidden.
+- Endpoint `GET /v2/daily/horoscope/{sign}?date=today&lang=ru|en`, bearer key
+  from `--dart-define=VEDIKA_API_KEY`. Entertainment always uses today's local
+  date, independent of the calendar selection.
+- Cache key `sign|date|lang`; payloads are stored in a capped map (120 entries)
+  and reused. No automatic retries, so a paid call is never repeated by a
+  rebuild or animation. In-flight requests for the same key share one future.
+- With a key, production base URL; without one, the horoscope section shows a
+  setup message and makes no request (the Vedika sandbox does not send CORS
+  headers for browser calls). If a response is explicitly marked as a sample,
+  the demo badge is still shown.
 - Error mapping: 401 invalid key, 402 insufficient balance, 429/5xx/network →
-  unavailable with retry; the rest of the entertainment tile stays usable.
-- Locale change invalidates only the display selection, not the cache of the
-  other language.
+  the horoscope section shows an error and retry; tarot, dice and affirmation
+  remain usable.
+- Locale changes use a separate cache entry; translation fallback is surfaced
+  with a small note.
 
 ### Local entertainment
 
-- Affirmation: 24+ curated phrases per locale; index from a stable hash of
-  `date|sign` modulo the list length. Deterministic, no storage needed.
-- Tarot: 22 Major Arcana with localized name and meaning, drawn with
-  `Random()`. The day stores the current card and a history of the last 10
-  draws; re-draw requires a confirmation dialog and replaces the current card.
-- Dice: value 1..6 stored per date with the last 10 rolls as history; re-roll
-  uses the same confirmation pattern.
-- All results live in the entertainment repository keyed by `DateOnly`, so
-  switching dates restores each day's state.
-- The tile always renders one visible disclaimer and an info action that opens
-  the localized repeat rules.
+- Affirmation: 12+ curated phrases per locale; index from a stable hash of
+  `today|sign` modulo the list length. Deterministic, no storage.
+- Tarot: full 78-card deck (22 Major + 56 Minor), upright only, with localized
+  names and short meanings. Five face-down candidates are drawn from the deck;
+  the user picks one. One card per local day, no re-draw, no history. The
+  current card is stored with its date.
+- Dice: one value 1..6 per local day, rolled after an action; no re-roll and no
+  history. The current value is stored with its date.
+- The repository stores only today's current tarot and dice. A stored entry
+  from another date is treated as empty.
+- The tile always shows an entertainment disclaimer and a rules dialog that
+  explains the one-result-per-day, no-repeat, no-history behavior.
+- `ZodiacSign` moves to `core/domain` so entertainment does not import the
+  profile feature.
 
 ### Localization and theme
 

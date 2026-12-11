@@ -1,6 +1,9 @@
 import 'package:day_board/core/domain/interest.dart';
+import 'package:day_board/core/domain/zodiac_sign.dart';
 import 'package:day_board/features/calendar/presentation/calendar_tile.dart';
 import 'package:day_board/features/calendar/presentation/events_of_day_tile.dart';
+import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
+import 'package:day_board/features/entertainment/presentation/entertainment_tile.dart';
 import 'package:day_board/features/habits/presentation/habits_tile.dart';
 import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/news/presentation/news_tile.dart';
@@ -20,11 +23,32 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   bool _newsStarted = false;
+  bool _entertainmentStarted = false;
+  String? _locale;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrapNews());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bootstrapNews();
+      _bootstrapEntertainment();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context).languageCode;
+    if (_locale == null) {
+      _locale = locale;
+    } else if (_locale != locale) {
+      _locale = locale;
+      if (_entertainmentStarted) {
+        context.read<EntertainmentBloc>().add(
+          EntertainmentLocaleChanged(locale),
+        );
+      }
+    }
   }
 
   void _bootstrapNews() {
@@ -46,9 +70,28 @@ class _DashboardPageState extends State<DashboardPage> {
     news.add(const NewsStarted());
   }
 
+  void _bootstrapEntertainment() {
+    if (!mounted || _entertainmentStarted) {
+      return;
+    }
+    final sign = _profileSign(context.read<ProfileBloc>().state);
+    if (sign == null) {
+      return;
+    }
+    _entertainmentStarted = true;
+    context.read<EntertainmentBloc>().add(EntertainmentSignChanged(sign));
+  }
+
   Set<Interest>? _profileInterests(ProfileState state) {
     if (state is ProfileLoaded && state.profile != null) {
       return state.profile!.interests;
+    }
+    return null;
+  }
+
+  ZodiacSign? _profileSign(ProfileState state) {
+    if (state is ProfileLoaded && state.profile != null) {
+      return state.profile!.zodiac;
     }
     return null;
   }
@@ -59,19 +102,28 @@ class _DashboardPageState extends State<DashboardPage> {
       listenWhen: (previous, next) {
         final previousInterests = _profileInterests(previous);
         final nextInterests = _profileInterests(next);
-        if (previousInterests == null || nextInterests == null) {
-          return false;
-        }
-        return !setEquals(previousInterests, nextInterests);
+        final interestsChanged =
+            previousInterests != null &&
+            nextInterests != null &&
+            !setEquals(previousInterests, nextInterests);
+        return interestsChanged || _profileSign(previous) != _profileSign(next);
       },
       listener: (context, state) {
         if (!_newsStarted) {
           _bootstrapNews();
-          return;
+        }
+        if (!_entertainmentStarted) {
+          _bootstrapEntertainment();
         }
         final interests = _profileInterests(state);
-        if (interests != null) {
+        if (_newsStarted && interests != null) {
           context.read<NewsBloc>().add(NewsInterestsChanged(interests));
+        }
+        final sign = _profileSign(state);
+        if (_entertainmentStarted && sign != null) {
+          context.read<EntertainmentBloc>().add(
+            EntertainmentSignChanged(sign),
+          );
         }
       },
       child: Scaffold(
@@ -95,6 +147,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     HabitsTile(),
                     SizedBox(height: 16),
                     NewsTile(),
+                    SizedBox(height: 16),
+                    EntertainmentTile(),
                   ],
                 ),
               ),

@@ -59,13 +59,13 @@
 
 ## 7. Entertainment
 
-- [ ] 7.1 Implement the Vedika client for `/v2/daily/horoscope/{sign}` with date, lang, bearer auth, production/sandbox base selection and error mapping; verify unit tests for request parameters, ru/en lang, 401, 402, 429 and network failure.
-- [ ] 7.2 Implement horoscope caching per sign/date/lang with in-flight de-duplication and manual retry; verify bloc tests that a repeated selection makes no second request and that a new date does.
-- [ ] 7.3 Implement the local affirmation catalog for ru/en with deterministic date+sign selection; verify unit tests for stability within a day, change across days and both locales.
-- [ ] 7.4 Implement the 22-card tarot deck with localized names and meanings, per-date current result, re-draw confirmation logic and last-10 history; verify unit tests for draw, replace, cancel and history order.
-- [ ] 7.5 Implement the dice roll with per-date current value, re-roll confirmation logic and last-10 history; verify unit tests for range 1..6, replace, cancel and history order.
-- [ ] 7.6 Build the entertainment tile: horoscope card with demo badge and selected-date note, affirmation card, face-down tarot fan and flip, dice roll animation, rules dialog and visible entertainment disclaimer; verify widget tests for initial hidden state, reveal after action, rules content and disclaimer.
-- [ ] 7.7 Verify date switching, locale switching and reload restore the horoscope, tarot and dice for the selected day; verify a widget test that toggles between two dates and recreates the app.
+- [x] 7.1 Implement the Vedika client for `/v2/daily/horoscope/{sign}` with today's date, lang, bearer auth, production base and no-key guard; verify unit tests for request parameters, ru/en lang, missing key, 401, 402, 429 and network failure.
+- [x] 7.2 Implement horoscope caching per sign/date/lang with a capped cache, in-flight de-duplication and manual retry; verify bloc tests that a repeated selection makes no second request and that a new date/sign/language does.
+- [x] 7.3 Implement the local affirmation catalog for ru/en with deterministic date+sign selection; verify unit tests for stability within a day, range and both locales.
+- [x] 7.4 Implement the 78-card upright tarot deck with localized Major/Minor names and short meanings, five face-down candidates, one card per day, no repeat and no history; verify unit and bloc tests for deck size, draw, ignored second draw and persistence.
+- [x] 7.5 Implement the dice roll with one value 1..6 per day, no re-roll and no history; verify unit and bloc tests for range, ignored second roll and persistence.
+- [x] 7.6 Build the entertainment tile: today-only heading, disclaimer, horoscope loading/error/setup/demo states, affirmation, face-down tarot selection, dice roll, rules dialog and save feedback; verify widget tests for hidden initial state, reveal after action, rules, demo, error retry and both locales.
+- [x] 7.7 Verify today-only behavior, sign and locale changes, per-day restoration after reload and responsive layout at 360/900/1440 px; verify widget tests for app recreation and no-repeat results.
 
 ## 8. Dashboard shell
 

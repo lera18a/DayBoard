@@ -2,207 +2,199 @@
 
 ## Purpose
 
-Defines the entertainment tile: a daily horoscope from Vedika for the profile
-zodiac sign and selected date, a locally generated daily affirmation, a tarot
-draw and a dice roll that appear only after the user acts, the rules for
-repeating them, and clear entertainment disclaimers.
+Defines the entertainment tile: a Vedika horoscope for today, a local daily
+affirmation, a 78-card upright tarot draw and a dice roll, all for the current
+day only, with visible entertainment disclaimers and explicit no-repeat rules.
 
 ## ADDED Requirements
 
-### Requirement: Daily horoscope
+### Requirement: Today-only entertainment
 
-When a birth date is saved, the application SHALL request the daily horoscope
-for the calculated zodiac sign, the selected date and the active locale, and
-SHALL show the prediction, theme, energy rating, lucky color and lucky number.
+The entertainment tile SHALL always use the current local date and SHALL NOT
+change when another calendar day is selected.
 
-#### Scenario: Horoscope for the selected date
+#### Scenario: Calendar selects another day
 
-- **WHEN** the user selects 5 December and has a saved Aries birth date
-- **THEN** the horoscope request uses the aries sign and the date 2026-12-05 rather than today's date
+- **WHEN** the user selects a past or future day in the calendar
+- **THEN** the entertainment tile still shows today's horoscope, affirmation, tarot and dice
 
-#### Scenario: Horoscope follows the locale
+#### Scenario: Next day
 
-- **WHEN** the application locale is ru
-- **THEN** the horoscope request asks for Russian text and displays the Russian result
+- **WHEN** the local date changes
+- **THEN** the tile offers a new horoscope, affirmation, tarot card and dice value
 
-#### Scenario: Sign changes with birth date
+### Requirement: Horoscope by sign and date
 
-- **WHEN** the user changes the birth date to a date with a different zodiac sign
-- **THEN** the horoscope tile requests the horoscope for the new sign
+When a birth date exists, the application SHALL request the daily horoscope for
+the calculated zodiac sign, today's local date and the active locale, and SHALL
+show the prediction, theme, energy rating, lucky colour, lucky number,
+compatible sign and moon phase.
 
-### Requirement: Horoscope requires a profile
+#### Scenario: Horoscope loaded
 
-The horoscope SHALL NOT request or invent content before a validated birth date
-exists.
+- **WHEN** the horoscope request succeeds for a Sagittarius profile
+- **THEN** the tile shows the prediction and metadata for Sagittarius and today
 
-#### Scenario: No birth date
+#### Scenario: Locale switch
 
-- **WHEN** the profile has no birth date
-- **THEN** the entertainment tile explains that a birth date is required and shows no horoscope text
+- **WHEN** the application locale changes
+- **THEN** the horoscope uses the new language and its own cache entry
 
 ### Requirement: Horoscope cache
 
-The application SHALL cache the horoscope per zodiac sign, date and locale and
-SHALL NOT repeat the paid request for the same key.
+The application SHALL cache the horoscope per sign, date and locale and SHALL
+NOT repeat the paid request for the same key.
 
-#### Scenario: Reopen the same day
+#### Scenario: Reopen today
 
-- **WHEN** the user leaves the date and returns to it later in the same session or after a reload
+- **WHEN** the user reloads the page on the same day
 - **THEN** the cached horoscope is shown without a new API request
 
-#### Scenario: Different date
+#### Scenario: Different language
 
-- **WHEN** the user selects another date
-- **THEN** the application requests or loads the horoscope for that date
+- **WHEN** the user switches the locale
+- **THEN** the application uses the cache or one request for that language
 
 ### Requirement: Horoscope failure
 
-When the horoscope source is unavailable or returns an error, the tile SHALL
-show a localized notice and a retry control without hiding the rest of the
-entertainment tile.
+When Vedika is unavailable or returns an error, the horoscope section SHALL
+show a localized message and a retry control while tarot, dice and affirmation
+remain usable.
 
 #### Scenario: API error
 
 - **WHEN** Vedika returns an error or cannot be reached
-- **THEN** the horoscope area shows the error notice and retry while tarot, dice and affirmation remain usable
+- **THEN** only the horoscope section shows the error and retry
 
 #### Scenario: Retry succeeds
 
 - **WHEN** the user retries and the request succeeds
-- **THEN** the horoscope is replaced with the result and cached
+- **THEN** the horoscope replaces the error and is cached
 
-### Requirement: Keyless demo mode
+### Requirement: Missing key setup
 
-When no Vedika key is configured, the application SHALL use the keyless Vedika
-sandbox, SHALL label the horoscope as demo content and SHALL explain that demo
-data does not follow the selected date.
+When no Vedika key is configured, the horoscope section SHALL show a localized
+setup message and SHALL not call the API; the rest of the entertainment tile
+SHALL remain usable.
 
-#### Scenario: No key configured
+#### Scenario: No key
 
-- **WHEN** the application starts without a Vedika API key
-- **THEN** the horoscope tile shows sandbox content with a visible «Демо» label and a note about the selected-date limitation
+- **WHEN** the application starts without `VEDIKA_API_KEY`
+- **THEN** the horoscope section shows a key/setup message, no request is made and tarot, dice and affirmation stay usable
 
 #### Scenario: Key configured
 
-- **WHEN** a Vedika API key is provided
-- **THEN** the demo label is removed and requests use the production endpoint
+- **WHEN** a Vedika key is provided
+- **THEN** requests use the production endpoint and the horoscope is shown
 
 ### Requirement: Daily affirmation
 
-The application SHALL show a local daily affirmation for the selected date and
-zodiac sign that is deterministic for that day, is available in both locales,
-and does not require a network request.
+The application SHALL show a local affirmation for today and the profile zodiac
+sign, deterministic for that day, available in both locales and requiring no
+network request.
 
 #### Scenario: Same affirmation during the day
 
-- **WHEN** the user reloads or reopens the same date
+- **WHEN** the user reloads or reopens the tile
 - **THEN** the same affirmation is shown
 
-#### Scenario: Next date changes the affirmation
+#### Scenario: Next day changes it
 
-- **WHEN** the user selects the next date
-- **THEN** the affirmation is recalculated and may show another phrase
+- **WHEN** the local date changes
+- **THEN** the affirmation is recalculated
+
+### Requirement: 78-card tarot deck
+
+The tarot SHALL use a full 78-card deck (22 Major and 56 Minor Arcana) in
+upright position only, with a localized name and a short meaning for every card.
+
+#### Scenario: Deck size
+
+- **WHEN** the tarot section renders face-down candidates
+- **THEN** it draws from the 78-card upright deck
+
+#### Scenario: Card content
+
+- **WHEN** a card is revealed
+- **THEN** its localized name and short meaning are shown
 
 ### Requirement: Tarot draw after action
 
-The tarot card SHALL appear only after the user performs a draw action, and the
-drawn card SHALL show its name, an illustration or symbol and a localized
-meaning.
+The tarot card SHALL appear only after the user selects one of five face-down
+cards, and the result SHALL be stored for today.
 
 #### Scenario: Initial state
 
-- **WHEN** the user opens a date with no tarot result
-- **THEN** the tile shows face-down cards and a draw control without revealing a card
+- **WHEN** the user opens the tile and has not drawn a card today
+- **THEN** five face-down cards are shown with no revealed card
 
 #### Scenario: Draw a card
 
-- **WHEN** the user selects a face-down card and confirms the draw
-- **THEN** the chosen card flips and its name and meaning are shown
+- **WHEN** the user selects a face-down card
+- **THEN** one card is revealed and its name and meaning are shown
 
-### Requirement: Tarot repeat rule
+#### Scenario: Reload restores the card
 
-The application SHALL store at most one current tarot card per date. A re-draw
-SHALL require confirmation, SHALL replace the current card and SHALL keep the
-previous draws in a local history.
+- **WHEN** the user reloads the page after drawing
+- **THEN** the same card of the day is shown
 
-#### Scenario: Return to the same date
+### Requirement: No tarot repeat
 
-- **WHEN** the user draws a card, leaves the date and returns
-- **THEN** the previously drawn card is shown without drawing again
+The application SHALL allow only one tarot card per local day and SHALL NOT
+offer a re-draw or keep a draw history.
 
-#### Scenario: Re-draw replaces
+#### Scenario: Card already drawn
 
-- **WHEN** the user confirms a re-draw
-- **THEN** the day shows the new card and the previous card is recorded in history
-
-#### Scenario: Re-draw cancelled
-
-- **WHEN** the user cancels the re-draw confirmation
-- **THEN** the current card stays unchanged
+- **WHEN** today's card exists
+- **THEN** the face-down selection is replaced by the card and a message that a new card is available tomorrow, with no re-draw control
 
 ### Requirement: Dice roll after action
 
-The dice SHALL produce a value from 1 to 6 only after the user rolls, SHALL
-display it as the day's number, and SHALL store one current value per date.
+The dice SHALL produce one value from 1 to 6 only after the user rolls it,
+SHALL display it as today's number and SHALL store it for today.
 
 #### Scenario: Initial dice state
 
-- **WHEN** the user opens a date with no dice result
+- **WHEN** no dice value exists for today
 - **THEN** the tile shows an unrolled die and a roll control
 
 #### Scenario: Roll
 
 - **WHEN** the user presses roll
-- **THEN** the die animates and the resulting number from 1 to 6 is shown as the day's number
+- **THEN** the die animates and the resulting value from 1 to 6 is shown as today's number
 
-### Requirement: Dice repeat rule
+#### Scenario: Reload restores the value
 
-A re-roll SHALL require confirmation, SHALL replace the current day's number
-and SHALL keep previous rolls in a local history.
+- **WHEN** the user reloads after rolling
+- **THEN** the same value is shown
 
-#### Scenario: Re-roll replaces
+### Requirement: No dice repeat
 
-- **WHEN** the user confirms a re-roll
-- **THEN** the new value becomes the day's number and the previous value appears in history
+The application SHALL allow only one dice value per local day and SHALL NOT
+offer a re-roll or keep a roll history.
 
-#### Scenario: Re-roll cancelled
+#### Scenario: Value already rolled
 
-- **WHEN** the user cancels the re-roll confirmation
-- **THEN** the current day's number stays unchanged
+- **WHEN** today's dice value exists
+- **THEN** the roll control is replaced by the value and a message that a new number is available tomorrow, with no re-roll control
 
 ### Requirement: Entertainment disclaimer
 
 The application SHALL label the horoscope, affirmation, tarot and dice as
-entertainment and SHALL NOT present them as predictions, medical advice or
-real news.
+entertainment and SHALL NOT present them as predictions, medical advice or real
+news.
 
 #### Scenario: Disclaimer visible
 
 - **WHEN** the entertainment tile is rendered
 - **THEN** a visible note states that the content is for entertainment only
 
-#### Scenario: No prediction wording
+### Requirement: Rules explained in the interface
 
-- **WHEN** any entertainment result is displayed
-- **THEN** it is not described as a forecast, guarantee or factual news
-
-### Requirement: Repeat rules explained in the interface
-
-The entertainment tile SHALL provide an explanation of the repeat rules for
-tarot and dice, including the one-result-per-date rule, replacement on
-confirmation and the stored history.
+The entertainment tile SHALL explain the rules: one horoscope, affirmation,
+tarot card and dice value per today, no repeats and no stored history.
 
 #### Scenario: Open rules
 
 - **WHEN** the user opens the rules control
-- **THEN** a localized explanation covers tarot, dice and the one-result-per-date behavior
-
-### Requirement: Per-day entertainment persistence
-
-The application SHALL restore the horoscope, affirmation, tarot card and dice
-value for the selected date after a page reload.
-
-#### Scenario: Reload restores results
-
-- **WHEN** the user draws tarot and rolls the dice on 5 December, then reloads with 5 December selected
-- **THEN** the same card and the same day's number are shown
+- **THEN** a localized explanation covers the one-result-per-day rule and the absence of repeats and history

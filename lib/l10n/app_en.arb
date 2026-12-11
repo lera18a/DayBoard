@@ -281,5 +281,195 @@
   "failureStorage": "Could not read or save local data.",
   "failureNotFound": "The requested data was not found.",
   "failureUnavailable": "The data source is temporarily unavailable.",
-  "failureUnknown": "Something went wrong. Try again."
+  "failureUnknown": "Something went wrong. Try again.",
+  "tarotMajor0Name": "The Fool",
+  "tarotMajor0Meaning": "A fresh start, curiosity and trusting the unknown.",
+  "tarotMajor1Name": "The Magician",
+  "tarotMajor1Meaning": "Willpower, skill and turning ideas into action.",
+  "tarotMajor2Name": "The High Priestess",
+  "tarotMajor2Meaning": "Intuition, inner knowledge and quiet observation.",
+  "tarotMajor3Name": "The Empress",
+  "tarotMajor3Meaning": "Care, abundance and creative growth.",
+  "tarotMajor4Name": "The Emperor",
+  "tarotMajor4Meaning": "Structure, authority and steady control.",
+  "tarotMajor5Name": "The Hierophant",
+  "tarotMajor5Meaning": "Tradition, learning and shared values.",
+  "tarotMajor6Name": "The Lovers",
+  "tarotMajor6Meaning": "Connection, choice and honest attraction.",
+  "tarotMajor7Name": "The Chariot",
+  "tarotMajor7Meaning": "Determination, momentum and moving forward.",
+  "tarotMajor8Name": "Strength",
+  "tarotMajor8Meaning": "Courage, patience and gentle inner strength.",
+  "tarotMajor9Name": "The Hermit",
+  "tarotMajor9Meaning": "Solitude, reflection and seeking your own truth.",
+  "tarotMajor10Name": "Wheel of Fortune",
+  "tarotMajor10Meaning": "Change, cycles and a turning point.",
+  "tarotMajor11Name": "Justice",
+  "tarotMajor11Meaning": "Balance, fairness and clear responsibility.",
+  "tarotMajor12Name": "The Hanged Man",
+  "tarotMajor12Meaning": "A pause, a new perspective and letting go.",
+  "tarotMajor13Name": "Death",
+  "tarotMajor13Meaning": "Ending, transformation and making room for renewal.",
+  "tarotMajor14Name": "Temperance",
+  "tarotMajor14Meaning": "Moderation, patience and blending opposites.",
+  "tarotMajor15Name": "The Devil",
+  "tarotMajor15Meaning": "Attachment, temptation and facing a limit.",
+  "tarotMajor16Name": "The Tower",
+  "tarotMajor16Meaning": "Sudden change, disruption and rebuilding.",
+  "tarotMajor17Name": "The Star",
+  "tarotMajor17Meaning": "Hope, healing and quiet inspiration.",
+  "tarotMajor18Name": "The Moon",
+  "tarotMajor18Meaning": "Uncertainty, dreams and listening to intuition.",
+  "tarotMajor19Name": "The Sun",
+  "tarotMajor19Meaning": "Joy, clarity and visible success.",
+  "tarotMajor20Name": "Judgement",
+  "tarotMajor20Meaning": "Awakening, reckoning and a new calling.",
+  "tarotMajor21Name": "The World",
+  "tarotMajor21Meaning": "Completion, wholeness and a wider perspective.",
+  "tarotRankAceName": "Ace",
+  "tarotRankAceMeaning": "a new beginning",
+  "tarotRankTwoName": "Two",
+  "tarotRankTwoMeaning": "a choice or balance",
+  "tarotRankThreeName": "Three",
+  "tarotRankThreeMeaning": "growth and first results",
+  "tarotRankFourName": "Four",
+  "tarotRankFourMeaning": "stability and a pause",
+  "tarotRankFiveName": "Five",
+  "tarotRankFiveMeaning": "conflict and change",
+  "tarotRankSixName": "Six",
+  "tarotRankSixMeaning": "harmony and movement",
+  "tarotRankSevenName": "Seven",
+  "tarotRankSevenMeaning": "a test and assessment",
+  "tarotRankEightName": "Eight",
+  "tarotRankEightMeaning": "movement and speed",
+  "tarotRankNineName": "Nine",
+  "tarotRankNineMeaning": "near completion",
+  "tarotRankTenName": "Ten",
+  "tarotRankTenMeaning": "the end of a cycle",
+  "tarotRankPageName": "Page",
+  "tarotRankPageMeaning": "curiosity and a first step",
+  "tarotRankKnightName": "Knight",
+  "tarotRankKnightMeaning": "action and pursuit",
+  "tarotRankQueenName": "Queen",
+  "tarotRankQueenMeaning": "care and maturity",
+  "tarotRankKingName": "King",
+  "tarotRankKingMeaning": "mastery and control",
+  "tarotSuitWandsName": "Wands",
+  "tarotSuitWandsTheme": "energy, will and action",
+  "tarotSuitCupsName": "Cups",
+  "tarotSuitCupsTheme": "feelings, relationships and inspiration",
+  "tarotSuitSwordsName": "Swords",
+  "tarotSuitSwordsTheme": "thoughts, decisions and conflict",
+  "tarotSuitPentaclesName": "Pentacles",
+  "tarotSuitPentaclesTheme": "money, work and the material world",
+  "affirmation0": "Today is enough. Start with one small step.",
+  "affirmation1": "You can move slowly and still arrive.",
+  "affirmation2": "Choose what gives you energy, not what drains it.",
+  "affirmation3": "A calm mind makes better decisions.",
+  "affirmation4": "One honest conversation can change the day.",
+  "affirmation5": "Rest is part of progress.",
+  "affirmation6": "Say no to what distracts you from what matters.",
+  "affirmation7": "You do not have to carry everything at once.",
+  "affirmation8": "Notice one good thing and let it grow.",
+  "affirmation9": "Your pace is the right pace for you.",
+  "affirmation10": "Ask for help before you are exhausted.",
+  "affirmation11": "Finish one thing before starting three.",
+  "entertainmentTitle": "Entertainment",
+  "entertainmentToday": "Today",
+  "entertainmentDisclaimer": "Entertainment only. Not a prediction, advice or real news.",
+  "entertainmentRules": "Rules",
+  "entertainmentRulesBody": "One horoscope, affirmation, tarot card and dice value per day. Results cannot be repeated and history is not stored. New results appear tomorrow.",
+  "entertainmentSaveFailed": "Could not save the result.",
+  "horoscopeTitle": "Horoscope",
+  "horoscopeDemo": "Demo",
+  "horoscopeDemoDateNote": "Demo data does not follow the selected date.",
+  "horoscopeThemeLabel": "Theme",
+  "horoscopeEnergy": "{rating}/5 energy",
+  "horoscopeLuckyColor": "Lucky colour: {value}",
+  "horoscopeLuckyNumber": "Lucky number: {value}",
+  "horoscopeCompatible": "Compatible sign: {value}",
+  "horoscopeMoon": "Moon: {value}",
+  "horoscopeTranslationFallback": "Translation may be incomplete.",
+  "horoscopeSetupBody": "Add VEDIKA_API_KEY with --dart-define and restart the app. See README.md.",
+  "affirmationTitle": "Daily affirmation",
+  "tarotTitle": "Tarot",
+  "tarotChooseCard": "Choose one card",
+  "tarotCardOfDay": "Card of the day",
+  "tarotAlreadyDrawn": "Today's card is already drawn. A new card appears tomorrow.",
+  "tarotFaceDownCard": "Face-down card {index}",
+  "diceTitle": "Dice",
+  "diceRoll": "Roll the dice",
+  "diceDayNumber": "Day's number: {value}",
+  "diceAlreadyRolled": "Today's number is already rolled. A new number appears tomorrow.",
+  "tarotMinorName": "{rank} of {suit}",
+  "tarotMinorMeaning": "A theme of {rankMeaning} in {suitTheme}.",
+  "@horoscopeEnergy": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "@horoscopeLuckyColor": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@horoscopeLuckyNumber": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@horoscopeCompatible": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@horoscopeMoon": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@diceDayNumber": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@tarotFaceDownCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "@tarotMinorName": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "@tarotMinorMeaning": {
+    "placeholders": {
+      "rankMeaning": {
+        "type": "String"
+      },
+      "suitTheme": {
+        "type": "String"
+      }
+    }
+  }
 }

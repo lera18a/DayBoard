@@ -89,7 +89,10 @@ void main() {
     expect(find.text('Hi, Anna!'), findsOneWidget);
     expect(find.text('Technology'), findsOneWidget);
     expect(find.text('Science'), findsOneWidget);
-    expect(find.text('Entertainment'), findsOneWidget);
+    expect(
+      find.byKey(const Key('interest-chip-entertainment')),
+      findsOneWidget,
+    );
     expect(repository.storedProfile?.name, 'Anna');
   });
 

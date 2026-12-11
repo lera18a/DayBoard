@@ -603,4 +603,405 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get failureUnknown => 'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get tarotMajor0Name => 'Шут';
+
+  @override
+  String get tarotMajor0Meaning =>
+      'Новое начало, любопытство и доверие неизвестному.';
+
+  @override
+  String get tarotMajor1Name => 'Маг';
+
+  @override
+  String get tarotMajor1Meaning =>
+      'Воля, мастерство и превращение идей в действие.';
+
+  @override
+  String get tarotMajor2Name => 'Верховная жрица';
+
+  @override
+  String get tarotMajor2Meaning =>
+      'Интуиция, внутреннее знание и тихое наблюдение.';
+
+  @override
+  String get tarotMajor3Name => 'Императрица';
+
+  @override
+  String get tarotMajor3Meaning => 'Забота, изобилие и творческий рост.';
+
+  @override
+  String get tarotMajor4Name => 'Император';
+
+  @override
+  String get tarotMajor4Meaning =>
+      'Структура, авторитет и устойчивый контроль.';
+
+  @override
+  String get tarotMajor5Name => 'Иерофант';
+
+  @override
+  String get tarotMajor5Meaning => 'Традиции, обучение и общие ценности.';
+
+  @override
+  String get tarotMajor6Name => 'Влюблённые';
+
+  @override
+  String get tarotMajor6Meaning => 'Связь, выбор и честное притяжение.';
+
+  @override
+  String get tarotMajor7Name => 'Колесница';
+
+  @override
+  String get tarotMajor7Meaning => 'Решимость, движение и стремление вперёд.';
+
+  @override
+  String get tarotMajor8Name => 'Сила';
+
+  @override
+  String get tarotMajor8Meaning =>
+      'Смелость, терпение и мягкая внутренняя сила.';
+
+  @override
+  String get tarotMajor9Name => 'Отшельник';
+
+  @override
+  String get tarotMajor9Meaning =>
+      'Уединение, размышление и поиск своей правды.';
+
+  @override
+  String get tarotMajor10Name => 'Колесо Фортуны';
+
+  @override
+  String get tarotMajor10Meaning => 'Перемены, циклы и поворотный момент.';
+
+  @override
+  String get tarotMajor11Name => 'Справедливость';
+
+  @override
+  String get tarotMajor11Meaning =>
+      'Баланс, справедливость и ясная ответственность.';
+
+  @override
+  String get tarotMajor12Name => 'Повешенный';
+
+  @override
+  String get tarotMajor12Meaning => 'Пауза, новый взгляд и умение отпускать.';
+
+  @override
+  String get tarotMajor13Name => 'Смерть';
+
+  @override
+  String get tarotMajor13Meaning =>
+      'Завершение, трансформация и место для обновления.';
+
+  @override
+  String get tarotMajor14Name => 'Умеренность';
+
+  @override
+  String get tarotMajor14Meaning =>
+      'Умеренность, терпение и соединение противоположностей.';
+
+  @override
+  String get tarotMajor15Name => 'Дьявол';
+
+  @override
+  String get tarotMajor15Meaning =>
+      'Привязанность, соблазн и встреча с ограничением.';
+
+  @override
+  String get tarotMajor16Name => 'Башня';
+
+  @override
+  String get tarotMajor16Meaning =>
+      'Внезапные перемены, разрушение и перестройка.';
+
+  @override
+  String get tarotMajor17Name => 'Звезда';
+
+  @override
+  String get tarotMajor17Meaning => 'Надежда, исцеление и тихое вдохновение.';
+
+  @override
+  String get tarotMajor18Name => 'Луна';
+
+  @override
+  String get tarotMajor18Meaning => 'Неопределённость, сны и доверие интуиции.';
+
+  @override
+  String get tarotMajor19Name => 'Солнце';
+
+  @override
+  String get tarotMajor19Meaning => 'Радость, ясность и видимый успех.';
+
+  @override
+  String get tarotMajor20Name => 'Суд';
+
+  @override
+  String get tarotMajor20Meaning => 'Пробуждение, переоценка и новый призыв.';
+
+  @override
+  String get tarotMajor21Name => 'Мир';
+
+  @override
+  String get tarotMajor21Meaning =>
+      'Завершённость, целостность и широкий взгляд.';
+
+  @override
+  String get tarotRankAceName => 'Ace';
+
+  @override
+  String get tarotRankAceMeaning => 'a new beginning';
+
+  @override
+  String get tarotRankTwoName => 'Two';
+
+  @override
+  String get tarotRankTwoMeaning => 'a choice or balance';
+
+  @override
+  String get tarotRankThreeName => 'Three';
+
+  @override
+  String get tarotRankThreeMeaning => 'growth and first results';
+
+  @override
+  String get tarotRankFourName => 'Four';
+
+  @override
+  String get tarotRankFourMeaning => 'stability and a pause';
+
+  @override
+  String get tarotRankFiveName => 'Five';
+
+  @override
+  String get tarotRankFiveMeaning => 'conflict and change';
+
+  @override
+  String get tarotRankSixName => 'Six';
+
+  @override
+  String get tarotRankSixMeaning => 'harmony and movement';
+
+  @override
+  String get tarotRankSevenName => 'Seven';
+
+  @override
+  String get tarotRankSevenMeaning => 'a test and assessment';
+
+  @override
+  String get tarotRankEightName => 'Eight';
+
+  @override
+  String get tarotRankEightMeaning => 'movement and speed';
+
+  @override
+  String get tarotRankNineName => 'Nine';
+
+  @override
+  String get tarotRankNineMeaning => 'near completion';
+
+  @override
+  String get tarotRankTenName => 'Ten';
+
+  @override
+  String get tarotRankTenMeaning => 'the end of a cycle';
+
+  @override
+  String get tarotRankPageName => 'Page';
+
+  @override
+  String get tarotRankPageMeaning => 'curiosity and a first step';
+
+  @override
+  String get tarotRankKnightName => 'Knight';
+
+  @override
+  String get tarotRankKnightMeaning => 'action and pursuit';
+
+  @override
+  String get tarotRankQueenName => 'Queen';
+
+  @override
+  String get tarotRankQueenMeaning => 'care and maturity';
+
+  @override
+  String get tarotRankKingName => 'King';
+
+  @override
+  String get tarotRankKingMeaning => 'mastery and control';
+
+  @override
+  String get tarotSuitWandsName => 'Wands';
+
+  @override
+  String get tarotSuitWandsTheme => 'energy, will and action';
+
+  @override
+  String get tarotSuitCupsName => 'Cups';
+
+  @override
+  String get tarotSuitCupsTheme => 'feelings, relationships and inspiration';
+
+  @override
+  String get tarotSuitSwordsName => 'Swords';
+
+  @override
+  String get tarotSuitSwordsTheme => 'thoughts, decisions and conflict';
+
+  @override
+  String get tarotSuitPentaclesName => 'Pentacles';
+
+  @override
+  String get tarotSuitPentaclesTheme => 'money, work and the material world';
+
+  @override
+  String get affirmation0 =>
+      'Сегодняшнего дня достаточно. Начните с одного маленького шага.';
+
+  @override
+  String get affirmation1 => 'Можно двигаться медленно и всё равно прийти.';
+
+  @override
+  String get affirmation2 =>
+      'Выбирайте то, что даёт энергию, а не то, что её забирает.';
+
+  @override
+  String get affirmation3 => 'Спокойный ум принимает лучшие решения.';
+
+  @override
+  String get affirmation4 => 'Один честный разговор может изменить день.';
+
+  @override
+  String get affirmation5 => 'Отдых — часть движения вперёд.';
+
+  @override
+  String get affirmation6 => 'Говорите «нет» тому, что уводит от главного.';
+
+  @override
+  String get affirmation7 => 'Не обязательно нести всё сразу.';
+
+  @override
+  String get affirmation8 => 'Замечайте одно хорошее и позволяйте ему расти.';
+
+  @override
+  String get affirmation9 => 'Ваш темп — правильный для вас.';
+
+  @override
+  String get affirmation10 => 'Просите помощь до того, как устанете.';
+
+  @override
+  String get affirmation11 => 'Завершите одно дело, прежде чем начинать три.';
+
+  @override
+  String get entertainmentTitle => 'Развлечения';
+
+  @override
+  String get entertainmentToday => 'Сегодня';
+
+  @override
+  String get entertainmentDisclaimer =>
+      'Только для развлечения. Не прогноз, не совет и не реальные новости.';
+
+  @override
+  String get entertainmentRules => 'Правила';
+
+  @override
+  String get entertainmentRulesBody =>
+      'Один гороскоп, установка, карта Таро и число кубика на день. Повторить результат нельзя, история не сохраняется. Новые результаты появятся завтра.';
+
+  @override
+  String get entertainmentSaveFailed => 'Не удалось сохранить результат.';
+
+  @override
+  String get horoscopeTitle => 'Гороскоп';
+
+  @override
+  String get horoscopeDemo => 'Демо';
+
+  @override
+  String get horoscopeDemoDateNote =>
+      'Демо-данные не учитывают выбранную дату.';
+
+  @override
+  String get horoscopeThemeLabel => 'Тема';
+
+  @override
+  String horoscopeEnergy(int rating) {
+    return 'Энергия $rating/5';
+  }
+
+  @override
+  String horoscopeLuckyColor(String value) {
+    return 'Счастливый цвет: $value';
+  }
+
+  @override
+  String horoscopeLuckyNumber(int value) {
+    return 'Счастливое число: $value';
+  }
+
+  @override
+  String horoscopeCompatible(String value) {
+    return 'Совместимый знак: $value';
+  }
+
+  @override
+  String horoscopeMoon(String value) {
+    return 'Луна: $value';
+  }
+
+  @override
+  String get horoscopeTranslationFallback => 'Перевод может быть неполным.';
+
+  @override
+  String get horoscopeSetupBody =>
+      'Добавьте VEDIKA_API_KEY через --dart-define и перезапустите приложение. Подробнее — в README.md.';
+
+  @override
+  String get affirmationTitle => 'Установка дня';
+
+  @override
+  String get tarotTitle => 'Таро';
+
+  @override
+  String get tarotChooseCard => 'Выберите одну карту';
+
+  @override
+  String get tarotCardOfDay => 'Карта дня';
+
+  @override
+  String get tarotAlreadyDrawn =>
+      'Карта на сегодня уже выбрана. Новая появится завтра.';
+
+  @override
+  String tarotFaceDownCard(int index) {
+    return 'Карта рубашкой вверх $index';
+  }
+
+  @override
+  String get diceTitle => 'Кубик';
+
+  @override
+  String get diceRoll => 'Бросить кубик';
+
+  @override
+  String diceDayNumber(int value) {
+    return 'Число дня: $value';
+  }
+
+  @override
+  String get diceAlreadyRolled =>
+      'Число на сегодня уже выбрано. Новое появится завтра.';
+
+  @override
+  String tarotMinorName(String rank, String suit) {
+    return '$rank $suit';
+  }
+
+  @override
+  String tarotMinorMeaning(String rankMeaning, String suitTheme) {
+    return 'Тема: $rankMeaning в сфере $suitTheme.';
+  }
 }

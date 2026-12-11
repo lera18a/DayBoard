@@ -1,6 +1,6 @@
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/domain/interest.dart';
-import 'package:day_board/features/profile/domain/zodiac_sign.dart';
+import 'package:day_board/core/domain/zodiac_sign.dart';
 import 'package:flutter/foundation.dart';
 
 /// Saved personal profile.

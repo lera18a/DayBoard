@@ -1041,6 +1041,732 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get failureUnknown;
+
+  /// No description provided for @tarotMajor0Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Fool'**
+  String get tarotMajor0Name;
+
+  /// No description provided for @tarotMajor0Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh start, curiosity and trusting the unknown.'**
+  String get tarotMajor0Meaning;
+
+  /// No description provided for @tarotMajor1Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Magician'**
+  String get tarotMajor1Name;
+
+  /// No description provided for @tarotMajor1Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Willpower, skill and turning ideas into action.'**
+  String get tarotMajor1Meaning;
+
+  /// No description provided for @tarotMajor2Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The High Priestess'**
+  String get tarotMajor2Name;
+
+  /// No description provided for @tarotMajor2Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Intuition, inner knowledge and quiet observation.'**
+  String get tarotMajor2Meaning;
+
+  /// No description provided for @tarotMajor3Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Empress'**
+  String get tarotMajor3Name;
+
+  /// No description provided for @tarotMajor3Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Care, abundance and creative growth.'**
+  String get tarotMajor3Meaning;
+
+  /// No description provided for @tarotMajor4Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Emperor'**
+  String get tarotMajor4Name;
+
+  /// No description provided for @tarotMajor4Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Structure, authority and steady control.'**
+  String get tarotMajor4Meaning;
+
+  /// No description provided for @tarotMajor5Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hierophant'**
+  String get tarotMajor5Name;
+
+  /// No description provided for @tarotMajor5Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Tradition, learning and shared values.'**
+  String get tarotMajor5Meaning;
+
+  /// No description provided for @tarotMajor6Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lovers'**
+  String get tarotMajor6Name;
+
+  /// No description provided for @tarotMajor6Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection, choice and honest attraction.'**
+  String get tarotMajor6Meaning;
+
+  /// No description provided for @tarotMajor7Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Chariot'**
+  String get tarotMajor7Name;
+
+  /// No description provided for @tarotMajor7Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Determination, momentum and moving forward.'**
+  String get tarotMajor7Meaning;
+
+  /// No description provided for @tarotMajor8Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get tarotMajor8Name;
+
+  /// No description provided for @tarotMajor8Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Courage, patience and gentle inner strength.'**
+  String get tarotMajor8Meaning;
+
+  /// No description provided for @tarotMajor9Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hermit'**
+  String get tarotMajor9Name;
+
+  /// No description provided for @tarotMajor9Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Solitude, reflection and seeking your own truth.'**
+  String get tarotMajor9Meaning;
+
+  /// No description provided for @tarotMajor10Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel of Fortune'**
+  String get tarotMajor10Name;
+
+  /// No description provided for @tarotMajor10Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Change, cycles and a turning point.'**
+  String get tarotMajor10Meaning;
+
+  /// No description provided for @tarotMajor11Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Justice'**
+  String get tarotMajor11Name;
+
+  /// No description provided for @tarotMajor11Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance, fairness and clear responsibility.'**
+  String get tarotMajor11Meaning;
+
+  /// No description provided for @tarotMajor12Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hanged Man'**
+  String get tarotMajor12Name;
+
+  /// No description provided for @tarotMajor12Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A pause, a new perspective and letting go.'**
+  String get tarotMajor12Meaning;
+
+  /// No description provided for @tarotMajor13Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Death'**
+  String get tarotMajor13Name;
+
+  /// No description provided for @tarotMajor13Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending, transformation and making room for renewal.'**
+  String get tarotMajor13Meaning;
+
+  /// No description provided for @tarotMajor14Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperance'**
+  String get tarotMajor14Name;
+
+  /// No description provided for @tarotMajor14Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation, patience and blending opposites.'**
+  String get tarotMajor14Meaning;
+
+  /// No description provided for @tarotMajor15Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Devil'**
+  String get tarotMajor15Name;
+
+  /// No description provided for @tarotMajor15Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment, temptation and facing a limit.'**
+  String get tarotMajor15Meaning;
+
+  /// No description provided for @tarotMajor16Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Tower'**
+  String get tarotMajor16Name;
+
+  /// No description provided for @tarotMajor16Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudden change, disruption and rebuilding.'**
+  String get tarotMajor16Meaning;
+
+  /// No description provided for @tarotMajor17Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Star'**
+  String get tarotMajor17Name;
+
+  /// No description provided for @tarotMajor17Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Hope, healing and quiet inspiration.'**
+  String get tarotMajor17Meaning;
+
+  /// No description provided for @tarotMajor18Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon'**
+  String get tarotMajor18Name;
+
+  /// No description provided for @tarotMajor18Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertainty, dreams and listening to intuition.'**
+  String get tarotMajor18Meaning;
+
+  /// No description provided for @tarotMajor19Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun'**
+  String get tarotMajor19Name;
+
+  /// No description provided for @tarotMajor19Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Joy, clarity and visible success.'**
+  String get tarotMajor19Meaning;
+
+  /// No description provided for @tarotMajor20Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Judgement'**
+  String get tarotMajor20Name;
+
+  /// No description provided for @tarotMajor20Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Awakening, reckoning and a new calling.'**
+  String get tarotMajor20Meaning;
+
+  /// No description provided for @tarotMajor21Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The World'**
+  String get tarotMajor21Name;
+
+  /// No description provided for @tarotMajor21Meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion, wholeness and a wider perspective.'**
+  String get tarotMajor21Meaning;
+
+  /// No description provided for @tarotRankAceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ace'**
+  String get tarotRankAceName;
+
+  /// No description provided for @tarotRankAceMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'a new beginning'**
+  String get tarotRankAceMeaning;
+
+  /// No description provided for @tarotRankTwoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Two'**
+  String get tarotRankTwoName;
+
+  /// No description provided for @tarotRankTwoMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'a choice or balance'**
+  String get tarotRankTwoMeaning;
+
+  /// No description provided for @tarotRankThreeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Three'**
+  String get tarotRankThreeName;
+
+  /// No description provided for @tarotRankThreeMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'growth and first results'**
+  String get tarotRankThreeMeaning;
+
+  /// No description provided for @tarotRankFourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Four'**
+  String get tarotRankFourName;
+
+  /// No description provided for @tarotRankFourMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'stability and a pause'**
+  String get tarotRankFourMeaning;
+
+  /// No description provided for @tarotRankFiveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Five'**
+  String get tarotRankFiveName;
+
+  /// No description provided for @tarotRankFiveMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'conflict and change'**
+  String get tarotRankFiveMeaning;
+
+  /// No description provided for @tarotRankSixName.
+  ///
+  /// In en, this message translates to:
+  /// **'Six'**
+  String get tarotRankSixName;
+
+  /// No description provided for @tarotRankSixMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'harmony and movement'**
+  String get tarotRankSixMeaning;
+
+  /// No description provided for @tarotRankSevenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven'**
+  String get tarotRankSevenName;
+
+  /// No description provided for @tarotRankSevenMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'a test and assessment'**
+  String get tarotRankSevenMeaning;
+
+  /// No description provided for @tarotRankEightName.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight'**
+  String get tarotRankEightName;
+
+  /// No description provided for @tarotRankEightMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'movement and speed'**
+  String get tarotRankEightMeaning;
+
+  /// No description provided for @tarotRankNineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nine'**
+  String get tarotRankNineName;
+
+  /// No description provided for @tarotRankNineMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'near completion'**
+  String get tarotRankNineMeaning;
+
+  /// No description provided for @tarotRankTenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten'**
+  String get tarotRankTenName;
+
+  /// No description provided for @tarotRankTenMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'the end of a cycle'**
+  String get tarotRankTenMeaning;
+
+  /// No description provided for @tarotRankPageName.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get tarotRankPageName;
+
+  /// No description provided for @tarotRankPageMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'curiosity and a first step'**
+  String get tarotRankPageMeaning;
+
+  /// No description provided for @tarotRankKnightName.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get tarotRankKnightName;
+
+  /// No description provided for @tarotRankKnightMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'action and pursuit'**
+  String get tarotRankKnightMeaning;
+
+  /// No description provided for @tarotRankQueenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Queen'**
+  String get tarotRankQueenName;
+
+  /// No description provided for @tarotRankQueenMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'care and maturity'**
+  String get tarotRankQueenMeaning;
+
+  /// No description provided for @tarotRankKingName.
+  ///
+  /// In en, this message translates to:
+  /// **'King'**
+  String get tarotRankKingName;
+
+  /// No description provided for @tarotRankKingMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'mastery and control'**
+  String get tarotRankKingMeaning;
+
+  /// No description provided for @tarotSuitWandsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Wands'**
+  String get tarotSuitWandsName;
+
+  /// No description provided for @tarotSuitWandsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'energy, will and action'**
+  String get tarotSuitWandsTheme;
+
+  /// No description provided for @tarotSuitCupsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Cups'**
+  String get tarotSuitCupsName;
+
+  /// No description provided for @tarotSuitCupsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'feelings, relationships and inspiration'**
+  String get tarotSuitCupsTheme;
+
+  /// No description provided for @tarotSuitSwordsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Swords'**
+  String get tarotSuitSwordsName;
+
+  /// No description provided for @tarotSuitSwordsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'thoughts, decisions and conflict'**
+  String get tarotSuitSwordsTheme;
+
+  /// No description provided for @tarotSuitPentaclesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pentacles'**
+  String get tarotSuitPentaclesName;
+
+  /// No description provided for @tarotSuitPentaclesTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'money, work and the material world'**
+  String get tarotSuitPentaclesTheme;
+
+  /// No description provided for @affirmation0.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is enough. Start with one small step.'**
+  String get affirmation0;
+
+  /// No description provided for @affirmation1.
+  ///
+  /// In en, this message translates to:
+  /// **'You can move slowly and still arrive.'**
+  String get affirmation1;
+
+  /// No description provided for @affirmation2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what gives you energy, not what drains it.'**
+  String get affirmation2;
+
+  /// No description provided for @affirmation3.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm mind makes better decisions.'**
+  String get affirmation3;
+
+  /// No description provided for @affirmation4.
+  ///
+  /// In en, this message translates to:
+  /// **'One honest conversation can change the day.'**
+  String get affirmation4;
+
+  /// No description provided for @affirmation5.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is part of progress.'**
+  String get affirmation5;
+
+  /// No description provided for @affirmation6.
+  ///
+  /// In en, this message translates to:
+  /// **'Say no to what distracts you from what matters.'**
+  String get affirmation6;
+
+  /// No description provided for @affirmation7.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have to carry everything at once.'**
+  String get affirmation7;
+
+  /// No description provided for @affirmation8.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice one good thing and let it grow.'**
+  String get affirmation8;
+
+  /// No description provided for @affirmation9.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pace is the right pace for you.'**
+  String get affirmation9;
+
+  /// No description provided for @affirmation10.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for help before you are exhausted.'**
+  String get affirmation10;
+
+  /// No description provided for @affirmation11.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish one thing before starting three.'**
+  String get affirmation11;
+
+  /// No description provided for @entertainmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get entertainmentTitle;
+
+  /// No description provided for @entertainmentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get entertainmentToday;
+
+  /// No description provided for @entertainmentDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment only. Not a prediction, advice or real news.'**
+  String get entertainmentDisclaimer;
+
+  /// No description provided for @entertainmentRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get entertainmentRules;
+
+  /// No description provided for @entertainmentRulesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One horoscope, affirmation, tarot card and dice value per day. Results cannot be repeated and history is not stored. New results appear tomorrow.'**
+  String get entertainmentRulesBody;
+
+  /// No description provided for @entertainmentSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the result.'**
+  String get entertainmentSaveFailed;
+
+  /// No description provided for @horoscopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Horoscope'**
+  String get horoscopeTitle;
+
+  /// No description provided for @horoscopeDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo'**
+  String get horoscopeDemo;
+
+  /// No description provided for @horoscopeDemoDateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data does not follow the selected date.'**
+  String get horoscopeDemoDateNote;
+
+  /// No description provided for @horoscopeThemeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get horoscopeThemeLabel;
+
+  /// No description provided for @horoscopeEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating}/5 energy'**
+  String horoscopeEnergy(int rating);
+
+  /// No description provided for @horoscopeLuckyColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky colour: {value}'**
+  String horoscopeLuckyColor(String value);
+
+  /// No description provided for @horoscopeLuckyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky number: {value}'**
+  String horoscopeLuckyNumber(int value);
+
+  /// No description provided for @horoscopeCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible sign: {value}'**
+  String horoscopeCompatible(String value);
+
+  /// No description provided for @horoscopeMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon: {value}'**
+  String horoscopeMoon(String value);
+
+  /// No description provided for @horoscopeTranslationFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation may be incomplete.'**
+  String get horoscopeTranslationFallback;
+
+  /// No description provided for @horoscopeSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add VEDIKA_API_KEY with --dart-define and restart the app. See README.md.'**
+  String get horoscopeSetupBody;
+
+  /// No description provided for @affirmationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily affirmation'**
+  String get affirmationTitle;
+
+  /// No description provided for @tarotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarot'**
+  String get tarotTitle;
+
+  /// No description provided for @tarotChooseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one card'**
+  String get tarotChooseCard;
+
+  /// No description provided for @tarotCardOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Card of the day'**
+  String get tarotCardOfDay;
+
+  /// No description provided for @tarotAlreadyDrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s card is already drawn. A new card appears tomorrow.'**
+  String get tarotAlreadyDrawn;
+
+  /// No description provided for @tarotFaceDownCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Face-down card {index}'**
+  String tarotFaceDownCard(int index);
+
+  /// No description provided for @diceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get diceTitle;
+
+  /// No description provided for @diceRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the dice'**
+  String get diceRoll;
+
+  /// No description provided for @diceDayNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Day\'s number: {value}'**
+  String diceDayNumber(int value);
+
+  /// No description provided for @diceAlreadyRolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s number is already rolled. A new number appears tomorrow.'**
+  String get diceAlreadyRolled;
+
+  /// No description provided for @tarotMinorName.
+  ///
+  /// In en, this message translates to:
+  /// **'{rank} of {suit}'**
+  String tarotMinorName(String rank, String suit);
+
+  /// No description provided for @tarotMinorMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A theme of {rankMeaning} in {suitTheme}.'**
+  String tarotMinorMeaning(String rankMeaning, String suitTheme);
 }
 
 class _AppLocalizationsDelegate

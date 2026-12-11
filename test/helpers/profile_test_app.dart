@@ -8,6 +8,7 @@ import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
 import 'package:day_board/features/habits/domain/habit_repository.dart';
 import 'package:day_board/features/habits/presentation/habits_bloc.dart';
+import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:day_board/features/news/domain/news_repository.dart';
 import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
@@ -18,7 +19,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_calendar_repository.dart';
+import 'fake_entertainment_repositories.dart';
 import 'fake_habit_repository.dart';
+import 'fake_horoscope_source.dart';
 import 'fake_news_marks_repository.dart';
 import 'fake_news_repository.dart';
 import 'fake_selected_day_repository.dart';
@@ -36,6 +39,9 @@ Widget buildProfileTestApp({
   final habits = habitRepository ?? FakeHabitRepository();
   final news = newsRepository ?? FakeNewsRepository();
   final newsMarks = FakeNewsMarksRepository();
+  final entertainment = FakeEntertainmentRepository();
+  final horoscopeCache = FakeHoroscopeCache();
+  final horoscopeSource = FakeHoroscopeSource();
   final selectedDay = selectedDayRepository ?? FakeSelectedDayRepository();
 
   return MultiBlocProvider(
@@ -73,6 +79,15 @@ Widget buildProfileTestApp({
           clock: clock,
           initialLocale: locale.languageCode,
         ),
+      ),
+      BlocProvider<EntertainmentBloc>(
+        create: (_) => EntertainmentBloc(
+          horoscopeClient: horoscopeSource,
+          horoscopeCache: horoscopeCache,
+          repository: entertainment,
+          clock: clock,
+          initialLanguage: locale.languageCode,
+        )..add(const EntertainmentStarted()),
       ),
       BlocProvider<ProfileBloc>(
         create: (_) => ProfileBloc(repository: repository, clock: clock)

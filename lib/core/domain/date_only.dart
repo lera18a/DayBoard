@@ -34,6 +34,16 @@ final class DateOnly implements Comparable<DateOnly> {
     );
   }
 
+  static DateOnly? tryParse(String value) {
+    try {
+      return DateOnly.parse(value);
+    } on FormatException {
+      return null;
+    } on ArgumentError {
+      return null;
+    }
+  }
+
   factory DateOnly.fromDateTime(DateTime date) {
     return DateOnly._(date.year, date.month, date.day);
   }

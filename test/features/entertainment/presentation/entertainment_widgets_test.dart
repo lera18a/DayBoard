@@ -1,0 +1,202 @@
+import 'package:day_board/core/domain/app_failure.dart';
+import 'package:day_board/core/domain/date_only.dart';
+import 'package:day_board/core/domain/zodiac_sign.dart';
+import 'package:day_board/features/entertainment/domain/horoscope.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/entertainment_test_app.dart';
+import '../../../helpers/fake_entertainment_repositories.dart';
+import '../../../helpers/fake_horoscope_source.dart';
+import '../../../helpers/fixed_clock.dart';
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting();
+  });
+
+  final clock = FixedClock(DateTime.utc(2026, 12, 11, 10));
+
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> pumpEntertainment(
+    WidgetTester tester, {
+    FakeHoroscopeSource? source,
+    FakeHoroscopeCache? cache,
+    FakeEntertainmentRepository? repository,
+    Locale locale = const Locale('en'),
+  }) async {
+    await tester.pumpWidget(
+      buildEntertainmentTestApp(
+        horoscopeSource: source ?? FakeHoroscopeSource(),
+        horoscopeCache: cache ?? FakeHoroscopeCache(),
+        repository: repository ?? FakeEntertainmentRepository(),
+        clock: clock,
+        locale: locale,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('shows local entertainment and hidden tarot initially', (
+    tester,
+  ) async {
+    await pumpEntertainment(tester);
+
+    expect(find.byKey(const Key('entertainment-tile')), findsOneWidget);
+    expect(find.text('Prediction'), findsOneWidget);
+    expect(find.byKey(const Key('affirmation-section')), findsOneWidget);
+    expect(find.byKey(const Key('tarot-card-back-0')), findsOneWidget);
+    expect(find.text('Card of the day'), findsNothing);
+    expect(find.text('Day\'s number: 4'), findsNothing);
+    expect(find.byKey(const Key('dice-roll-button')), findsOneWidget);
+  });
+
+  testWidgets('reveals a tarot card after a draw and does not repeat', (
+    tester,
+  ) async {
+    final repository = FakeEntertainmentRepository();
+    await pumpEntertainment(tester, repository: repository);
+
+    await tapVisible(tester, find.byKey(const Key('tarot-card-back-0')));
+
+    expect(find.text('Card of the day'), findsOneWidget);
+    expect(find.textContaining('already drawn'), findsOneWidget);
+    expect(find.byKey(const Key('tarot-card-back-0')), findsNothing);
+    expect(repository.snapshot.tarot, isNotNull);
+  });
+
+  testWidgets('rolls the dice once and shows the day number', (tester) async {
+    final repository = FakeEntertainmentRepository();
+    await pumpEntertainment(tester, repository: repository);
+
+    await tapVisible(tester, find.byKey(const Key('dice-roll-button')));
+
+    expect(find.byKey(const Key('dice-day-number')), findsOneWidget);
+    expect(find.textContaining('already rolled'), findsOneWidget);
+    expect(find.byKey(const Key('dice-roll-button')), findsNothing);
+    expect(repository.snapshot.dice, isNotNull);
+  });
+
+  testWidgets('shows the entertainment rules and disclaimer', (tester) async {
+    await pumpEntertainment(tester);
+
+    expect(find.textContaining('Entertainment only'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('entertainment-rules-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rules'), findsOneWidget);
+    expect(find.textContaining('One horoscope'), findsOneWidget);
+    expect(find.textContaining('Entertainment only'), findsWidgets);
+
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rules'), findsNothing);
+  });
+
+  testWidgets('shows demo horoscope and date note', (tester) async {
+    final source = FakeHoroscopeSource(
+      horoscope: Horoscope(
+        sign: ZodiacSign.sagittarius,
+        date: DateOnly(2026, 12, 11),
+        language: 'en',
+        prediction: 'Demo prediction',
+        theme: 'career',
+        rating: 3,
+        luckyColor: 'Coral',
+        luckyNumber: 8,
+        compatibleSign: 'capricorn',
+        moonPhase: 'New moon',
+        moonPhaseEffect: 'Calm',
+        fetchedAt: DateTime.utc(2026, 12, 11, 10),
+        isDemo: true,
+        translationFallback: true,
+      ),
+    );
+    await pumpEntertainment(tester, source: source);
+
+    expect(find.byKey(const Key('horoscope-demo-badge')), findsOneWidget);
+    expect(find.textContaining('Demo data'), findsOneWidget);
+    expect(find.textContaining('Translation may be incomplete'), findsOneWidget);
+  });
+
+  testWidgets('shows horoscope error and retries without blocking the rest', (
+    tester,
+  ) async {
+    final source = FakeHoroscopeSource()..failure = const NetworkFailure();
+    await pumpEntertainment(tester, source: source);
+
+    expect(find.byKey(const Key('horoscope-error')), findsOneWidget);
+    expect(find.byKey(const Key('dice-roll-button')), findsOneWidget);
+    expect(find.byKey(const Key('tarot-card-back-0')), findsOneWidget);
+
+    source.failure = null;
+    await tester.tap(find.byKey(const Key('horoscope-retry')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Prediction'), findsOneWidget);
+    expect(find.byKey(const Key('horoscope-error')), findsNothing);
+  });
+
+  testWidgets('renders Russian labels', (tester) async {
+    await pumpEntertainment(tester, locale: const Locale('ru'));
+
+    expect(find.text('Развлечения'), findsOneWidget);
+    expect(find.text('Гороскоп'), findsOneWidget);
+    expect(find.text('Установка дня'), findsOneWidget);
+    expect(find.text('Таро'), findsOneWidget);
+    expect(find.text('Кубик'), findsOneWidget);
+  });
+
+  testWidgets('does not overflow at narrow and wide sizes', (tester) async {
+    for (final width in <double>[360, 900, 1440]) {
+      await tester.binding.setSurfaceSize(Size(width, 900));
+      await pumpEntertainment(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('entertainment-tile')), findsOneWidget);
+    }
+    await tester.binding.setSurfaceSize(null);
+  });
+
+  testWidgets('restores today results after app recreation', (tester) async {
+    final repository = FakeEntertainmentRepository();
+    final cache = FakeHoroscopeCache();
+
+    await pumpEntertainment(
+      tester,
+      repository: repository,
+      cache: cache,
+    );
+    await tapVisible(tester, find.byKey(const Key('tarot-card-back-0')));
+    await tapVisible(tester, find.byKey(const Key('dice-roll-button')));
+
+    final diceText = tester
+        .widget<Text>(find.byKey(const Key('dice-day-number')))
+        .data;
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+
+    await pumpEntertainment(
+      tester,
+      repository: repository,
+      cache: cache,
+    );
+
+    expect(find.text('Card of the day'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('dice-day-number'))).data,
+      diceText,
+    );
+    expect(find.byKey(const Key('dice-roll-button')), findsNothing);
+    expect(find.byKey(const Key('tarot-card-back-0')), findsNothing);
+  });
+}
