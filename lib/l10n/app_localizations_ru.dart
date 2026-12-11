@@ -42,6 +42,173 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsLanguage => 'Язык';
 
   @override
+  String get actionStart => 'Начать';
+
+  @override
+  String get actionDone => 'Готово';
+
+  @override
+  String get profileTitle => 'Профиль';
+
+  @override
+  String get profileEdit => 'Изменить';
+
+  @override
+  String get profileEditTitle => 'Редактировать профиль';
+
+  @override
+  String profileGreeting(String name) {
+    return 'Привет, $name!';
+  }
+
+  @override
+  String get profileGreetingAnonymous => 'Привет!';
+
+  @override
+  String get profileNameLabel => 'Имя';
+
+  @override
+  String get profileNameHint => 'Как к вам обращаться?';
+
+  @override
+  String get profileNameOptional => 'Необязательно';
+
+  @override
+  String get profileNameTooLong => 'Имя должно быть не длиннее 60 символов.';
+
+  @override
+  String get profileBirthDateLabel => 'Дата рождения';
+
+  @override
+  String get profileBirthDateHint => 'Выберите дату';
+
+  @override
+  String get profileBirthDateRequired => 'Укажите дату рождения.';
+
+  @override
+  String get profileBirthDateFuture => 'Дата рождения не может быть в будущем.';
+
+  @override
+  String get profileBirthDateTooOld =>
+      'Дата должна быть позже 1 января 1900 года.';
+
+  @override
+  String profileAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count года',
+      many: '$count лет',
+      few: '$count года',
+      one: '1 год',
+      zero: '0 лет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileInterestsTitle => 'Интересы';
+
+  @override
+  String get profileInterestsHint => 'Выберите 2–3 для начала';
+
+  @override
+  String get profileNoInterests =>
+      'Интересы не выбраны. Новости сортируются по вашим отметкам и свежести.';
+
+  @override
+  String get profileReset => 'Сбросить профиль';
+
+  @override
+  String get profileResetTitle => 'Сбросить профиль?';
+
+  @override
+  String get profileResetBody =>
+      'Имя, дата рождения и интересы будут удалены. События, привычки и отметки новостей останутся.';
+
+  @override
+  String get profileResetConfirm => 'Сбросить';
+
+  @override
+  String get profileOnboardingTitle => 'Расскажите о себе';
+
+  @override
+  String get profileOnboardingSubtitle =>
+      'Дата рождения определяет возраст, знак зодиака и ежедневный гороскоп.';
+
+  @override
+  String get zodiacAries => 'Овен';
+
+  @override
+  String get zodiacTaurus => 'Телец';
+
+  @override
+  String get zodiacGemini => 'Близнецы';
+
+  @override
+  String get zodiacCancer => 'Рак';
+
+  @override
+  String get zodiacLeo => 'Лев';
+
+  @override
+  String get zodiacVirgo => 'Дева';
+
+  @override
+  String get zodiacLibra => 'Весы';
+
+  @override
+  String get zodiacScorpio => 'Скорпион';
+
+  @override
+  String get zodiacSagittarius => 'Стрелец';
+
+  @override
+  String get zodiacCapricorn => 'Козерог';
+
+  @override
+  String get zodiacAquarius => 'Водолей';
+
+  @override
+  String get zodiacPisces => 'Рыбы';
+
+  @override
+  String get interestTechnology => 'Технологии';
+
+  @override
+  String get interestBusiness => 'Бизнес';
+
+  @override
+  String get interestScience => 'Наука';
+
+  @override
+  String get interestHealth => 'Здоровье';
+
+  @override
+  String get interestSports => 'Спорт';
+
+  @override
+  String get interestEntertainment => 'Развлечения';
+
+  @override
+  String get interestPolitics => 'Политика';
+
+  @override
+  String get interestWorld => 'Мир';
+
+  @override
+  String get interestFinance => 'Финансы';
+
+  @override
+  String get interestLifestyle => 'Лайфстайл';
+
+  @override
+  String get interestFood => 'Еда';
+
+  @override
+  String get interestGaming => 'Игры';
+
+  @override
   String get failureNetwork =>
       'Нет соединения с сервером. Проверьте сеть и попробуйте снова.';
 

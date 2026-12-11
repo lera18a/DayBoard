@@ -110,19 +110,19 @@ operation can be repeated.
 
 ### Requirement: First-run profile setup
 
-On first launch, without a saved birth date, the dashboard SHALL ask the user
-to enter their birth date before personalized horoscope content is shown, and
-SHALL allow the rest of the dashboard to remain usable.
+On first launch, without a saved birth date, the application SHALL show a
+blocking onboarding screen and SHALL NOT show the dashboard until a valid birth
+date is saved.
 
-#### Scenario: Prompt for birth date
+#### Scenario: Block the dashboard
 
-- **WHEN** the user opens the dashboard for the first time
-- **THEN** the profile tile asks for a birth date and the horoscope tile explains that it needs the birth date
+- **WHEN** the user opens the application for the first time
+- **THEN** the onboarding screen asks for a name, birth date and interests, and no dashboard tiles are shown
 
 #### Scenario: Setup completion
 
 - **WHEN** the user saves a valid birth date for the first time
-- **THEN** the horoscope tile starts showing content for the calculated zodiac sign without a reload
+- **THEN** the onboarding screen closes and the dashboard appears with the calculated zodiac sign
 
 ### Requirement: Keyboard and screen-reader access
 

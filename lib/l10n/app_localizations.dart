@@ -160,6 +160,306 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguage;
 
+  /// No description provided for @actionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get actionStart;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get profileEdit;
+
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}!'**
+  String profileGreeting(String name);
+
+  /// No description provided for @profileGreetingAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi!'**
+  String get profileGreetingAnonymous;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How should we address you?'**
+  String get profileNameHint;
+
+  /// No description provided for @profileNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get profileNameOptional;
+
+  /// No description provided for @profileNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 60 characters or fewer.'**
+  String get profileNameTooLong;
+
+  /// No description provided for @profileBirthDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileBirthDateLabel;
+
+  /// No description provided for @profileBirthDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get profileBirthDateHint;
+
+  /// No description provided for @profileBirthDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your date of birth.'**
+  String get profileBirthDateRequired;
+
+  /// No description provided for @profileBirthDateFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of birth cannot be in the future.'**
+  String get profileBirthDateFuture;
+
+  /// No description provided for @profileBirthDateTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'The date must be after 1 January 1900.'**
+  String get profileBirthDateTooOld;
+
+  /// No description provided for @profileAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 years} =1{1 year} other{{count} years}}'**
+  String profileAgeYears(int count);
+
+  /// No description provided for @profileInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get profileInterestsTitle;
+
+  /// No description provided for @profileInterestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 2–3 to start'**
+  String get profileInterestsHint;
+
+  /// No description provided for @profileNoInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'No interests selected yet. News is ranked by your marks and freshness.'**
+  String get profileNoInterests;
+
+  /// No description provided for @profileReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset profile'**
+  String get profileReset;
+
+  /// No description provided for @profileResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset profile?'**
+  String get profileResetTitle;
+
+  /// No description provided for @profileResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, birth date and interests will be cleared. Events, habits and news marks will stay.'**
+  String get profileResetBody;
+
+  /// No description provided for @profileResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get profileResetConfirm;
+
+  /// No description provided for @profileOnboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself'**
+  String get profileOnboardingTitle;
+
+  /// No description provided for @profileOnboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birth date sets your age, zodiac sign and daily horoscope.'**
+  String get profileOnboardingSubtitle;
+
+  /// No description provided for @zodiacAries.
+  ///
+  /// In en, this message translates to:
+  /// **'Aries'**
+  String get zodiacAries;
+
+  /// No description provided for @zodiacTaurus.
+  ///
+  /// In en, this message translates to:
+  /// **'Taurus'**
+  String get zodiacTaurus;
+
+  /// No description provided for @zodiacGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini'**
+  String get zodiacGemini;
+
+  /// No description provided for @zodiacCancer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancer'**
+  String get zodiacCancer;
+
+  /// No description provided for @zodiacLeo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leo'**
+  String get zodiacLeo;
+
+  /// No description provided for @zodiacVirgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Virgo'**
+  String get zodiacVirgo;
+
+  /// No description provided for @zodiacLibra.
+  ///
+  /// In en, this message translates to:
+  /// **'Libra'**
+  String get zodiacLibra;
+
+  /// No description provided for @zodiacScorpio.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorpio'**
+  String get zodiacScorpio;
+
+  /// No description provided for @zodiacSagittarius.
+  ///
+  /// In en, this message translates to:
+  /// **'Sagittarius'**
+  String get zodiacSagittarius;
+
+  /// No description provided for @zodiacCapricorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Capricorn'**
+  String get zodiacCapricorn;
+
+  /// No description provided for @zodiacAquarius.
+  ///
+  /// In en, this message translates to:
+  /// **'Aquarius'**
+  String get zodiacAquarius;
+
+  /// No description provided for @zodiacPisces.
+  ///
+  /// In en, this message translates to:
+  /// **'Pisces'**
+  String get zodiacPisces;
+
+  /// No description provided for @interestTechnology.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get interestTechnology;
+
+  /// No description provided for @interestBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get interestBusiness;
+
+  /// No description provided for @interestScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get interestScience;
+
+  /// No description provided for @interestHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get interestHealth;
+
+  /// No description provided for @interestSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get interestSports;
+
+  /// No description provided for @interestEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get interestEntertainment;
+
+  /// No description provided for @interestPolitics.
+  ///
+  /// In en, this message translates to:
+  /// **'Politics'**
+  String get interestPolitics;
+
+  /// No description provided for @interestWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get interestWorld;
+
+  /// No description provided for @interestFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get interestFinance;
+
+  /// No description provided for @interestLifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get interestLifestyle;
+
+  /// No description provided for @interestFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get interestFood;
+
+  /// No description provided for @interestGaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get interestGaming;
+
   /// No description provided for @failureNetwork.
   ///
   /// In en, this message translates to:

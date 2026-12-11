@@ -12,8 +12,14 @@ the product end to end.
 
 - Build a Flutter web single-page dashboard with distinct tiles for profile,
   calendar/events, habits, news and entertainment.
-- Profile: birth date with validation, calculated age and zodiac sign,
-  interest selection, persisted locally.
+- Profile: optional display name, birth date with validation, calculated age and
+  zodiac sign, interest selection with a small default set, persisted locally.
+- Dashboard: profile is split into two tiles — identity/birth date and
+  interests — and every profile change saves immediately after it is made.
+- First launch: a blocking onboarding screen asks for the birth date and stays
+  until a valid date is saved.
+- Profile reset: a confirmed reset action clears the profile and returns the
+  user to onboarding.
 - Calendar: month grid with day selection, event creation/editing/deletion
   (title, date, optional start/end time, description, color), day agenda and
   month markers. No recurrence, reminders or attendees.

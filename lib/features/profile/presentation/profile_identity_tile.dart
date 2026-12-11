@@ -1,0 +1,147 @@
+import 'package:day_board/core/domain/date_only.dart';
+import 'package:day_board/core/ui/theme/app_colors.dart';
+import 'package:day_board/core/ui/widgets/section_tile.dart';
+import 'package:day_board/features/profile/domain/user_profile.dart';
+import 'package:day_board/features/profile/presentation/profile_l10n.dart';
+import 'package:day_board/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ProfileIdentityTile extends StatelessWidget {
+  const ProfileIdentityTile({
+    super.key,
+    required this.profile,
+    required this.today,
+    required this.onEdit,
+    required this.onReset,
+  });
+
+  final UserProfile profile;
+  final DateOnly today;
+  final VoidCallback onEdit;
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context);
+    final name = profile.name.trim();
+    final greeting = name.isEmpty
+        ? l10n.profileGreetingAnonymous
+        : l10n.profileGreeting(name);
+
+    return SectionTile(
+      key: const Key('profile-identity-tile'),
+      title: l10n.profileTitle,
+      icon: Icons.person_outline,
+      action: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          IconButton(
+            key: const Key('profile-edit-button'),
+            onPressed: onEdit,
+            tooltip: l10n.profileEdit,
+            icon: const Icon(Icons.edit_outlined),
+          ),
+          PopupMenuButton<String>(
+            key: const Key('profile-menu-button'),
+            onSelected: (value) {
+              if (value == 'reset') {
+                onReset();
+              }
+            },
+            itemBuilder: (context) => <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: 'reset',
+                child: Text(l10n.profileReset),
+              ),
+            ],
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          CircleAvatar(
+            radius: 30,
+            backgroundColor: AppColors.primary,
+            foregroundColor: AppColors.background,
+            child: Text(
+              _avatarLabel(name, profile.zodiac.symbol),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: AppColors.background,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(greeting, style: Theme.of(context).textTheme.headlineSmall),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    _MetaChip(
+                      icon: Icons.event_outlined,
+                      label: profile.birthDate.formatLong(locale),
+                    ),
+                    _MetaChip(
+                      icon: Icons.cake_outlined,
+                      label: l10n.profileAgeYears(
+                        profile.ageOn(today),
+                      ),
+                    ),
+                    _MetaChip(
+                      label:
+                          '${profile.zodiac.symbol} ${profile.zodiac.label(l10n)}',
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _avatarLabel(String name, String zodiacSymbol) {
+    if (name.isEmpty) {
+      return zodiacSymbol;
+    }
+    final parts = name.split(RegExp(r'\s+')).where((part) => part.isNotEmpty);
+    final letters = parts.take(2).map((part) => part.substring(0, 1)).join();
+    return letters.toUpperCase();
+  }
+}
+
+class _MetaChip extends StatelessWidget {
+  const _MetaChip({required this.label, this.icon});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.pinkSurface,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (icon != null) ...<Widget>[
+            Icon(icon, size: 14, color: AppColors.muted),
+            const SizedBox(width: 6),
+          ],
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+        ],
+      ),
+    );
+  }
+}

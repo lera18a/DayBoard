@@ -8,6 +8,103 @@ across reloads.
 
 ## ADDED Requirements
 
+### Requirement: Display name
+
+The profile SHALL include an optional display name, SHALL trim it, SHALL reject
+names longer than 60 characters, and SHALL allow saving the profile without a
+name.
+
+#### Scenario: Save a name
+
+- **WHEN** the user enters «Анна» and saves the profile
+- **THEN** the profile tile greets the user by that name and the name survives a reload
+
+#### Scenario: Empty name
+
+- **WHEN** the user clears the name and saves
+- **THEN** the profile is saved without a name and the tile uses an anonymous greeting
+
+#### Scenario: Too long name
+
+- **WHEN** the user enters a name longer than 60 characters
+- **THEN** the application shows a localized length message and does not save the name
+
+### Requirement: Two profile tiles
+
+The dashboard SHALL present the profile as two separate tiles: an identity tile
+with name, birth date, age and zodiac sign, and an interests tile with the
+selected interests and an edit action.
+
+#### Scenario: Identity tile content
+
+- **WHEN** the profile is saved
+- **THEN** the identity tile shows the name, formatted birth date, age and localized zodiac name with its symbol
+
+#### Scenario: Interests tile content
+
+- **WHEN** the profile has selected interests
+- **THEN** the interests tile lists them as chips and offers an edit action
+
+### Requirement: Immediate profile saving
+
+After the initial onboarding, every change to the name, birth date or interests
+SHALL be saved without a separate Save button.
+
+#### Scenario: Name change is saved
+
+- **WHEN** the user edits the name and closes the edit sheet
+- **THEN** the new name is already saved and survives a reload
+
+#### Scenario: Interest toggle is saved
+
+- **WHEN** the user selects or deselects an interest
+- **THEN** the change is saved immediately and the interests tile updates
+
+#### Scenario: Invalid birth date is not saved
+
+- **WHEN** the user picks a future date while editing
+- **THEN** the application shows the validation error and keeps the previously saved birth date
+
+#### Scenario: Onboarding save
+
+- **WHEN** the user completes the initial onboarding and presses «Начать»
+- **THEN** the whole initial profile is saved in one step
+
+### Requirement: Default interests
+
+The initial onboarding SHALL preselect three interests — Technology, Science
+and Entertainment — and SHALL allow the user to deselect all of them.
+
+#### Scenario: Preselected interests
+
+- **WHEN** the onboarding opens for a new user
+- **THEN** Technology, Science and Entertainment are already selected
+
+#### Scenario: Clear all preselected interests
+
+- **WHEN** the user deselects all three interests and starts
+- **THEN** the profile is saved with no interests
+
+### Requirement: Reset profile
+
+The application SHALL offer a reset action that asks for confirmation, then
+clears the name, birth date and interests and returns the user to onboarding.
+
+#### Scenario: Confirm reset
+
+- **WHEN** the user confirms «Сбросить профиль»
+- **THEN** the profile is cleared and the blocking onboarding screen appears
+
+#### Scenario: Cancel reset
+
+- **WHEN** the user cancels the reset confirmation
+- **THEN** the profile remains unchanged
+
+#### Scenario: Other data is kept
+
+- **WHEN** the profile is reset
+- **THEN** events, habits, news marks and cached news remain in local storage
+
 ### Requirement: Birth date validation
 
 The application SHALL accept a birth date only when it is a real calendar date,

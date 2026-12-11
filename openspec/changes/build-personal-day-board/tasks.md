@@ -11,10 +11,12 @@
 
 ## 2. Profile
 
-- [ ] 2.1 Implement profile domain: interest catalog mapped to Currents categories, birth-date validation, completed-age calculation and western zodiac calculation; verify unit tests for leap dates, future dates, age before/on/after birthday and sign boundaries.
-- [ ] 2.2 Implement versioned profile persistence (birth date, interests, locale-independent ids); verify round-trip, missing-document and corrupt-document unit tests.
-- [ ] 2.3 Build the profile tile with first-run birth-date setup, localized validation messages, age plural forms, localized zodiac name and multi-select interests; verify widget tests for invalid date, valid save, plural forms and ru/en labels.
-- [ ] 2.4 Wire profile loading into app bootstrap and verify a widget test recreates the app with the same store and shows the saved profile.
+- [x] 2.1 Implement profile domain: optional display name, interest catalog mapped to Currents categories with three defaults, birth-date validation, completed-age calculation and western zodiac calculation; verify unit tests for leap dates, future dates, age before/on/after birthday, name length, default interests and all sign boundaries.
+- [x] 2.2 Implement versioned profile persistence for name, birth date and interests, including clear/reset; verify round-trip, missing-document, corrupt-document and reset unit tests.
+- [x] 2.3 Implement `ProfileBloc`: load, blocking onboarding start, immediate save of name, date and interests, validation errors and reset; verify bloc tests for load states, onboarding save, auto-save, invalid date, interest toggle and reset.
+- [x] 2.4 Build the identity tile and interests tile with name, formatted birth date, age, zodiac symbol and localized name, interest chips, edit sheet and empty states; verify widget tests for content, editing and ru/en labels.
+- [x] 2.5 Build the blocking onboarding screen and app gate that hides the dashboard until a valid birth date is saved; verify widget tests for first launch, invalid date, valid completion and app recreation with the same store.
+- [x] 2.6 Add the reset-profile confirmation and verify cancel keeps the profile while confirm returns to onboarding without deleting other local data; verify widget tests for both paths and after a reload.
 
 ## 3. Calendar and events
 
@@ -64,7 +66,7 @@
 - [ ] 8.1 Compose the dashboard page with tile order profile → calendar → habits → entertainment → news and the 12-column / 2-column / 1-column grid; verify widget tests at 360, 900 and 1440 px for ordering and overflow.
 - [ ] 8.2 Add the ru/en settings control with persistence and localized date/number formatting; verify a widget test that switches locale, checks formatted output and restores the locale after recreation.
 - [ ] 8.3 Apply shared loading, empty and error widgets consistently and add focus order, semantic labels and reduced-motion behavior; verify widget tests for keyboard traversal and state announcements.
-- [ ] 8.4 Implement first-run onboarding coordination and the missing-birth-date horoscope explanation while keeping the rest of the dashboard usable; verify widget tests for first launch and completion.
+- [ ] 8.4 Verify the blocking onboarding gate integrates with locale switching and the responsive shell at 360, 900 and 1440 px; verify widget tests for the gate at each breakpoint.
 
 ## 9. Integration verification
 

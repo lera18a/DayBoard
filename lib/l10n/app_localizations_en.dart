@@ -42,6 +42,171 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
+  String get actionStart => 'Start';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileEdit => 'Edit';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String profileGreeting(String name) {
+    return 'Hi, $name!';
+  }
+
+  @override
+  String get profileGreetingAnonymous => 'Hi!';
+
+  @override
+  String get profileNameLabel => 'Name';
+
+  @override
+  String get profileNameHint => 'How should we address you?';
+
+  @override
+  String get profileNameOptional => 'Optional';
+
+  @override
+  String get profileNameTooLong => 'Name must be 60 characters or fewer.';
+
+  @override
+  String get profileBirthDateLabel => 'Date of birth';
+
+  @override
+  String get profileBirthDateHint => 'Choose a date';
+
+  @override
+  String get profileBirthDateRequired => 'Enter your date of birth.';
+
+  @override
+  String get profileBirthDateFuture =>
+      'The date of birth cannot be in the future.';
+
+  @override
+  String get profileBirthDateTooOld => 'The date must be after 1 January 1900.';
+
+  @override
+  String profileAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+      zero: '0 years',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileInterestsTitle => 'Interests';
+
+  @override
+  String get profileInterestsHint => 'Pick 2–3 to start';
+
+  @override
+  String get profileNoInterests =>
+      'No interests selected yet. News is ranked by your marks and freshness.';
+
+  @override
+  String get profileReset => 'Reset profile';
+
+  @override
+  String get profileResetTitle => 'Reset profile?';
+
+  @override
+  String get profileResetBody =>
+      'Name, birth date and interests will be cleared. Events, habits and news marks will stay.';
+
+  @override
+  String get profileResetConfirm => 'Reset';
+
+  @override
+  String get profileOnboardingTitle => 'Tell us about yourself';
+
+  @override
+  String get profileOnboardingSubtitle =>
+      'Your birth date sets your age, zodiac sign and daily horoscope.';
+
+  @override
+  String get zodiacAries => 'Aries';
+
+  @override
+  String get zodiacTaurus => 'Taurus';
+
+  @override
+  String get zodiacGemini => 'Gemini';
+
+  @override
+  String get zodiacCancer => 'Cancer';
+
+  @override
+  String get zodiacLeo => 'Leo';
+
+  @override
+  String get zodiacVirgo => 'Virgo';
+
+  @override
+  String get zodiacLibra => 'Libra';
+
+  @override
+  String get zodiacScorpio => 'Scorpio';
+
+  @override
+  String get zodiacSagittarius => 'Sagittarius';
+
+  @override
+  String get zodiacCapricorn => 'Capricorn';
+
+  @override
+  String get zodiacAquarius => 'Aquarius';
+
+  @override
+  String get zodiacPisces => 'Pisces';
+
+  @override
+  String get interestTechnology => 'Technology';
+
+  @override
+  String get interestBusiness => 'Business';
+
+  @override
+  String get interestScience => 'Science';
+
+  @override
+  String get interestHealth => 'Health';
+
+  @override
+  String get interestSports => 'Sports';
+
+  @override
+  String get interestEntertainment => 'Entertainment';
+
+  @override
+  String get interestPolitics => 'Politics';
+
+  @override
+  String get interestWorld => 'World';
+
+  @override
+  String get interestFinance => 'Finance';
+
+  @override
+  String get interestLifestyle => 'Lifestyle';
+
+  @override
+  String get interestFood => 'Food';
+
+  @override
+  String get interestGaming => 'Gaming';
+
+  @override
   String get failureNetwork =>
       'No connection to the server. Check your network and try again.';
 

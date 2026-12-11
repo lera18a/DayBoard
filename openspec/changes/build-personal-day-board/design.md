@@ -82,13 +82,35 @@ place that knows several features at once.
   selected `DateOnly`. Calendar writes to it; habits and entertainment listen
   and load their state for that day. This avoids a cross-feature dependency and
   keeps the selected date as a single source of truth.
-- `DashboardBloc` coordinates onboarding (profile missing), locale changes and
-  the interest-change → news re-rank handoff.
+- The app gate coordinates blocking onboarding (profile missing), while
+  `DashboardBloc` handles locale changes and the interest-change → news
+  re-rank handoff.
 - Repository writes happen after `emit`; UI is not blocked by persistence.
 
 Alternative considered: one large `DashboardBloc`. Rejected because it mixes
 unrelated concerns and makes tests slow. Alternative: provider/riverpod.
 Rejected to stay consistent with the project's bloc rule.
+
+### Profile model and editing
+
+- Name is optional, trimmed and limited to 60 characters; the greeting falls
+  back to an anonymous form.
+- Interests are the 12 catalog entries mapped to Currents categories. A new
+  profile starts with Technology, Science and Entertainment selected, and the
+  user may deselect all of them.
+- Onboarding is blocking: until a valid birth date is saved the dashboard is
+  not rendered. The initial form saves with a single «Начать» action; after
+  that, every name, date or interest change saves immediately without a Save
+  button.
+- The profile is rendered as two tiles: identity (name, birth date, age,
+  zodiac) and interests. Editing happens in a bottom sheet.
+- Name edits are debounced by 400 ms; date and interest changes save
+  immediately. An invalid or future date is rejected and the previous saved
+  date remains.
+- Reset is confirmed, clears only the profile and returns to onboarding; other
+  local data stays.
+- Dates are formatted with `intl` after `initializeDateFormatting()` runs during
+  bootstrap, so Russian month names work in the web build.
 
 ### Persistence: versioned JSON in shared_preferences
 
