@@ -850,6 +850,132 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
   String timeDaysAgo(int count);
 
+  /// No description provided for @newsWhyThisFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this feed'**
+  String get newsWhyThisFeed;
+
+  /// No description provided for @newsInfluenceInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get newsInfluenceInterests;
+
+  /// No description provided for @newsInfluenceLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your marks'**
+  String get newsInfluenceLearned;
+
+  /// No description provided for @newsInfluenceRecency.
+  ///
+  /// In en, this message translates to:
+  /// **'Freshness: last 7 days'**
+  String get newsInfluenceRecency;
+
+  /// No description provided for @newsInfluenceDiversity.
+  ///
+  /// In en, this message translates to:
+  /// **'Diversity: no more than 4 stories per topic in the top 10'**
+  String get newsInfluenceDiversity;
+
+  /// No description provided for @newsInfluenceMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No marks yet} =1{1 mark} other{{count} marks}}'**
+  String newsInfluenceMarks(int count);
+
+  /// No description provided for @newsInfluenceNoMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Like or dislike stories to tune the feed.'**
+  String get newsInfluenceNoMarks;
+
+  /// No description provided for @newsResetAdaptation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset adaptation'**
+  String get newsResetAdaptation;
+
+  /// No description provided for @newsResetAdaptationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your likes and dislikes will be cleared. Interests, cached news and other data stay.'**
+  String get newsResetAdaptationBody;
+
+  /// No description provided for @newsResetAdaptationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get newsResetAdaptationConfirm;
+
+  /// No description provided for @newsReasonInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your interest: {interest}'**
+  String newsReasonInterest(String interest);
+
+  /// No description provided for @newsReasonLikedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You liked 1 story about {category}} other{You liked {count} stories about {category}}}'**
+  String newsReasonLikedCategory(int count, String category);
+
+  /// No description provided for @newsReasonDislikedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You marked 1 {category} story as not interesting} other{You marked {count} {category} stories as not interesting}}'**
+  String newsReasonDislikedCategory(int count, String category);
+
+  /// No description provided for @newsReasonMarkedLike.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked this story as interesting'**
+  String get newsReasonMarkedLike;
+
+  /// No description provided for @newsReasonMarkedDislike.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked this story as not interesting'**
+  String get newsReasonMarkedDislike;
+
+  /// No description provided for @newsReasonFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh story'**
+  String get newsReasonFresh;
+
+  /// No description provided for @newsReasonPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published {time}'**
+  String newsReasonPublished(String time);
+
+  /// No description provided for @newsLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Interesting'**
+  String get newsLike;
+
+  /// No description provided for @newsDislike.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interesting'**
+  String get newsDislike;
+
+  /// No description provided for @newsRankUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {count}'**
+  String newsRankUp(int count);
+
+  /// No description provided for @newsRankDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {count}'**
+  String newsRankDown(int count);
+
   /// No description provided for @failureNetwork.
   ///
   /// In en, this message translates to:

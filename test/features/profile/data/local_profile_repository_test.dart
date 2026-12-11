@@ -3,7 +3,7 @@ import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/storage/key_value_store.dart';
 import 'package:day_board/core/storage/versioned_document.dart';
 import 'package:day_board/features/profile/data/local_profile_repository.dart';
-import 'package:day_board/features/profile/domain/interest.dart';
+import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/profile/domain/user_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 

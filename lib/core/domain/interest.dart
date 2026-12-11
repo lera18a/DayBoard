@@ -1,4 +1,4 @@
-/// Interest categories exposed in the profile.
+/// Interest categories exposed in the profile and used for news ranking.
 ///
 /// The current news categories are aligned with the Currents API taxonomy.
 enum Interest {
@@ -34,5 +34,24 @@ enum Interest {
       }
     }
     return null;
+  }
+
+  /// Maps a Currents category to an interest.
+  static Interest? fromCurrentsCategory(String category) {
+    return switch (category.trim().toLowerCase()) {
+      'technology' || 'programming' => Interest.technology,
+      'business' => Interest.business,
+      'science' || 'academia' => Interest.science,
+      'health' => Interest.health,
+      'sports' => Interest.sports,
+      'entertainment' => Interest.entertainment,
+      'politics' => Interest.politics,
+      'world' || 'regional' => Interest.world,
+      'finance' => Interest.finance,
+      'lifestyle' => Interest.lifestyle,
+      'food' => Interest.food,
+      'game' || 'gaming' => Interest.gaming,
+      _ => null,
+    };
   }
 }

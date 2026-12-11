@@ -179,6 +179,34 @@ Rejected to stay consistent with the project's bloc rule.
 - Ranking, marks, reasons and the top-20 display are added in the
   personalization group; group 5 fetches and presents the raw feed.
 
+### News personalization
+
+- Ranking is a pure `NewsRanker` over raw articles, interests, marks and the
+  current time. Score: interest match 40, category affinity 30, direct mark
+  +15/-25, recency 20 over a 7-day window.
+- Category affinity normalizes `(likes - dislikes) / 3` into `-1..1`; a mark
+  with several categories counts once per mapped interest. Mapping is explicit
+  (`programming→technology`, `game→gaming`, `regional→world`,
+  `academia→science`; `general`, `opinion` do not match).
+- The diversity pass allows at most four articles of one category in the top
+  ten, then promotes other categories when available. Tie-break is score,
+  publication date, id; scores are rounded to six decimals.
+- Marks are stored in one versioned `news-marks` document with article id,
+  signal, categories at mark time and timestamp. The same signal removes a mark;
+  the other signal replaces it. Disliked articles stay in the pool and are
+  demoted, never deleted.
+- `NewsBloc` maps interests to Currents categories, configures them before the
+  first request, re-ranks cached articles immediately on an interest change and
+  then refreshes with the new categories. Manual refresh clears movement.
+- Movement compares the previous rank map with the new order; positive means
+  moved up. Movement is shown only after interest changes.
+- The ranked pool can hold up to 40 articles. The UI shows 20 initially and
+  appends the next 20 on scroll; the arrow remains until the pool is exhausted.
+- The influence sheet shows selected interests, per-category likes/dislikes,
+  mark count, recency and diversity rules, and resets marks after confirmation.
+- A dashboard connector watches `ProfileBloc` interests, sends `NewsConfigured`
+  before the first `NewsStarted`, and sends `NewsInterestsChanged` afterwards.
+
 ### Persistence: versioned JSON in shared_preferences
 
 - `KeyValueStore` interface with a `SharedPreferences` implementation. Web

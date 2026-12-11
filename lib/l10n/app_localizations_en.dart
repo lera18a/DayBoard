@@ -445,6 +445,106 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get newsWhyThisFeed => 'Why this feed';
+
+  @override
+  String get newsInfluenceInterests => 'Interests';
+
+  @override
+  String get newsInfluenceLearned => 'Your marks';
+
+  @override
+  String get newsInfluenceRecency => 'Freshness: last 7 days';
+
+  @override
+  String get newsInfluenceDiversity =>
+      'Diversity: no more than 4 stories per topic in the top 10';
+
+  @override
+  String newsInfluenceMarks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count marks',
+      one: '1 mark',
+      zero: 'No marks yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsInfluenceNoMarks =>
+      'Like or dislike stories to tune the feed.';
+
+  @override
+  String get newsResetAdaptation => 'Reset adaptation';
+
+  @override
+  String get newsResetAdaptationBody =>
+      'Your likes and dislikes will be cleared. Interests, cached news and other data stay.';
+
+  @override
+  String get newsResetAdaptationConfirm => 'Reset';
+
+  @override
+  String newsReasonInterest(String interest) {
+    return 'Matches your interest: $interest';
+  }
+
+  @override
+  String newsReasonLikedCategory(int count, String category) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You liked $count stories about $category',
+      one: 'You liked 1 story about $category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsReasonDislikedCategory(int count, String category) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You marked $count $category stories as not interesting',
+      one: 'You marked 1 $category story as not interesting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsReasonMarkedLike => 'You marked this story as interesting';
+
+  @override
+  String get newsReasonMarkedDislike =>
+      'You marked this story as not interesting';
+
+  @override
+  String get newsReasonFresh => 'Fresh story';
+
+  @override
+  String newsReasonPublished(String time) {
+    return 'Published $time';
+  }
+
+  @override
+  String get newsLike => 'Interesting';
+
+  @override
+  String get newsDislike => 'Not interesting';
+
+  @override
+  String newsRankUp(int count) {
+    return 'Up $count';
+  }
+
+  @override
+  String newsRankDown(int count) {
+    return 'Down $count';
+  }
+
+  @override
   String get failureNetwork =>
       'No connection to the server. Check your network and try again.';
 

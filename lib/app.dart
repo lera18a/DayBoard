@@ -49,10 +49,11 @@ class DayBoardApp extends StatelessWidget {
         BlocProvider<NewsBloc>(
           create: (_) => NewsBloc(
             repository: dependencies.newsRepository,
+            marksRepository: dependencies.newsMarksRepository,
             config: dependencies.config,
             clock: dependencies.clock,
             initialLocale: (locale ?? const Locale('ru')).languageCode,
-          )..add(const NewsStarted()),
+          ),
         ),
         BlocProvider<ProfileBloc>(
           create: (_) => ProfileBloc(

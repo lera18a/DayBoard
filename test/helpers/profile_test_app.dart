@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_calendar_repository.dart';
 import 'fake_habit_repository.dart';
+import 'fake_news_marks_repository.dart';
 import 'fake_news_repository.dart';
 import 'fake_selected_day_repository.dart';
 
@@ -34,6 +35,7 @@ Widget buildProfileTestApp({
   final calendar = calendarRepository ?? FakeCalendarRepository();
   final habits = habitRepository ?? FakeHabitRepository();
   final news = newsRepository ?? FakeNewsRepository();
+  final newsMarks = FakeNewsMarksRepository();
   final selectedDay = selectedDayRepository ?? FakeSelectedDayRepository();
 
   return MultiBlocProvider(
@@ -63,13 +65,14 @@ Widget buildProfileTestApp({
       BlocProvider<NewsBloc>(
         create: (_) => NewsBloc(
           repository: news,
+          marksRepository: newsMarks,
           config: const AppConfig(
             currentsApiKey: '',
             vedikaApiKey: '',
           ),
           clock: clock,
           initialLocale: locale.languageCode,
-        )..add(const NewsStarted()),
+        ),
       ),
       BlocProvider<ProfileBloc>(
         create: (_) => ProfileBloc(repository: repository, clock: clock)

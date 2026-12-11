@@ -181,6 +181,82 @@
       }
     }
   },
+  "newsWhyThisFeed": "Why this feed",
+  "newsInfluenceInterests": "Interests",
+  "newsInfluenceLearned": "Your marks",
+  "newsInfluenceRecency": "Freshness: last 7 days",
+  "newsInfluenceDiversity": "Diversity: no more than 4 stories per topic in the top 10",
+  "newsInfluenceMarks": "{count, plural, =0{No marks yet} =1{1 mark} other{{count} marks}}",
+  "@newsInfluenceMarks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newsInfluenceNoMarks": "Like or dislike stories to tune the feed.",
+  "newsResetAdaptation": "Reset adaptation",
+  "newsResetAdaptationBody": "Your likes and dislikes will be cleared. Interests, cached news and other data stay.",
+  "newsResetAdaptationConfirm": "Reset",
+  "newsReasonInterest": "Matches your interest: {interest}",
+  "@newsReasonInterest": {
+    "placeholders": {
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "newsReasonLikedCategory": "{count, plural, =1{You liked 1 story about {category}} other{You liked {count} stories about {category}}}",
+  "@newsReasonLikedCategory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "newsReasonDislikedCategory": "{count, plural, =1{You marked 1 {category} story as not interesting} other{You marked {count} {category} stories as not interesting}}",
+  "@newsReasonDislikedCategory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "newsReasonMarkedLike": "You marked this story as interesting",
+  "newsReasonMarkedDislike": "You marked this story as not interesting",
+  "newsReasonFresh": "Fresh story",
+  "newsReasonPublished": "Published {time}",
+  "@newsReasonPublished": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newsLike": "Interesting",
+  "newsDislike": "Not interesting",
+  "newsRankUp": "Up {count}",
+  "@newsRankUp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newsRankDown": "Down {count}",
+  "@newsRankDown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "failureNetwork": "No connection to the server. Check your network and try again.",
   "failureTimeout": "The request took too long. Try again.",
   "failureUnauthorized": "The API key is missing or invalid.",

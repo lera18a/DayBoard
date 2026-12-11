@@ -1,7 +1,7 @@
 import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/utils/clock.dart';
-import 'package:day_board/features/profile/domain/interest.dart';
+import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
 import 'package:day_board/features/profile/domain/profile_validation.dart';
 import 'package:day_board/features/profile/domain/user_profile.dart';

@@ -1,11 +1,14 @@
 import 'package:day_board/core/config/app_config.dart';
 import 'package:day_board/core/domain/app_failure.dart';
+import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/news/domain/news_article.dart';
 import 'package:day_board/features/news/domain/news_feed.dart';
+import 'package:day_board/features/news/domain/news_mark.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/fake_news_marks_repository.dart';
 import '../../../helpers/fake_news_repository.dart';
 import '../../../helpers/fixed_clock.dart';
 import '../../../helpers/news_test_app.dart';
@@ -26,6 +29,7 @@ void main() {
     String? description = 'Description',
     DateTime? publishedAt,
     String url = 'https://example.com/article',
+    List<String> categories = const <String>['technology'],
   }) {
     return NewsArticle(
       id: id,
@@ -35,15 +39,18 @@ void main() {
       publishedAt: publishedAt ?? DateTime.utc(2026, 12, 11, 10),
       language: 'ru',
       description: description,
+      categories: categories,
     );
   }
 
   Future<RecordingLinkLauncher> pumpNews(
     WidgetTester tester, {
     required FakeNewsRepository repository,
+    FakeNewsMarksRepository? marksRepository,
     AppConfig appConfig = config,
     Locale locale = const Locale('en'),
     RecordingLinkLauncher? launcher,
+    Set<Interest> interests = const <Interest>{},
   }) async {
     final effectiveLauncher = launcher ?? RecordingLinkLauncher();
     await tester.pumpWidget(
@@ -53,6 +60,8 @@ void main() {
         config: appConfig,
         locale: locale,
         linkLauncher: effectiveLauncher,
+        marksRepository: marksRepository,
+        interests: interests,
       ),
     );
     await tester.pumpAndSettle();
@@ -235,6 +244,133 @@ void main() {
     expect(find.text('Новость'), findsOneWidget);
     expect(find.textContaining('Обновлено'), findsOneWidget);
     expect(find.text('2 часа назад'), findsOneWidget);
+  });
+
+  testWidgets('shows interest reasons and personalization marks', (
+    tester,
+  ) async {
+    final marks = FakeNewsMarksRepository();
+    await pumpNews(
+      tester,
+      repository: FakeNewsRepository(
+        articles: <NewsArticle>[article()],
+      ),
+      marksRepository: marks,
+      interests: const <Interest>{Interest.technology},
+    );
+
+    expect(find.textContaining('Matches your interest'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('news-like-article-1')));
+    await tester.pumpAndSettle();
+
+    expect(marks.marks, hasLength(1));
+    expect(marks.marks.single.signal, NewsSignal.like);
+    expect(find.byIcon(Icons.thumb_up_alt), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('news-like-article-1')));
+    await tester.pumpAndSettle();
+
+    expect(marks.marks, isEmpty);
+    expect(find.byIcon(Icons.thumb_up_alt), findsNothing);
+  });
+
+  testWidgets('opens the influence panel and resets adaptation', (
+    tester,
+  ) async {
+    final marks = FakeNewsMarksRepository(
+      marks: <NewsMark>[
+        NewsMark(
+          articleId: 'article-1',
+          signal: NewsSignal.like,
+          categories: const <String>['technology'],
+          createdAt: DateTime.utc(2026, 12, 11, 11),
+        ),
+      ],
+    );
+    await pumpNews(
+      tester,
+      repository: FakeNewsRepository(
+        articles: <NewsArticle>[article()],
+      ),
+      marksRepository: marks,
+      interests: const <Interest>{Interest.technology},
+    );
+
+    await tester.tap(find.byKey(const Key('news-influence-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('news-influence-sheet')), findsOneWidget);
+    expect(find.text('Why this feed'), findsOneWidget);
+    expect(find.text('+1 / -0'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('news-reset-adaptation')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('news-reset-confirm')));
+    await tester.pumpAndSettle();
+
+    expect(marks.marks, isEmpty);
+    expect(marks.clearCalls, 1);
+    expect(find.text('No marks yet'), findsOneWidget);
+  });
+
+  testWidgets('cancelling adaptation reset keeps marks', (tester) async {
+    final marks = FakeNewsMarksRepository(
+      marks: <NewsMark>[
+        NewsMark(
+          articleId: 'article-1',
+          signal: NewsSignal.like,
+          categories: const <String>['technology'],
+          createdAt: DateTime.utc(2026, 12, 11, 11),
+        ),
+      ],
+    );
+    await pumpNews(
+      tester,
+      repository: FakeNewsRepository(
+        articles: <NewsArticle>[article()],
+      ),
+      marksRepository: marks,
+      interests: const <Interest>{Interest.technology},
+    );
+
+    await tester.tap(find.byKey(const Key('news-influence-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('news-reset-adaptation')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(marks.marks, hasLength(1));
+    expect(marks.clearCalls, 0);
+  });
+
+  testWidgets('paginates from 20 to the second page of 40', (tester) async {
+    final repository = FakeNewsRepository(
+      articles: <NewsArticle>[
+        for (var index = 0; index < 40; index++)
+          article(id: 'article-$index', title: 'Headline $index'),
+      ],
+    );
+
+    await pumpNews(tester, repository: repository);
+
+    ListView listView() => tester.widget<ListView>(
+      find.byKey(const Key('news-list')),
+    );
+    SliverChildBuilderDelegate delegate() =>
+        listView().childrenDelegate as SliverChildBuilderDelegate;
+    int itemCount() => (delegate().estimatedChildCount! + 1) ~/ 2;
+
+    expect(itemCount(), 20);
+    expect(find.byKey(const Key('news-scroll-arrow')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('news-scroll-arrow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('news-scroll-arrow')));
+    await tester.pumpAndSettle();
+
+    expect(itemCount(), 40);
   });
 
   testWidgets('does not overflow at narrow and wide sizes', (tester) async {

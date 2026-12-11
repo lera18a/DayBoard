@@ -1,29 +1,12 @@
 import 'package:day_board/core/domain/date_only.dart';
-import 'package:day_board/features/profile/domain/interest.dart';
 import 'package:day_board/features/profile/domain/profile_validation.dart';
 import 'package:day_board/features/profile/domain/zodiac_sign.dart';
 import 'package:day_board/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
-extension InterestL10n on Interest {
-  String label(AppLocalizations l10n) {
-    return switch (this) {
-      Interest.technology => l10n.interestTechnology,
-      Interest.business => l10n.interestBusiness,
-      Interest.science => l10n.interestScience,
-      Interest.health => l10n.interestHealth,
-      Interest.sports => l10n.interestSports,
-      Interest.entertainment => l10n.interestEntertainment,
-      Interest.politics => l10n.interestPolitics,
-      Interest.world => l10n.interestWorld,
-      Interest.finance => l10n.interestFinance,
-      Interest.lifestyle => l10n.interestLifestyle,
-      Interest.food => l10n.interestFood,
-      Interest.gaming => l10n.interestGaming,
-    };
-  }
-}
+export 'package:day_board/core/ui/format/interest_l10n.dart'
+    show InterestL10n;
 
 extension ZodiacSignL10n on ZodiacSign {
   String label(AppLocalizations l10n) {

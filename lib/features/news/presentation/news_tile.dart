@@ -1,10 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/ui/link_launcher.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
-import 'package:day_board/features/news/domain/news_article.dart';
+import 'package:day_board/features/news/domain/news_mark.dart';
+import 'package:day_board/features/news/domain/news_ranking.dart';
 import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/news/presentation/news_card.dart';
+import 'package:day_board/features/news/presentation/news_influence_sheet.dart';
 import 'package:day_board/features/news/presentation/news_l10n.dart';
 import 'package:day_board/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,24 +29,41 @@ class NewsTile extends StatelessWidget {
       key: const Key('news-tile'),
       title: l10n.newsTitle,
       icon: Icons.newspaper_outlined,
-      action: BlocBuilder<NewsBloc, NewsState>(
-        builder: (context, state) {
-          final isRefreshing = state is NewsReady && state.isRefreshing;
-          return IconButton(
-            key: const Key('news-refresh'),
-            onPressed: () {
-              context.read<NewsBloc>().add(const NewsRefreshRequested());
+      action: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          BlocBuilder<NewsBloc, NewsState>(
+            builder: (context, state) {
+              return IconButton(
+                key: const Key('news-influence-button'),
+                onPressed: state is NewsReady
+                    ? () => showNewsInfluenceSheet(context)
+                    : null,
+                tooltip: l10n.newsWhyThisFeed,
+                icon: const Icon(Icons.info_outline),
+              );
             },
-            tooltip: l10n.newsRefresh,
-            icon: isRefreshing
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.refresh),
-          );
-        },
+          ),
+          BlocBuilder<NewsBloc, NewsState>(
+            builder: (context, state) {
+              final isRefreshing = state is NewsReady && state.isRefreshing;
+              return IconButton(
+                key: const Key('news-refresh'),
+                onPressed: () {
+                  context.read<NewsBloc>().add(const NewsRefreshRequested());
+                },
+                tooltip: l10n.newsRefresh,
+                icon: isRefreshing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.refresh),
+              );
+            },
+          ),
+        ],
       ),
       child: BlocBuilder<NewsBloc, NewsState>(
         builder: (context, state) {
@@ -98,6 +119,15 @@ class NewsTile extends StatelessWidget {
                   fetchedAt: state.fetchedAt,
                 ),
               ],
+              if (state.marksFailure != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  state.marksFailure!.localizedMessage(l10n),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ],
               if (state.partial) ...<Widget>[
                 const SizedBox(height: 8),
                 Text(
@@ -107,7 +137,7 @@ class NewsTile extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 12),
-              if (state.articles.isEmpty)
+              if (state.ranking.articles.isEmpty)
                 _EmptyState(
                   onRefresh: () {
                     context.read<NewsBloc>().add(
@@ -117,9 +147,15 @@ class NewsTile extends StatelessWidget {
                 )
               else
                 _ScrollableNewsList(
-                  articles: state.articles,
+                  ranked: state.ranking.articles,
+                  marks: state.marks,
                   now: now,
                   linkLauncher: linkLauncher,
+                  onMark: (articleId, signal) {
+                    bloc.add(
+                      NewsMarkChanged(articleId: articleId, signal: signal),
+                    );
+                  },
                 ),
             ],
           );
@@ -131,36 +167,63 @@ class NewsTile extends StatelessWidget {
 
 class _ScrollableNewsList extends StatefulWidget {
   const _ScrollableNewsList({
-    required this.articles,
+    required this.ranked,
+    required this.marks,
     required this.now,
     required this.linkLauncher,
+    required this.onMark,
   });
 
-  final List<NewsArticle> articles;
+  final List<RankedArticle> ranked;
+  final List<NewsMark> marks;
   final DateTime now;
   final LinkLauncher linkLauncher;
+  final void Function(String articleId, NewsSignal signal) onMark;
 
   @override
   State<_ScrollableNewsList> createState() => _ScrollableNewsListState();
 }
 
 class _ScrollableNewsListState extends State<_ScrollableNewsList> {
+  static const int _pageSize = 20;
+
   final ScrollController _controller = ScrollController();
+  late int _visibleCount;
   bool _showArrow = false;
 
   @override
   void initState() {
     super.initState();
-    _controller.addListener(_updateArrow);
+    _visibleCount = math.min(_pageSize, widget.ranked.length);
+    _controller.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateArrow());
+  }
+
+  @override
+  void didUpdateWidget(covariant _ScrollableNewsList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.ranked.length != widget.ranked.length) {
+      _visibleCount = math.min(_pageSize, widget.ranked.length);
+    } else if (_visibleCount > widget.ranked.length) {
+      _visibleCount = widget.ranked.length;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _updateArrow());
   }
 
   @override
   void dispose() {
     _controller
-      ..removeListener(_updateArrow)
+      ..removeListener(_onScroll)
       ..dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    final position = _controller.position;
+    if (position.pixels >= position.maxScrollExtent - 200) {
+      _loadMore();
+    }
+    _updateArrow();
   }
 
   void _updateArrow() {
@@ -168,9 +231,11 @@ class _ScrollableNewsListState extends State<_ScrollableNewsList> {
       return;
     }
     final position = _controller.position;
-    final shouldShow =
+    final hasMorePages = _visibleCount < widget.ranked.length;
+    final hasMoreScroll =
         position.maxScrollExtent > 0 &&
         position.pixels < position.maxScrollExtent - 8;
+    final shouldShow = hasMorePages || hasMoreScroll;
     if (shouldShow != _showArrow) {
       setState(() {
         _showArrow = shouldShow;
@@ -178,20 +243,50 @@ class _ScrollableNewsListState extends State<_ScrollableNewsList> {
     }
   }
 
-  Future<void> _scrollDown() {
-    if (!_controller.hasClients) {
-      return Future<void>.value();
+  void _loadMore() {
+    if (_visibleCount >= widget.ranked.length) {
+      return;
     }
-    return _controller.animateTo(
-      _controller.position.maxScrollExtent,
+    setState(() {
+      _visibleCount = math.min(
+        _visibleCount + _pageSize,
+        widget.ranked.length,
+      );
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateArrow());
+  }
+
+  Future<void> _scrollDown() async {
+    if (!_controller.hasClients) {
+      return;
+    }
+    final position = _controller.position;
+    final atEnd = position.pixels >= position.maxScrollExtent - 8;
+    if (atEnd && _visibleCount < widget.ranked.length) {
+      _loadMore();
+      return;
+    }
+    await _controller.animateTo(
+      position.maxScrollExtent,
       duration: const Duration(milliseconds: 350),
       curve: Curves.easeInOut,
     );
   }
 
+  NewsMark? _markFor(String articleId) {
+    for (final mark in widget.marks) {
+      if (mark.articleId == articleId) {
+        return mark;
+      }
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final visible = widget.ranked.take(_visibleCount).toList();
+
     return SizedBox(
       height: 560,
       child: Stack(
@@ -203,14 +298,26 @@ class _ScrollableNewsListState extends State<_ScrollableNewsList> {
               key: const Key('news-list'),
               controller: _controller,
               padding: const EdgeInsets.only(right: 8, bottom: 56),
-              itemCount: widget.articles.length,
+              itemCount: visible.length,
               separatorBuilder: (context, index) =>
                   const SizedBox(height: 10),
-              itemBuilder: (context, index) => NewsCard(
-                article: widget.articles[index],
-                now: widget.now,
-                linkLauncher: widget.linkLauncher,
-              ),
+              itemBuilder: (context, index) {
+                final ranked = visible[index];
+                return NewsCard(
+                  ranked: ranked,
+                  now: widget.now,
+                  linkLauncher: widget.linkLauncher,
+                  mark: _markFor(ranked.article.id),
+                  onLike: () => widget.onMark(
+                    ranked.article.id,
+                    NewsSignal.like,
+                  ),
+                  onDislike: () => widget.onMark(
+                    ranked.article.id,
+                    NewsSignal.dislike,
+                  ),
+                );
+              },
             ),
           ),
           if (_showArrow)
@@ -354,7 +461,9 @@ class _CacheBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.background,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.error.withValues(alpha: 0.4)),
+        border: Border.all(
+          color: theme.colorScheme.error.withValues(alpha: 0.4),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

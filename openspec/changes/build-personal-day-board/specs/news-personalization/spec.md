@@ -149,3 +149,44 @@ application SHALL produce the same order.
 
 - **WHEN** the ranking runs twice with unchanged inputs
 - **THEN** the resulting article order is identical
+
+### Requirement: Top-20 display and paging
+
+The ranked feed SHALL show the first 20 articles initially and SHALL append the
+next 20 from the ranked pool when the user scrolls to the end. The scroll-down
+arrow SHALL remain until every ranked article is visible.
+
+#### Scenario: First page
+
+- **WHEN** the ranked pool contains more than 20 articles
+- **THEN** the tile shows the first 20 and a scroll-down arrow
+
+#### Scenario: Next page
+
+- **WHEN** the user reaches the end of the visible list
+- **THEN** the next 20 ranked articles are appended without a network request
+
+#### Scenario: End of the pool
+
+- **WHEN** all ranked articles are visible and the user is at the end
+- **THEN** the scroll-down arrow is hidden
+
+### Requirement: Movement indicators
+
+After an interest change, the application SHALL indicate which articles moved
+up or down relative to their previous rank.
+
+#### Scenario: Movement after interest change
+
+- **WHEN** adding an interest moves an article from position 2 to position 1
+- **THEN** the card shows an upward movement of one position until the next manual refresh
+
+### Requirement: Disliked articles stay in the pool
+
+An article marked as not interesting SHALL remain in the ranked pool with a
+lower score and SHALL NOT be deleted.
+
+#### Scenario: Demoted but recoverable
+
+- **WHEN** the user marks an article as not interesting
+- **THEN** the article is demoted, the mark can be removed, and no data is deleted

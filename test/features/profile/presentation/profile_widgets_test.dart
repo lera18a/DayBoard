@@ -1,8 +1,10 @@
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/storage/versioned_document.dart';
 import 'package:day_board/features/profile/data/local_profile_repository.dart';
-import 'package:day_board/features/profile/domain/interest.dart';
+import 'package:day_board/core/domain/interest.dart';
+import 'package:day_board/features/news/presentation/news_bloc.dart';
 import 'package:day_board/features/profile/domain/user_profile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -151,6 +153,14 @@ void main() {
     expect(
       find.byKey(const Key('interest-chip-technology')),
       findsNothing,
+    );
+
+    final dashboardContext = tester.element(
+      find.byKey(const Key('dashboard-page')),
+    );
+    expect(
+      dashboardContext.read<NewsBloc>().interests,
+      isNot(contains(Interest.technology)),
     );
   });
 

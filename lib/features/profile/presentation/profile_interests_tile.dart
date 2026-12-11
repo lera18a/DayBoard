@@ -1,6 +1,6 @@
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
-import 'package:day_board/features/profile/domain/interest.dart';
+import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/profile/presentation/profile_l10n.dart';
 import 'package:day_board/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';

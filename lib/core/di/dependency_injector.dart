@@ -11,7 +11,9 @@ import 'package:day_board/features/calendar/domain/calendar_repository.dart';
 import 'package:day_board/features/habits/data/local_habit_repository.dart';
 import 'package:day_board/features/habits/domain/habit_repository.dart';
 import 'package:day_board/features/news/data/currents_api_client.dart';
+import 'package:day_board/features/news/data/local_news_marks_repository.dart';
 import 'package:day_board/features/news/data/news_repository_impl.dart';
+import 'package:day_board/features/news/domain/news_marks_repository.dart';
 import 'package:day_board/features/news/domain/news_repository.dart';
 import 'package:day_board/features/profile/data/local_profile_repository.dart';
 import 'package:day_board/features/profile/domain/profile_repository.dart';
@@ -27,6 +29,7 @@ final class DependencyInjector {
     required this.calendarRepository,
     required this.habitRepository,
     required this.newsRepository,
+    required this.newsMarksRepository,
     required this.selectedDayRepository,
   });
 
@@ -38,6 +41,7 @@ final class DependencyInjector {
   final CalendarRepository calendarRepository;
   final HabitRepository habitRepository;
   final NewsRepository newsRepository;
+  final NewsMarksRepository newsMarksRepository;
   final SelectedDayRepository selectedDayRepository;
 
   static Future<DependencyInjector> create() async {
@@ -59,6 +63,7 @@ final class DependencyInjector {
       calendarRepository: LocalCalendarRepository(documents),
       habitRepository: LocalHabitRepository(documents),
       newsRepository: newsRepository,
+      newsMarksRepository: LocalNewsMarksRepository(documents),
       selectedDayRepository: LocalSelectedDayRepository(documents),
     );
   }

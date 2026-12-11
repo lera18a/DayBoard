@@ -452,6 +452,112 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get newsWhyThisFeed => 'Почему такая подборка';
+
+  @override
+  String get newsInfluenceInterests => 'Интересы';
+
+  @override
+  String get newsInfluenceLearned => 'Ваши отметки';
+
+  @override
+  String get newsInfluenceRecency => 'Свежесть: последние 7 дней';
+
+  @override
+  String get newsInfluenceDiversity =>
+      'Разнообразие: не более 4 новостей одной темы в топ-10';
+
+  @override
+  String newsInfluenceMarks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отметки',
+      many: '$count отметок',
+      few: '$count отметки',
+      one: '1 отметка',
+      zero: 'Отметок пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsInfluenceNoMarks =>
+      'Ставьте «интересно» и «не интересно», чтобы настроить ленту.';
+
+  @override
+  String get newsResetAdaptation => 'Сбросить адаптацию';
+
+  @override
+  String get newsResetAdaptationBody =>
+      'Лайки и дизлайки будут удалены. Интересы, кэш новостей и остальные данные останутся.';
+
+  @override
+  String get newsResetAdaptationConfirm => 'Сбросить';
+
+  @override
+  String newsReasonInterest(String interest) {
+    return 'Совпадает с интересом: $interest';
+  }
+
+  @override
+  String newsReasonLikedCategory(int count, String category) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Вам понравились $count новости по теме «$category»',
+      many: 'Вам понравились $count новостей по теме «$category»',
+      few: 'Вам понравились $count новости по теме «$category»',
+      one: 'Вам понравилась 1 новость по теме «$category»',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsReasonDislikedCategory(int count, String category) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Вы отметили $count новости по теме «$category» как неинтересные',
+      many: 'Вы отметили $count новостей по теме «$category» как неинтересные',
+      few: 'Вы отметили $count новости по теме «$category» как неинтересные',
+      one: 'Вы отметили 1 новость по теме «$category» как неинтересную',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsReasonMarkedLike => 'Вы отметили эту новость как интересную';
+
+  @override
+  String get newsReasonMarkedDislike =>
+      'Вы отметили эту новость как неинтересную';
+
+  @override
+  String get newsReasonFresh => 'Свежая новость';
+
+  @override
+  String newsReasonPublished(String time) {
+    return 'Опубликовано $time';
+  }
+
+  @override
+  String get newsLike => 'Интересно';
+
+  @override
+  String get newsDislike => 'Не интересно';
+
+  @override
+  String newsRankUp(int count) {
+    return 'Выше на $count';
+  }
+
+  @override
+  String newsRankDown(int count) {
+    return 'Ниже на $count';
+  }
+
+  @override
   String get failureNetwork =>
       'Нет соединения с сервером. Проверьте сеть и попробуйте снова.';
 

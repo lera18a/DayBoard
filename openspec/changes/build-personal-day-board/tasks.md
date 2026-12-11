@@ -50,11 +50,12 @@
 
 ## 6. Personalization
 
-- [ ] 6.1 Implement the pure `NewsRanker`: interest score, category affinity, direct mark adjustment, recency score, diversity cap, deterministic tie-break and reason generation; verify unit tests for each factor, the diversity cap and stable ordering.
-- [ ] 6.2 Implement the influence summary (active interests, positive/negative category counts, recency window, reset availability) as part of the ranker output; verify unit tests for summary accuracy and at least one reason per article.
-- [ ] 6.3 Implement mark persistence by article id (interesting / not interesting / clear) and derived category weights; verify unit tests for adaptation in both directions, change of mark and reload.
-- [ ] 6.4 Integrate ranking into `NewsBloc`, recompute on interest change without a reload and track rank movement; verify bloc and widget tests for add/remove interest, movement indicators and updated reasons.
-- [ ] 6.5 Implement the influence panel and reset-adaptation confirmation; verify widget tests for panel contents, cancel leaves data, confirm clears marks and weights while keeping profile, events, habits and cached articles.
+- [x] 6.1 Implement the pure `NewsRanker`: interest score, category affinity, direct mark adjustment, recency score, diversity cap, deterministic tie-break, category mapping and reason generation; verify unit tests for every factor, diversity, mapping and stable ordering.
+- [x] 6.2 Implement the influence summary (active interests, positive/negative category counts, total marks, recency window, reset availability) as part of the ranker output; verify unit tests for summary accuracy and at least one reason per article.
+- [x] 6.3 Implement mark persistence by article id with categories and timestamps, including toggle, replace, storage-failure and clear; verify unit tests for adaptation in both directions, multi-category marks and reload.
+- [x] 6.4 Integrate ranking into `NewsBloc`, configure interests before the first request, recompute immediately on interest change, refresh with categories in the background, keep disliked articles demoted, and track movement; verify bloc tests for configuration, interest change, marks, reset and movement.
+- [x] 6.5 Implement the influence panel with interests, learned counts, rules, mark total and reset confirmation; verify widget tests for panel contents, cancel keeping marks and confirm clearing marks while keeping the feed.
+- [x] 6.6 Connect profile interests through the dashboard, show the top 20 initially, append the next 20 on scroll, keep the arrow until the pool is exhausted, and verify widget tests for pagination, reasons, marks, ru/en and responsive layout.
 
 ## 7. Entertainment
 
