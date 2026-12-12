@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
 import 'package:day_board/core/ui/format/app_date_format.dart';
@@ -10,6 +12,7 @@ import 'package:day_board/features/entertainment/domain/tarot_card.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_l10n.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_rules_dialog.dart';
+import 'package:day_board/features/entertainment/presentation/tarot_reveal_dialog.dart';
 import 'package:day_board/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -340,16 +343,89 @@ class _AffirmationSection extends StatelessWidget {
   }
 }
 
-class _TarotSection extends StatelessWidget {
+class _TarotSection extends StatefulWidget {
   const _TarotSection({required this.draw, required this.onDraw});
 
   final TarotDraw? draw;
   final VoidCallback onDraw;
 
   @override
+  State<_TarotSection> createState() => _TarotSectionState();
+}
+
+class _TarotSectionState extends State<_TarotSection>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _selectionController;
+  int? _selectedIndex;
+  bool _revealing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectionController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    );
+  }
+
+  @override
+  void dispose() {
+    _selectionController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _select(int index) async {
+    if (widget.draw != null || _revealing) {
+      return;
+    }
+    setState(() {
+      _selectedIndex = index;
+      _revealing = true;
+    });
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      try {
+        await _selectionController.forward(from: 0);
+      } on Object {
+        return;
+      }
+    }
+    if (!mounted) {
+      return;
+    }
+    widget.onDraw();
+    final draw = await _waitForDraw();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _revealing = false);
+    if (draw != null) {
+      await showTarotRevealDialog(context, draw);
+    }
+  }
+
+  Future<TarotDraw?> _waitForDraw() async {
+    final bloc = context.read<EntertainmentBloc>();
+    final current = bloc.state;
+    if (current is EntertainmentReady && current.tarot != null) {
+      return current.tarot;
+    }
+    try {
+      final next = await bloc.stream
+          .firstWhere(
+            (state) => state is EntertainmentReady && state.tarot != null,
+          )
+          .timeout(const Duration(seconds: 2));
+      return (next as EntertainmentReady).tarot;
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final draw = widget.draw;
 
     return _SectionSurface(
       key: const Key('tarot-section'),
@@ -371,22 +447,47 @@ class _TarotSection extends StatelessWidget {
             const SizedBox(height: 10),
             SizedBox(
               height: 112,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: 5,
-                separatorBuilder: (context, index) => const SizedBox(width: 8),
-                itemBuilder: (context, index) =>
-                    _TarotBack(index: index, onTap: onDraw),
+              child: Row(
+                children: <Widget>[
+                  for (var index = 0; index < 5; index++) ...<Widget>[
+                    if (index > 0) const SizedBox(width: 6),
+                    Expanded(
+                      child: _TarotBack(
+                        index: index,
+                        selected: _selectedIndex == index,
+                        animation: _selectionController,
+                        onTap: _revealing ? null : () => _select(index),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           ] else ...<Widget>[
-            _RevealedTarot(draw: draw!),
+            InkWell(
+              key: const Key('tarot-revealed-open'),
+              onTap: () => showTarotRevealDialog(context, draw),
+              borderRadius: BorderRadius.circular(14),
+              child: _RevealedTarot(draw: draw),
+            ),
             const SizedBox(height: 8),
-            Text(
-              l10n.tarotAlreadyDrawn,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.muted,
-              ),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    l10n.tarotAlreadyDrawn,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ),
+                Text(
+                  l10n.tarotOpenDetails,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ],
             ),
           ],
         ],
@@ -396,10 +497,17 @@ class _TarotSection extends StatelessWidget {
 }
 
 class _TarotBack extends StatelessWidget {
-  const _TarotBack({required this.index, required this.onTap});
+  const _TarotBack({
+    required this.index,
+    required this.selected,
+    required this.animation,
+    required this.onTap,
+  });
 
   final int index;
-  final VoidCallback onTap;
+  final bool selected;
+  final Animation<double> animation;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -407,26 +515,42 @@ class _TarotBack extends StatelessWidget {
     return Semantics(
       button: true,
       label: l10n.tarotFaceDownCard(index + 1),
-      child: InkWell(
-        key: Key('tarot-card-back-$index'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          width: 64,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: <Color>[AppColors.primaryDark, AppColors.primary],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+      child: AnimatedBuilder(
+        animation: animation,
+        builder: (context, child) {
+          final progress = selected ? animation.value : 0.0;
+          final pulse = math.sin(progress * math.pi);
+          return Transform.translate(
+            offset: Offset(0, -10 * pulse),
+            child: Transform.rotate(
+              angle: 0.07 * pulse,
+              child: Transform.scale(
+                scale: 1 + 0.12 * pulse,
+                child: child,
+              ),
             ),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.border),
-          ),
-          alignment: Alignment.center,
-          child: const Icon(
-            Icons.auto_awesome,
-            color: AppColors.background,
-            size: 24,
+          );
+        },
+        child: InkWell(
+          key: Key('tarot-card-back-$index'),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: <Color>[AppColors.primaryDark, AppColors.primary],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.border),
+            ),
+            alignment: Alignment.center,
+            child: const Icon(
+              Icons.auto_awesome,
+              color: AppColors.background,
+              size: 24,
+            ),
           ),
         ),
       ),
@@ -448,79 +572,134 @@ class _RevealedTarot extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return AnimatedSwitcher(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 350),
-      child: Container(
-        key: Key('tarot-revealed-${card.id}'),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: <Color>[AppColors.primary, AppColors.pinkAccent],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+    return Container(
+      key: Key('tarot-revealed-${card.id}'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: <Color>[AppColors.primary, AppColors.pinkAccent],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: <Widget>[
+          Text(
+            tarotSymbol(card),
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: AppColors.background,
+            ),
           ),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: <Widget>[
-            Text(
-              _symbol(card),
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: AppColors.background,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    tarotCardName(card, l10n),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: AppColors.background,
-                    ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  tarotCardName(card, l10n),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: AppColors.background,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    tarotCardMeaning(card, l10n),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.background,
-                    ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  tarotCardMeaning(card, l10n),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.background,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 4),
+          const Icon(
+            Icons.open_in_full,
+            size: 16,
+            color: AppColors.background,
+          ),
+        ],
       ),
     );
   }
-
-  String _symbol(TarotCard card) {
-    if (card.arcana == TarotArcana.major) {
-      return '✦';
-    }
-    return switch (card.suit!) {
-      TarotSuit.wands => '🔥',
-      TarotSuit.cups => '💧',
-      TarotSuit.swords => '⚔',
-      TarotSuit.pentacles => '🪙',
-    };
-  }
 }
 
-class _DiceSection extends StatelessWidget {
+class _DiceSection extends StatefulWidget {
   const _DiceSection({required this.roll, required this.onRoll});
 
   final DiceRoll? roll;
   final VoidCallback onRoll;
 
   @override
+  State<_DiceSection> createState() => _DiceSectionState();
+}
+
+class _DiceSectionState extends State<_DiceSection>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _rollController;
+  bool _rolling = false;
+  int _tick = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _rollController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..addListener(() {
+      if (mounted) {
+        setState(() => _tick = (_rollController.value * 24).floor());
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant _DiceSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.roll != null && _rolling) {
+      _rolling = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _rollController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _roll() async {
+    if (_rolling || widget.roll != null) {
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      widget.onRoll();
+      return;
+    }
+    setState(() => _rolling = true);
+    try {
+      await _rollController.forward(from: 0);
+    } on Object {
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
+    widget.onRoll();
+    setState(() => _rolling = false);
+  }
+
+  int? get _displayValue {
+    if (_rolling) {
+      return (_tick % 6) + 1;
+    }
+    return widget.roll?.value;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final roll = widget.roll;
 
     return _SectionSurface(
       key: const Key('dice-section'),
@@ -532,13 +711,18 @@ class _DiceSection extends StatelessWidget {
           if (roll == null) ...<Widget>[
             Row(
               children: <Widget>[
-                const _DieFace(value: null),
+                Transform.rotate(
+                  angle: _rolling
+                      ? (1 - _rollController.value) * math.pi * 2
+                      : 0,
+                  child: _DieFace(value: _displayValue),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton.tonal(
                     key: const Key('dice-roll-button'),
-                    onPressed: onRoll,
-                    child: Text(l10n.diceRoll),
+                    onPressed: _rolling ? null : _roll,
+                    child: Text(_rolling ? l10n.diceRolling : l10n.diceRoll),
                   ),
                 ),
               ],
@@ -546,11 +730,11 @@ class _DiceSection extends StatelessWidget {
           ] else ...<Widget>[
             Row(
               children: <Widget>[
-                _DieFace(value: roll!.value),
+                _DieFace(value: roll.value),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    l10n.diceDayNumber(roll!.value),
+                    l10n.diceDayNumber(roll.value),
                     key: const Key('dice-day-number'),
                     style: theme.textTheme.titleSmall,
                   ),

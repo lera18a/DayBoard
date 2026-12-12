@@ -64,12 +64,12 @@
 - [x] 7.3 Implement the local affirmation catalog for ru/en with deterministic date+sign selection; verify unit tests for stability within a day, range and both locales.
 - [x] 7.4 Implement the 78-card upright tarot deck with localized Major/Minor names and short meanings, five face-down candidates, one card per day, no repeat and no history; verify unit and bloc tests for deck size, draw, ignored second draw and persistence.
 - [x] 7.5 Implement the dice roll with one value 1..6 per day, no re-roll and no history; verify unit and bloc tests for range, ignored second roll and persistence.
-- [x] 7.6 Build the entertainment tile: today-only heading, disclaimer, horoscope loading/error/translation-fallback states, FreeHoroscopeAPI attribution, affirmation, face-down tarot selection, dice roll, rules dialog and save feedback; verify widget tests for hidden initial state, reveal after action, rules, error retry, fallback note and both locales.
+- [x] 7.6 Build the entertainment tile: today-only heading, disclaimer, horoscope loading/error/translation-fallback states, FreeHoroscopeAPI attribution, affirmation, animated face-down tarot selection with a full-screen card reveal, animated dice roll, rules dialog and save feedback; verify widget tests for hidden initial state, dice animation, full-screen reveal, rules, error retry, fallback note and both locales.
 - [x] 7.7 Verify today-only behavior, sign and locale changes, per-day restoration after reload and responsive layout at 360/900/1440 px; verify widget tests for app recreation and no-repeat results.
 
 ## 8. Dashboard shell
 
-- [ ] 8.1 Compose the dashboard page with tile order profile → calendar → habits → entertainment → news and the 12-column / 2-column / 1-column grid; verify widget tests at 360, 900 and 1440 px for ordering and overflow.
+- [x] 8.1 Compose the dashboard with a compact calendar left of the profile; a single column of habits then events followed by news; and the horoscope/entertainment sidebar to the right of news; verify widget tests at 360, 816, 900 and 1440 px for ordering and overflow.
 - [ ] 8.2 Add the ru/en settings control with persistence and localized date/number formatting; verify a widget test that switches locale, checks formatted output and restores the locale after recreation.
 - [ ] 8.3 Apply shared loading, empty and error widgets consistently and add focus order, semantic labels and reduced-motion behavior; verify widget tests for keyboard traversal and state announcements.
 - [ ] 8.4 Verify the blocking onboarding gate integrates with locale switching and the responsive shell at 360, 900 and 1440 px; verify widget tests for the gate at each breakpoint.

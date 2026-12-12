@@ -7,13 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Interest', () {
-    test('exposes 12 catalog entries and three defaults', () {
+    test('exposes 12 catalog entries without preselected interests', () {
       expect(Interest.values, hasLength(12));
-      expect(Interest.defaults, <Interest>{
-        Interest.technology,
-        Interest.science,
-        Interest.entertainment,
-      });
     });
 
     test('parses ids and ignores unknown values', () {

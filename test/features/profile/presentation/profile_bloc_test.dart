@@ -38,7 +38,7 @@ void main() {
     final state = await startAndWait(bloc);
 
     expect(state.needsOnboarding, isTrue);
-    expect(state.interestsDraft, Interest.defaults);
+    expect(state.interestsDraft, isEmpty);
     expect(state.birthDateDraft, isNull);
     expect(repository.readCalls, 1);
   });

@@ -332,11 +332,14 @@ assignment requires visible, explainable logic.
 - Affirmation: 12+ curated phrases per locale; index from a stable hash of
   `today|sign` modulo the list length. Deterministic, no storage.
 - Tarot: full 78-card deck (22 Major + 56 Minor), upright only, with localized
-  names and short meanings. Five face-down candidates are drawn from the deck;
-  the user picks one. One card per local day, no re-draw, no history. The
-  current card is stored with its date.
-- Dice: one value 1..6 per local day, rolled after an action; no re-roll and no
-  history. The current value is stored with its date.
+  names and short meanings. Five face-down candidates are shown; tapping one
+  lifts and pulses it for ~520 ms, then the draw is persisted and a full-screen
+  dialog flips the card open with its name, upright position and meaning. The
+  inline card can be tapped again to reopen the dialog. One card per local day,
+  no re-draw, no history. The current card is stored with its date.
+- Dice: one value 1..6 per local day. The button starts a ~900 ms animation
+  that cycles faces before the final value appears; no re-roll and no history.
+  The current value is stored with its date.
 - The repository stores only today's current tarot and dice. A stored entry
   from another date is treated as empty.
 - The tile always shows an entertainment disclaimer and a rules dialog that
@@ -357,12 +360,16 @@ assignment requires visible, explainable logic.
   `assets/fonts`. Weights are applied through `fontVariations`; if the web
   renderer does not honor a variation, the fallback is the nearest static
   weight from the same family, not a different font.
-- Responsive breakpoints live in one constants file: `< 720` narrow, `720–1099`
-  medium, `>= 1100` wide. Wide uses a 12-column grid; medium two columns; narrow
-  a single column. Tiles use the same shell widget so states and spacing stay
+- Dashboard layout: at `>= 760` px of content width the top row is a compact
+  calendar (320–360 px) on the left and the profile card on the right; below it
+  the main column stacks habits, events and news, with the horoscope and local
+  entertainment in a 360–400 px sidebar to the right of news. Below 760 px the
+  same blocks become a single column (profile, calendar, habits, events, news,
+  entertainment). Tiles use the same shell widget so states and spacing stay
   consistent.
-- Motion: 150–300 ms transitions; tarot flip, dice roll, skeleton shimmer and
-  hover lift are disabled or reduced when `MediaQuery.disableAnimations` is set.
+- Motion: 150–300 ms transitions; the tarot selection lift, 700 ms card flip,
+  900 ms dice roll, skeleton shimmer and hover lift are skipped or shortened
+  when `MediaQuery.disableAnimations` is set.
 
 ### API keys and security
 

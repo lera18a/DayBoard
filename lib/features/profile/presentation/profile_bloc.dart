@@ -119,7 +119,7 @@ final class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       profile: profile,
       nameDraft: nameDraft ?? profile?.name ?? '',
       interestsDraft: Set<Interest>.unmodifiable(
-        interestsDraft ?? profile?.interests ?? Interest.defaults,
+        interestsDraft ?? profile?.interests ?? const <Interest>{},
       ),
       birthDateDraft: birthDateDraft ?? profile?.birthDate,
       birthDateError: birthDateError,

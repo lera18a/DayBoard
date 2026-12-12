@@ -110,7 +110,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileInterestsTitle => 'Интересы';
 
   @override
-  String get profileInterestsHint => 'Выберите 2–3 для начала';
+  String get profileInterestsHint =>
+      'Выберите темы, которые вам интересны, — это влияет на новости.';
 
   @override
   String get profileNoInterests =>
@@ -988,6 +989,15 @@ class AppLocalizationsRu extends AppLocalizations {
       'Карта на сегодня уже выбрана. Новая появится завтра.';
 
   @override
+  String get tarotRevealTitle => 'Ваша карта';
+
+  @override
+  String get tarotOpenDetails => 'Открыть карту полностью';
+
+  @override
+  String get tarotUpright => 'Прямое положение';
+
+  @override
   String tarotFaceDownCard(int index) {
     return 'Карта рубашкой вверх $index';
   }
@@ -997,6 +1007,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get diceRoll => 'Бросить кубик';
+
+  @override
+  String get diceRolling => 'Кубик катится…';
 
   @override
   String diceDayNumber(int value) {

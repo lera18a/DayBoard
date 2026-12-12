@@ -271,7 +271,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileInterestsHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick 2–3 to start'**
+  /// **'Choose any topics you like — this shapes the news feed.'**
   String get profileInterestsHint;
 
   /// No description provided for @profileNoInterests.
@@ -1744,6 +1744,24 @@ abstract class AppLocalizations {
   /// **'Today\'s card is already drawn. A new card appears tomorrow.'**
   String get tarotAlreadyDrawn;
 
+  /// No description provided for @tarotRevealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card'**
+  String get tarotRevealTitle;
+
+  /// No description provided for @tarotOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full card'**
+  String get tarotOpenDetails;
+
+  /// No description provided for @tarotUpright.
+  ///
+  /// In en, this message translates to:
+  /// **'Upright'**
+  String get tarotUpright;
+
   /// No description provided for @tarotFaceDownCard.
   ///
   /// In en, this message translates to:
@@ -1761,6 +1779,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Roll the dice'**
   String get diceRoll;
+
+  /// No description provided for @diceRolling.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling…'**
+  String get diceRolling;
 
   /// No description provided for @diceDayNumber.
   ///

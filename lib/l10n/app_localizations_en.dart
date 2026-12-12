@@ -108,7 +108,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileInterestsTitle => 'Interests';
 
   @override
-  String get profileInterestsHint => 'Pick 2–3 to start';
+  String get profileInterestsHint =>
+      'Choose any topics you like — this shapes the news feed.';
 
   @override
   String get profileNoInterests =>
@@ -974,6 +975,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Today\'s card is already drawn. A new card appears tomorrow.';
 
   @override
+  String get tarotRevealTitle => 'Your card';
+
+  @override
+  String get tarotOpenDetails => 'Open the full card';
+
+  @override
+  String get tarotUpright => 'Upright';
+
+  @override
   String tarotFaceDownCard(int index) {
     return 'Face-down card $index';
   }
@@ -983,6 +993,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diceRoll => 'Roll the dice';
+
+  @override
+  String get diceRolling => 'Rolling…';
 
   @override
   String diceDayNumber(int value) {

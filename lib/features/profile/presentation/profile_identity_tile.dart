@@ -1,4 +1,5 @@
 import 'package:day_board/core/domain/date_only.dart';
+import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
 import 'package:day_board/features/profile/domain/user_profile.dart';
@@ -58,49 +59,62 @@ class ProfileIdentityTile extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          CircleAvatar(
-            radius: 30,
-            backgroundColor: AppColors.primary,
-            foregroundColor: AppColors.background,
-            child: Text(
-              _avatarLabel(name, profile.zodiac.symbol),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: AppColors.background,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              CircleAvatar(
+                radius: 30,
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.background,
+                child: Text(
+                  _avatarLabel(name, profile.zodiac.symbol),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: AppColors.background,
+                  ),
+                ),
               ),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(greeting, style: Theme.of(context).textTheme.headlineSmall),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    _MetaChip(
-                      icon: Icons.event_outlined,
-                      label: profile.birthDate.formatLong(locale),
+                    Text(
+                      greeting,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
-                    _MetaChip(
-                      icon: Icons.cake_outlined,
-                      label: l10n.profileAgeYears(
-                        profile.ageOn(today),
-                      ),
-                    ),
-                    _MetaChip(
-                      label:
-                          '${profile.zodiac.symbol} ${profile.zodiac.label(l10n)}',
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        _MetaChip(
+                          icon: Icons.event_outlined,
+                          label: profile.birthDate.formatLong(locale),
+                        ),
+                        _MetaChip(
+                          icon: Icons.cake_outlined,
+                          label: l10n.profileAgeYears(profile.ageOn(today)),
+                        ),
+                        _MetaChip(
+                          label:
+                              '${profile.zodiac.symbol} ${profile.zodiac.label(l10n)}',
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          const Divider(height: 1),
+          const SizedBox(height: 12),
+          _InterestsSection(
+            interests: profile.interests,
+            onEdit: onEdit,
           ),
         ],
       ),
@@ -114,6 +128,66 @@ class ProfileIdentityTile extends StatelessWidget {
     final parts = name.split(RegExp(r'\s+')).where((part) => part.isNotEmpty);
     final letters = parts.take(2).map((part) => part.substring(0, 1)).join();
     return letters.toUpperCase();
+  }
+}
+
+class _InterestsSection extends StatelessWidget {
+  const _InterestsSection({
+    required this.interests,
+    required this.onEdit,
+  });
+
+  final Set<Interest> interests;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final sortedInterests = interests.toList()
+      ..sort((first, second) => first.index.compareTo(second.index));
+
+    return Column(
+      key: const Key('profile-interests-section'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                l10n.profileInterestsTitle,
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
+            TextButton.icon(
+              key: const Key('profile-interests-edit-button'),
+              onPressed: onEdit,
+              icon: const Icon(Icons.edit_outlined, size: 16),
+              label: Text(l10n.profileEdit),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        if (sortedInterests.isEmpty)
+          Text(
+            l10n.profileNoInterests,
+            style: theme.textTheme.bodySmall?.copyWith(color: AppColors.muted),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: sortedInterests
+                .map(
+                  (interest) => Chip(
+                    key: Key('interest-chip-${interest.name}'),
+                    label: Text(interest.label(l10n)),
+                  ),
+                )
+                .toList(),
+          ),
+      ],
+    );
   }
 }
 
@@ -139,7 +213,12 @@ class _MetaChip extends StatelessWidget {
             Icon(icon, size: 14, color: AppColors.muted),
             const SizedBox(width: 6),
           ],
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+          ),
         ],
       ),
     );

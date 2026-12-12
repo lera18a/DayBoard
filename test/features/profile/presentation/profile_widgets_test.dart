@@ -42,6 +42,19 @@ void main() {
     expect(find.byKey(const Key('dashboard-page')), findsNothing);
   });
 
+  testWidgets('does not preselect interests during onboarding', (tester) async {
+    final repository = FakeProfileRepository();
+
+    await tester.pumpWidget(
+      buildProfileTestApp(repository: repository, clock: clock),
+    );
+    await tester.pumpAndSettle();
+
+    final chips = tester.widgetList<FilterChip>(find.byType(FilterChip));
+    expect(chips, isNotEmpty);
+    expect(chips.every((chip) => chip.selected == false), isTrue);
+  });
+
   testWidgets('validates a missing birth date on onboarding', (tester) async {
     final repository = FakeProfileRepository();
 
@@ -60,7 +73,7 @@ void main() {
     expect(repository.saveCalls, 0);
   });
 
-  testWidgets('completes onboarding and shows both profile tiles', (
+  testWidgets('completes onboarding without preselected interests', (
     tester,
   ) async {
     final repository = FakeProfileRepository();
@@ -85,14 +98,19 @@ void main() {
 
     expect(find.byKey(const Key('dashboard-page')), findsOneWidget);
     expect(find.byKey(const Key('profile-identity-tile')), findsOneWidget);
-    expect(find.byKey(const Key('profile-interests-tile')), findsOneWidget);
-    expect(find.text('Hi, Anna!'), findsOneWidget);
-    expect(find.text('Technology'), findsOneWidget);
-    expect(find.text('Science'), findsOneWidget);
     expect(
-      find.byKey(const Key('interest-chip-entertainment')),
+      find.byKey(const Key('profile-interests-section')),
       findsOneWidget,
     );
+    expect(find.text('Hi, Anna!'), findsOneWidget);
+    expect(
+      find.text(
+        'No interests selected yet. News is ranked by your marks and freshness.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('interest-chip-technology')), findsNothing);
+    expect(repository.storedProfile?.interests, isEmpty);
     expect(repository.storedProfile?.name, 'Anna');
   });
 

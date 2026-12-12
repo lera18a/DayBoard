@@ -29,21 +29,26 @@ name.
 - **WHEN** the user enters a name longer than 60 characters
 - **THEN** the application shows a localized length message and does not save the name
 
-### Requirement: Two profile tiles
+### Requirement: Profile card with interests
 
-The dashboard SHALL present the profile as two separate tiles: an identity tile
-with name, birth date, age and zodiac sign, and an interests tile with the
-selected interests and an edit action.
+The dashboard SHALL present the profile as one card: identity details with
+name, birth date, age and zodiac sign, followed by the selected interests and
+an edit action. Interests SHALL NOT occupy a separate tile.
 
-#### Scenario: Identity tile content
+#### Scenario: Identity content
 
 - **WHEN** the profile is saved
-- **THEN** the identity tile shows the name, formatted birth date, age and localized zodiac name with its symbol
+- **THEN** the card shows the name, formatted birth date, age and localized zodiac name with its symbol
 
-#### Scenario: Interests tile content
+#### Scenario: Interests content
 
 - **WHEN** the profile has selected interests
-- **THEN** the interests tile lists them as chips and offers an edit action
+- **THEN** the same card lists them as chips and offers an edit action
+
+#### Scenario: No interests
+
+- **WHEN** the profile has no interests
+- **THEN** the same card shows a localized empty hint instead of chips
 
 ### Requirement: Immediate profile saving
 
@@ -58,7 +63,7 @@ SHALL be saved without a separate Save button.
 #### Scenario: Interest toggle is saved
 
 - **WHEN** the user selects or deselects an interest
-- **THEN** the change is saved immediately and the interests tile updates
+- **THEN** the change is saved immediately and the profile card updates
 
 #### Scenario: Invalid birth date is not saved
 
@@ -70,20 +75,20 @@ SHALL be saved without a separate Save button.
 - **WHEN** the user completes the initial onboarding and presses «Начать»
 - **THEN** the whole initial profile is saved in one step
 
-### Requirement: Default interests
+### Requirement: No preselected interests
 
-The initial onboarding SHALL preselect three interests — Technology, Science
-and Entertainment — and SHALL allow the user to deselect all of them.
+The initial onboarding SHALL start with no interests selected and SHALL allow
+the user to choose any number of topics, including none.
 
-#### Scenario: Preselected interests
+#### Scenario: Empty selection
 
 - **WHEN** the onboarding opens for a new user
-- **THEN** Technology, Science and Entertainment are already selected
+- **THEN** no interest chip is selected
 
-#### Scenario: Clear all preselected interests
+#### Scenario: Start without interests
 
-- **WHEN** the user deselects all three interests and starts
-- **THEN** the profile is saved with no interests
+- **WHEN** the user starts without choosing any interest
+- **THEN** the profile is saved with no interests and the news feed falls back to freshness and marks
 
 ### Requirement: Reset profile
 

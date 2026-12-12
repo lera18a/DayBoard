@@ -19,7 +19,7 @@ class ProfileOnboardingPage extends StatefulWidget {
 
 class _ProfileOnboardingPageState extends State<ProfileOnboardingPage> {
   final TextEditingController _nameController = TextEditingController();
-  final Set<Interest> _selectedInterests = Interest.defaults.toSet();
+  final Set<Interest> _selectedInterests = <Interest>{};
   DateOnly? _selectedDate;
 
   @override

@@ -1,7 +1,6 @@
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
 import 'package:day_board/features/profile/presentation/profile_edit_sheet.dart';
 import 'package:day_board/features/profile/presentation/profile_identity_tile.dart';
-import 'package:day_board/features/profile/presentation/profile_interests_tile.dart';
 import 'package:day_board/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,21 +17,11 @@ class ProfileTilesView extends StatelessWidget {
         }
         final profile = state.profile!;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            ProfileIdentityTile(
-              profile: profile,
-              today: state.today,
-              onEdit: () => showProfileEditSheet(context),
-              onReset: () => _confirmReset(context),
-            ),
-            const SizedBox(height: 16),
-            ProfileInterestsTile(
-              interests: profile.interests,
-              onEdit: () => showProfileEditSheet(context),
-            ),
-          ],
+        return ProfileIdentityTile(
+          profile: profile,
+          today: state.today,
+          onEdit: () => showProfileEditSheet(context),
+          onReset: () => _confirmReset(context),
         );
       },
     );

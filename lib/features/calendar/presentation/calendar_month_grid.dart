@@ -13,6 +13,7 @@ class CalendarMonthGrid extends StatelessWidget {
     required this.today,
     required this.hasEvents,
     required this.onDaySelected,
+    this.compact = false,
   });
 
   final CalendarMonth month;
@@ -20,6 +21,7 @@ class CalendarMonthGrid extends StatelessWidget {
   final DateOnly today;
   final bool Function(DateOnly date) hasEvents;
   final ValueChanged<DateOnly> onDaySelected;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +53,11 @@ class CalendarMonthGrid extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 7,
             crossAxisSpacing: 4,
             mainAxisSpacing: 4,
-            childAspectRatio: 1,
+            childAspectRatio: compact ? 1.18 : 1,
           ),
           itemCount: days.length,
           itemBuilder: (context, index) {

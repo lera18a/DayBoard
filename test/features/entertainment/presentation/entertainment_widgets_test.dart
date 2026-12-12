@@ -69,10 +69,17 @@ void main() {
 
     await tapVisible(tester, find.byKey(const Key('tarot-card-back-0')));
 
+    expect(find.byKey(const Key('tarot-reveal-dialog')), findsOneWidget);
+    expect(find.byKey(const Key('tarot-reveal-done')), findsOneWidget);
+    expect(find.text('Upright'), findsOneWidget);
+    expect(repository.snapshot.tarot, isNotNull);
+    await tester.tap(find.byKey(const Key('tarot-reveal-close')));
+    await tester.pumpAndSettle();
+
     expect(find.text('Card of the day'), findsOneWidget);
     expect(find.textContaining('already drawn'), findsOneWidget);
     expect(find.byKey(const Key('tarot-card-back-0')), findsNothing);
-    expect(repository.snapshot.tarot, isNotNull);
+    expect(find.byKey(const Key('tarot-revealed-open')), findsOneWidget);
   });
 
   testWidgets('rolls the dice once and shows the day number', (tester) async {
@@ -84,6 +91,27 @@ void main() {
     expect(find.byKey(const Key('dice-day-number')), findsOneWidget);
     expect(find.textContaining('already rolled'), findsOneWidget);
     expect(find.byKey(const Key('dice-roll-button')), findsNothing);
+    expect(repository.snapshot.dice, isNotNull);
+  });
+
+  testWidgets('animates the dice before revealing the result', (tester) async {
+    final repository = FakeEntertainmentRepository();
+    await pumpEntertainment(tester, repository: repository);
+
+    final button = find.byKey(const Key('dice-roll-button'));
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pump();
+
+    expect(find.text('Rolling…'), findsOneWidget);
+    expect(find.byKey(const Key('dice-day-number')), findsNothing);
+
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.byKey(const Key('dice-day-number')), findsNothing);
+
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('dice-day-number')), findsOneWidget);
     expect(repository.snapshot.dice, isNotNull);
   });
 
@@ -186,6 +214,8 @@ void main() {
 
     await pumpEntertainment(tester, repository: repository, cache: cache);
     await tapVisible(tester, find.byKey(const Key('tarot-card-back-0')));
+    await tester.tap(find.byKey(const Key('tarot-reveal-close')));
+    await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('dice-roll-button')));
 
     final diceText = tester

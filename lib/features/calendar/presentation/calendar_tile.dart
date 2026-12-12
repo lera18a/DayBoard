@@ -9,7 +9,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CalendarTile extends StatelessWidget {
-  const CalendarTile({super.key});
+  const CalendarTile({super.key, this.compact = false});
+
+  /// Uses tighter padding and flatter day cells for narrow dashboard columns.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +21,9 @@ class CalendarTile extends StatelessWidget {
       key: const Key('calendar-tile'),
       title: l10n.calendarTitle,
       icon: Icons.calendar_month_outlined,
+      padding: compact
+          ? const EdgeInsets.fromLTRB(14, 12, 14, 14)
+          : const EdgeInsets.all(20),
       child: BlocBuilder<CalendarBloc, CalendarState>(
         builder: (context, state) {
           if (state is CalendarLoading) {
@@ -109,6 +115,7 @@ class CalendarTile extends StatelessWidget {
                         selectedDate: state.selectedDate,
                         today: today,
                         hasEvents: state.hasEvents,
+                        compact: compact,
                         onDaySelected: (date) {
                           context.read<CalendarBloc>().add(
                             CalendarDaySelected(date),
