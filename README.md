@@ -40,6 +40,16 @@ JSON на русском + кэш
   показан английский текст».
 - В плитке гороскопа есть обязательная ссылка **Powered by FreeHoroscopeAPI**.
 
+## Скриншоты
+
+| Светлая тема · RU | Светлая тема · EN |
+| --- | --- |
+| ![Дашборд Day Board на русском](docs/screenshots/dashboard-ru-light.png) | ![Day Board dashboard in English](docs/screenshots/dashboard-en-light.png) |
+
+**Тёмная тема · форма нового события**
+
+![Новое событие в тёмной теме](docs/screenshots/new-event-dark.png)
+
 ## Требования
 
 - Flutter 3.50+ (Dart 3.14+)
