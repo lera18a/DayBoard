@@ -249,7 +249,7 @@ class _EventFormSheetState extends State<EventFormSheet> {
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: l10n.actionClose,
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),
@@ -277,10 +277,10 @@ class _EventFormSheetState extends State<EventFormSheet> {
                   ),
                   child: Row(
                     children: <Widget>[
-                      const Icon(
+                      Icon(
                         Icons.event_outlined,
                         size: 18,
-                        color: AppColors.muted,
+                        color: context.appColors.muted,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -376,20 +376,25 @@ class _EventFormSheetState extends State<EventFormSheet> {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                              color: color.color,
+                              color: color.color(context.appColors),
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: _color == color
-                                    ? AppColors.ink
+                                    ? context.appColors.ink
                                     : Colors.transparent,
                                 width: 2,
                               ),
                             ),
                             child: _color == color
-                                ? const Icon(
+                                ? Icon(
                                     Icons.check,
                                     size: 18,
-                                    color: AppColors.background,
+                                    color: ThemeData.estimateBrightnessForColor(
+                                              color.color(context.appColors),
+                                            ) ==
+                                            Brightness.dark
+                                        ? Colors.white
+                                        : AppColors.ink,
                                   )
                                 : null,
                           ),
@@ -478,7 +483,7 @@ class _TimeField extends StatelessWidget {
             Icon(
               Icons.schedule_outlined,
               size: 18,
-              color: enabled ? AppColors.muted : Theme.of(context).disabledColor,
+              color: enabled ? context.appColors.muted : Theme.of(context).disabledColor,
             ),
             const SizedBox(width: 8),
             Expanded(

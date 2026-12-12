@@ -26,13 +26,13 @@ class CalendarDayCell extends StatelessWidget {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
     final foreground = isSelected
-        ? AppColors.background
+        ? context.appColors.background
         : isInMonth
-        ? AppColors.ink
-        : AppColors.muted.withValues(alpha: 0.55);
-    final background = isSelected ? AppColors.primary : Colors.transparent;
+        ? context.appColors.ink
+        : context.appColors.muted.withValues(alpha: 0.55);
+    final background = isSelected ? context.appColors.primary : Colors.transparent;
     final borderColor = isToday && !isSelected
-        ? AppColors.primary
+        ? context.appColors.primary
         : Colors.transparent;
 
     return Semantics(
@@ -76,8 +76,8 @@ class CalendarDayCell extends StatelessWidget {
                             height: 5,
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? AppColors.background
-                                  : AppColors.primary,
+                                  ? context.appColors.background
+                                  : context.appColors.primary,
                               shape: BoxShape.circle,
                             ),
                           )

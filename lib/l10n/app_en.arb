@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "appName": "Day Board",
+  "themeSwitchToDark": "Switch to dark theme",
+  "themeSwitchToLight": "Switch to light theme",
   "actionSave": "Save",
   "actionCancel": "Cancel",
   "actionDelete": "Delete",

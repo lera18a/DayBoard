@@ -1,4 +1,6 @@
 import 'package:day_board/core/config/app_config.dart';
+import 'package:day_board/core/settings/theme_cubit.dart';
+import 'package:day_board/core/settings/theme_mode_repository.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/shared/day_selection/selected_day_repository.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
@@ -25,6 +27,7 @@ import 'fake_horoscope_source.dart';
 import 'fake_news_marks_repository.dart';
 import 'fake_news_repository.dart';
 import 'fake_selected_day_repository.dart';
+import 'in_memory_key_value_store.dart';
 
 Widget buildProfileTestApp({
   required ProfileRepository repository,
@@ -46,6 +49,11 @@ Widget buildProfileTestApp({
 
   return MultiBlocProvider(
     providers: [
+      BlocProvider<ThemeCubit>(
+        create: (_) => ThemeCubit(
+          LocalThemeModeRepository(InMemoryKeyValueStore()),
+        )..load(),
+      ),
       BlocProvider<DaySelectionCubit>(
         create: (_) => DaySelectionCubit(
           repository: selectedDay,
@@ -93,15 +101,21 @@ Widget buildProfileTestApp({
           ..add(const ProfileStarted()),
       ),
     ],
-    child: MaterialApp(
-      theme: buildAppTheme(),
-      locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      home: const ProfileGate(),
+    child: BlocBuilder<ThemeCubit, ThemeMode>(
+      builder: (context, themeMode) {
+        return MaterialApp(
+          theme: buildAppTheme(),
+          darkTheme: buildDarkAppTheme(),
+          themeMode: themeMode,
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: const ProfileGate(),
+        );
+      },
     ),
   );
 }

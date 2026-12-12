@@ -35,6 +35,26 @@ void main() {
     );
   });
 
+  testWidgets('dark theme exposes the dark palette', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildDarkAppTheme(),
+        home: const Scaffold(body: SizedBox.shrink()),
+      ),
+    );
+
+    final context = tester.element(find.byType(Scaffold));
+    final theme = Theme.of(context);
+    final palette = theme.extension<AppPalette>();
+
+    expect(theme.brightness, Brightness.dark);
+    expect(theme.scaffoldBackgroundColor, AppDarkColors.background);
+    expect(theme.colorScheme.primary, AppDarkColors.primary);
+    expect(theme.textTheme.bodyMedium?.color, AppDarkColors.ink);
+    expect(palette?.background, AppDarkColors.background);
+    expect(palette?.muted, AppDarkColors.muted);
+  });
+
   testWidgets('font and licence assets are bundled', (tester) async {
     final font = await rootBundle.load('assets/fonts/TikTokSans.ttf');
     final license = await rootBundle.loadString('assets/fonts/OFL.txt');

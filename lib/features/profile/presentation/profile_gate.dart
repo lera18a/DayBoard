@@ -71,7 +71,7 @@ class _ProfileFailureScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                const Icon(Icons.cloud_off_outlined, size: 48),
+                Icon(Icons.cloud_off_outlined, size: 48),
                 const SizedBox(height: 16),
                 Text(
                   failure.localizedMessage(l10n),

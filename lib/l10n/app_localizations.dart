@@ -106,6 +106,18 @@ abstract class AppLocalizations {
   /// **'Day Board'**
   String get appName;
 
+  /// No description provided for @themeSwitchToDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to dark theme'**
+  String get themeSwitchToDark;
+
+  /// No description provided for @themeSwitchToLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to light theme'**
+  String get themeSwitchToLight;
+
   /// No description provided for @actionSave.
   ///
   /// In en, this message translates to:

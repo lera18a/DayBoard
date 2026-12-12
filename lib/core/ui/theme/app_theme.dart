@@ -2,124 +2,143 @@ import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The single light theme used by the application.
+/// The application light theme.
 ThemeData buildAppTheme() {
-  const colorScheme = ColorScheme.light(
-    primary: AppColors.primary,
-    onPrimary: AppColors.background,
-    primaryContainer: AppColors.pinkSurface,
-    onPrimaryContainer: AppColors.primaryDark,
-    secondary: AppColors.pinkAccent,
-    onSecondary: AppColors.ink,
-    secondaryContainer: AppColors.pinkSurface,
-    onSecondaryContainer: AppColors.ink,
-    surface: AppColors.background,
-    onSurface: AppColors.ink,
-    onSurfaceVariant: AppColors.muted,
-    outline: AppColors.border,
-    outlineVariant: AppColors.border,
-    error: AppColors.error,
-    onError: AppColors.background,
+  return buildAppThemeFor(AppPalette.light, Brightness.light);
+}
+
+/// The application dark theme.
+ThemeData buildDarkAppTheme() {
+  return buildAppThemeFor(AppPalette.dark, Brightness.dark);
+}
+
+ThemeData buildAppThemeFor(AppPalette palette, Brightness brightness) {
+  final colorScheme = ColorScheme(
+    brightness: brightness,
+    primary: palette.primary,
+    onPrimary: palette.onPrimary,
+    primaryContainer: palette.softSurface,
+    onPrimaryContainer: palette.primaryDark,
+    secondary: palette.accent,
+    onSecondary: palette.ink,
+    secondaryContainer: palette.softSurface,
+    onSecondaryContainer: palette.ink,
+    tertiary: palette.info,
+    onTertiary: palette.background,
+    surface: palette.surface,
+    onSurface: palette.ink,
+    onSurfaceVariant: palette.muted,
+    outline: palette.border,
+    outlineVariant: palette.border,
+    error: palette.error,
+    onError: palette.background,
+    shadow: palette.ink,
+    scrim: palette.ink,
   );
+  final textTheme = appTextTheme(palette);
 
   return ThemeData(
+    brightness: brightness,
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: AppColors.background,
-    textTheme: appTextTheme,
-    dividerColor: AppColors.border,
+    scaffoldBackgroundColor: palette.background,
+    textTheme: textTheme,
+    dividerColor: palette.border,
+    extensions: <ThemeExtension<dynamic>>[palette],
     appBarTheme: AppBarThemeData(
-      backgroundColor: AppColors.background,
+      backgroundColor: palette.background,
       surfaceTintColor: Colors.transparent,
-      foregroundColor: AppColors.ink,
+      foregroundColor: palette.ink,
       elevation: 0,
       centerTitle: false,
-      titleTextStyle: appTextTheme.titleLarge,
+      titleTextStyle: textTheme.titleLarge,
     ),
     cardTheme: CardThemeData(
-      color: AppColors.background,
+      color: palette.surface,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: palette.border),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.background,
+        backgroundColor: palette.primary,
+        foregroundColor: palette.onPrimary,
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 20),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: appTextTheme.labelLarge?.copyWith(
-          color: AppColors.background,
-        ),
+        textStyle: textTheme.labelLarge?.copyWith(color: palette.onPrimary),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primary,
+        foregroundColor: palette.primaryDark,
         minimumSize: const Size(0, 44),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: palette.border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: appTextTheme.labelLarge?.copyWith(color: AppColors.primary),
+        textStyle: textTheme.labelLarge?.copyWith(
+          color: palette.primaryDark,
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.primary,
-        textStyle: appTextTheme.labelLarge?.copyWith(color: AppColors.primary),
+        foregroundColor: palette.primaryDark,
+        textStyle: textTheme.labelLarge?.copyWith(
+          color: palette.primaryDark,
+        ),
       ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
-      fillColor: AppColors.background,
+      fillColor: palette.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      labelStyle: appTextTheme.bodyMedium,
-      hintStyle: appTextTheme.bodyMedium?.copyWith(color: AppColors.muted),
-      errorStyle: appTextTheme.bodySmall?.copyWith(color: AppColors.error),
+      labelStyle: textTheme.bodyMedium,
+      hintStyle: textTheme.bodyMedium?.copyWith(color: palette.muted),
+      errorStyle: textTheme.bodySmall?.copyWith(color: palette.error),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: palette.border),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: palette.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderSide: BorderSide(color: palette.primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.error),
+        borderSide: BorderSide(color: palette.error),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+        borderSide: BorderSide(color: palette.error, width: 1.5),
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: AppColors.pinkSurface,
-      selectedColor: AppColors.pinkAccent,
-      side: const BorderSide(color: AppColors.border),
-      labelStyle: appTextTheme.labelLarge,
-      secondaryLabelStyle: appTextTheme.labelLarge,
+      backgroundColor: palette.softSurface,
+      selectedColor: palette.accent,
+      side: BorderSide(color: palette.border),
+      labelStyle: textTheme.labelLarge,
+      secondaryLabelStyle: textTheme.labelLarge,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
     ),
-    dividerTheme: const DividerThemeData(
-      color: AppColors.border,
+    dividerTheme: DividerThemeData(
+      color: palette.border,
       thickness: 1,
       space: 1,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.background,
+      backgroundColor: palette.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppColors.background,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: palette.surface,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
     ),

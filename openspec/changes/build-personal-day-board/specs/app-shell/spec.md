@@ -27,24 +27,26 @@ page, without full-page navigation between them.
 
 ### Requirement: Responsive layout
 
-The dashboard SHALL adapt its layout to the viewport width: a single column
-below 720 px, two columns from 720 px to 1099 px, and a multi-column grid at
-1100 px and wider, with no horizontal scrolling or clipped content.
+The dashboard SHALL adapt its layout to the available content width: a single
+column below 760 px, and two content columns from 760 px and wider, with no
+horizontal scrolling or clipped content. From 760 px the calendar sits to the
+left of the profile, habits and events share one column followed by news, and
+the entertainment/horoscope column sits to the right of news.
 
 #### Scenario: Narrow screen
 
 - **WHEN** the viewport is 360 px wide
-- **THEN** tiles stack in one column and no content overflows horizontally
+- **THEN** tiles stack in one column in the order profile, calendar, habits, events, news and entertainment, and no content overflows horizontally
 
 #### Scenario: Medium screen
 
 - **WHEN** the viewport is 900 px wide
-- **THEN** the dashboard uses two columns and all tiles remain usable
+- **THEN** the calendar is left of the profile and the horoscope/entertainment column is right of news
 
 #### Scenario: Wide screen
 
 - **WHEN** the viewport is 1440 px wide
-- **THEN** the dashboard shows a multi-column grid with news and calendar visually dominant
+- **THEN** the compact calendar stays left of the profile and news keeps the entertainment column on its right
 
 ### Requirement: Locale support and switching
 
@@ -68,24 +70,47 @@ user-facing string, and SHALL keep the selected locale after a reload.
 
 ### Requirement: Visual system
 
-The application SHALL use white as the page background, purple as the primary
-action color, soft pink as the secondary surface, and gray-black as the main
-text color, with readable contrast and TikTok Sans as the bundled font family.
+The application SHALL use a warm beige page background, cream card surfaces,
+warm brown primary actions and a soft beige secondary surface in light mode,
+with readable contrast and TikTok Sans as the bundled font family. It SHALL
+also provide a dark theme with dark espresso surfaces and warm sand accents.
 
-#### Scenario: Primary actions use purple
+#### Scenario: Primary actions use warm brown
 
-- **WHEN** a primary button or the selected day is rendered
-- **THEN** it uses the purple token and has a contrast ratio of at least 4.5:1 against its text
+- **WHEN** a primary button or the selected day is rendered in light mode
+- **THEN** it uses the warm primary token and has a contrast ratio of at least 4.5:1 against its text
 
 #### Scenario: Text readability
 
-- **WHEN** body text is rendered on white or soft pink surfaces
+- **WHEN** body text is rendered on the beige background or soft surface in either theme
 - **THEN** the measured contrast ratio is at least 4.5:1
 
 #### Scenario: Font is available offline
 
 - **WHEN** the app is loaded without network access
 - **THEN** headings and body text still render in TikTok Sans
+
+### Requirement: Theme switching
+
+The application SHALL let the user switch between light and dark themes from
+the dashboard and onboarding, SHALL apply the dark theme across every tile,
+dialog and sheet, and SHALL persist the choice after a reload. With no saved
+choice it SHALL follow the system brightness.
+
+#### Scenario: Switch to dark
+
+- **WHEN** the user taps the theme control in the dashboard app bar
+- **THEN** all surfaces, text, cards, dialogs and sheets switch to the dark palette without a reload
+
+#### Scenario: Theme persists
+
+- **WHEN** the user reloads the page after choosing dark
+- **THEN** the application starts in dark mode
+
+#### Scenario: First launch
+
+- **WHEN** the app opens without a saved theme choice
+- **THEN** it follows the system light or dark setting
 
 ### Requirement: Cross-cutting data states
 

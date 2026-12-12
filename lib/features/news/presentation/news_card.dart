@@ -54,9 +54,9 @@ class NewsCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.pinkSurface,
+              color: context.appColors.softSurface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: context.appColors.border),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +150,7 @@ class NewsCard extends StatelessWidget {
                               size: 18,
                               color: mark?.signal == NewsSignal.like
                                   ? theme.colorScheme.primary
-                                  : AppColors.muted,
+                                  : context.appColors.muted,
                             ),
                           ),
                           IconButton(
@@ -165,7 +165,7 @@ class NewsCard extends StatelessWidget {
                               size: 18,
                               color: mark?.signal == NewsSignal.dislike
                                   ? theme.colorScheme.error
-                                  : AppColors.muted,
+                                  : context.appColors.muted,
                             ),
                           ),
                         ],
@@ -198,14 +198,14 @@ class _MovementBadge extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: BoxDecoration(
           color: up
-              ? AppColors.success.withValues(alpha: 0.12)
-              : AppColors.error.withValues(alpha: 0.12),
+              ? context.appColors.success.withValues(alpha: 0.12)
+              : context.appColors.error.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
           '${up ? '↑' : '↓'}$value',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: up ? AppColors.success : AppColors.error,
+            color: up ? context.appColors.success : context.appColors.error,
           ),
         ),
       ),
@@ -223,9 +223,9 @@ class _ReasonChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: context.appColors.background,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Text(
         label,
@@ -270,11 +270,11 @@ class _ImagePlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.border,
+      color: context.appColors.border,
       alignment: Alignment.center,
-      child: const Icon(
+      child: Icon(
         Icons.image_not_supported_outlined,
-        color: AppColors.muted,
+        color: context.appColors.muted,
         size: 24,
       ),
     );

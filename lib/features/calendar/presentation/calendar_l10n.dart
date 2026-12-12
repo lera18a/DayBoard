@@ -22,12 +22,12 @@ extension EventColorL10n on EventColor {
     };
   }
 
-  Color get color {
+  Color color(AppPalette palette) {
     return switch (this) {
-      EventColor.purple => AppColors.primary,
+      EventColor.purple => palette.primary,
       EventColor.pink => const Color(0xFFD9689A),
       EventColor.blue => const Color(0xFF3F5BD9),
-      EventColor.green => AppColors.success,
+      EventColor.green => palette.success,
       EventColor.orange => const Color(0xFFD97706),
     };
   }

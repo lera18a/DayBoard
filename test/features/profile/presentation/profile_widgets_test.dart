@@ -114,6 +114,30 @@ void main() {
     expect(repository.storedProfile?.name, 'Anna');
   });
 
+  testWidgets('toggles between the light and dark themes', (tester) async {
+    final repository = FakeProfileRepository(
+      storedProfile: UserProfile(
+        name: 'Anna',
+        birthDate: DateOnly(1996, 12, 11),
+        interests: <Interest>{Interest.technology},
+      ),
+    );
+
+    await tester.pumpWidget(
+      buildProfileTestApp(repository: repository, clock: clock),
+    );
+    await tester.pumpAndSettle();
+
+    final dashboard = find.byKey(const Key('dashboard-page'));
+    expect(Theme.of(tester.element(dashboard)).brightness, Brightness.light);
+
+    await tester.tap(find.byKey(const Key('theme-toggle-button')));
+    await tester.pumpAndSettle();
+
+    expect(Theme.of(tester.element(dashboard)).brightness, Brightness.dark);
+    expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
+  });
+
   testWidgets('auto-saves a changed name and updates the greeting', (
     tester,
   ) async {

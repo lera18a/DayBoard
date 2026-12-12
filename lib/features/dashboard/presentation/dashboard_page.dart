@@ -1,4 +1,5 @@
 import 'package:day_board/core/domain/interest.dart';
+import 'package:day_board/core/ui/widgets/theme_toggle_button.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
 import 'package:day_board/features/calendar/presentation/calendar_tile.dart';
 import 'package:day_board/features/calendar/presentation/events_of_day_tile.dart';
@@ -128,7 +129,10 @@ class _DashboardPageState extends State<DashboardPage> {
       },
       child: Scaffold(
         key: const Key('dashboard-page'),
-        appBar: AppBar(title: Text(context.l10n.appName)),
+        appBar: AppBar(
+          title: Text(context.l10n.appName),
+          actions: const <Widget>[ThemeToggleButton()],
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),

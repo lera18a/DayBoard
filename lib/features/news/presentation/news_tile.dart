@@ -40,7 +40,7 @@ class NewsTile extends StatelessWidget {
                     ? () => showNewsInfluenceSheet(context)
                     : null,
                 tooltip: l10n.newsWhyThisFeed,
-                icon: const Icon(Icons.info_outline),
+                icon: Icon(Icons.info_outline),
               );
             },
           ),
@@ -59,7 +59,7 @@ class NewsTile extends StatelessWidget {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.refresh),
+                    : Icon(Icons.refresh),
               );
             },
           ),
@@ -89,10 +89,10 @@ class NewsTile extends StatelessWidget {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.update,
                     size: 14,
-                    color: AppColors.muted,
+                    color: context.appColors.muted,
                   ),
                   const SizedBox(width: 6),
                   Expanded(
@@ -329,7 +329,7 @@ class _ScrollableNewsListState extends State<_ScrollableNewsList> {
                 child: IconButton.filledTonal(
                   key: const Key('news-scroll-arrow'),
                   onPressed: _scrollDown,
-                  icon: const Icon(Icons.keyboard_arrow_down),
+                  icon: Icon(Icons.keyboard_arrow_down),
                 ),
               ),
             ),
@@ -356,9 +356,9 @@ class _SetupState extends StatelessWidget {
       key: const Key('news-setup-state'),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,9 +382,9 @@ class _SetupState extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: context.appColors.background,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: context.appColors.border),
             ),
             child: SelectableText(
               l10n.newsSetupCommand,
@@ -397,14 +397,14 @@ class _SetupState extends StatelessWidget {
           Text(
             l10n.newsSetupBuildNote,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: AppColors.muted,
+              color: context.appColors.muted,
             ),
           ),
           const SizedBox(height: 12),
           FilledButton.tonalIcon(
             key: const Key('news-readme-button'),
             onPressed: _openReadme,
-            icon: const Icon(Icons.menu_book_outlined, size: 18),
+            icon: Icon(Icons.menu_book_outlined, size: 18),
             label: Text(l10n.newsSetupReadme),
           ),
         ],
@@ -425,12 +425,12 @@ class _FailureState extends StatelessWidget {
       key: const Key('news-error-state'),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
         children: <Widget>[
-          const Icon(Icons.cloud_off_outlined, size: 32),
+          Icon(Icons.cloud_off_outlined, size: 32),
           const SizedBox(height: 8),
           Text(
             failure.localizedMessage(l10n),
@@ -466,7 +466,7 @@ class _CacheBanner extends StatelessWidget {
       key: const Key('news-cache-banner'),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: context.appColors.background,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: theme.colorScheme.error.withValues(alpha: 0.4),
@@ -523,7 +523,7 @@ class _EmptyState extends StatelessWidget {
       key: const Key('news-empty-state'),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -557,9 +557,9 @@ class _NewsSkeleton extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 10),
             height: 96,
             decoration: BoxDecoration(
-              color: AppColors.pinkSurface,
+              color: context.appColors.softSurface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: context.appColors.border),
             ),
           ),
       ],

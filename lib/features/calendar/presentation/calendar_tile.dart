@@ -86,7 +86,7 @@ class CalendarTile extends StatelessWidget {
                               );
                             },
                             tooltip: l10n.calendarPreviousMonth,
-                            icon: const Icon(Icons.chevron_left),
+                            icon: Icon(Icons.chevron_left),
                           ),
                           TextButton(
                             key: const Key('calendar-today'),
@@ -105,7 +105,7 @@ class CalendarTile extends StatelessWidget {
                               );
                             },
                             tooltip: l10n.calendarNextMonth,
-                            icon: const Icon(Icons.chevron_right),
+                            icon: Icon(Icons.chevron_right),
                           ),
                         ],
                       ),

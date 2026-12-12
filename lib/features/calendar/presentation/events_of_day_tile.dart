@@ -22,7 +22,7 @@ class EventsOfDayTile extends StatelessWidget {
       action: TextButton.icon(
         key: const Key('events-add-button'),
         onPressed: () => showEventFormSheet(context),
-        icon: const Icon(Icons.add, size: 18),
+        icon: Icon(Icons.add, size: 18),
         label: Text(l10n.calendarAddEvent),
       ),
       child: BlocBuilder<CalendarBloc, CalendarState>(
@@ -109,7 +109,7 @@ class _EmptyDay extends StatelessWidget {
       key: const Key('events-empty-state'),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -122,7 +122,7 @@ class _EmptyDay extends StatelessWidget {
           const SizedBox(height: 10),
           FilledButton.tonalIcon(
             onPressed: onAdd,
-            icon: const Icon(Icons.add, size: 18),
+            icon: Icon(Icons.add, size: 18),
             label: Text(l10n.calendarAddEvent),
           ),
         ],
@@ -149,9 +149,9 @@ class _EventRow extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: AppColors.pinkSurface,
+            color: context.appColors.softSurface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.appColors.border),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,7 +160,7 @@ class _EventRow extends StatelessWidget {
                 width: 4,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: event.color.color,
+                  color: event.color.color(context.appColors),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),

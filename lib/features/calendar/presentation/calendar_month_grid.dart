@@ -40,7 +40,7 @@ class CalendarMonthGrid extends StatelessWidget {
                     child: Text(
                       label,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: AppColors.muted,
+                        color: context.appColors.muted,
                       ),
                     ),
                   ),

@@ -41,7 +41,7 @@ Constraints that shape the design:
   locally next to the Flutter app and only fetches/translates the horoscope.
 - No recurring events, reminders, invitations or time-zone conversion for
   events.
-- No dark theme, custom tile ordering or drag-and-drop layout.
+- No custom tile ordering or drag-and-drop layout.
 - No deep-link routing; the dashboard is a single page with modal sheets and
   dialogs.
 - No CMS or generated news; the app never fabricates articles.
@@ -352,10 +352,16 @@ assignment requires visible, explainable logic.
 - ARB files for ru and en; generated localizations are never edited by hand.
   `context.l10n` is the only access path. Dates and relative times use `intl`
   with the active locale; age plurals use ICU plural rules.
-- Theme tokens: white background, purple primary, soft-pink surfaces,
-  gray-black ink, plus derived borders, muted text and semantic status colors.
-  Contrast is checked against WCAG AA in tests for the token pairs used for
-  text.
+- Theme tokens live in a `ThemeExtension<AppPalette>` with light and dark
+  variants. Light: warm beige background, cream surfaces, soft beige secondary
+  surface, warm brown primary and dark espresso ink. Dark: espresso background,
+  warm dark surfaces, sand primary and cream ink. Semantic status colors have
+  dark-mode variants.
+- The app follows the system brightness until the user picks light or dark with
+  the app-bar/onboarding control; the choice is stored through the same
+  `KeyValueStore` abstraction and restored on reload.
+- Contrast is checked against WCAG AA in tests for both palettes, including
+  body text on background and soft surfaces and primary button text.
 - TikTok Sans is bundled as a variable TTF (SIL OFL) with the license file in
   `assets/fonts`. Weights are applied through `fontVariations`; if the web
   renderer does not honor a variation, the fallback is the nearest static

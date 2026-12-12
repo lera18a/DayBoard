@@ -2,6 +2,7 @@ import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
+import 'package:day_board/core/ui/widgets/theme_toggle_button.dart';
 import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/profile/domain/profile_validation.dart';
 import 'package:day_board/features/profile/presentation/profile_bloc.dart';
@@ -81,13 +82,21 @@ class _ProfileOnboardingPageState extends State<ProfileOnboardingPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      Text(
-                        l10n.appName,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: theme.colorScheme.primary,
-                          letterSpacing: 2,
-                        ),
+                      Row(
+                        children: <Widget>[
+                          const SizedBox(width: 48),
+                          Expanded(
+                            child: Text(
+                              l10n.appName,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: theme.colorScheme.primary,
+                                letterSpacing: 2,
+                              ),
+                            ),
+                          ),
+                          const ThemeToggleButton(),
+                        ],
                       ),
                       const SizedBox(height: 12),
                       SectionTile(
@@ -99,7 +108,7 @@ class _ProfileOnboardingPageState extends State<ProfileOnboardingPage> {
                             Text(
                               l10n.profileOnboardingSubtitle,
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: AppColors.muted,
+                                color: context.appColors.muted,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -128,10 +137,10 @@ class _ProfileOnboardingPageState extends State<ProfileOnboardingPage> {
                                 ),
                                 child: Row(
                                   children: <Widget>[
-                                    const Icon(
+                                    Icon(
                                       Icons.event_outlined,
                                       size: 18,
-                                      color: AppColors.muted,
+                                      color: context.appColors.muted,
                                     ),
                                     const SizedBox(width: 8),
                                     Expanded(

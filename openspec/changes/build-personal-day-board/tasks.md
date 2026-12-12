@@ -5,13 +5,13 @@
 - [x] 1.1 Add `flutter_bloc`, `dio`, `shared_preferences`, `flutter_localizations`, `intl` and `fpdart` to `pubspec.yaml`; verify `flutter pub get` and `flutter analyze` succeed.
 - [x] 1.2 Set up `l10n.yaml`, `app_ru.arb`, `app_en.arb` and `context.l10n`; verify `flutter gen-l10n` generates both locales and a widget test resolves several keys in ru and en.
 - [x] 1.3 Add TikTok Sans variable TTF and its OFL license under `assets/fonts`, register the family and the license; verify a widget test renders the family and `flutter analyze` is clean.
-- [x] 1.4 Implement theme tokens (white, purple, soft pink, gray-black plus derived border, muted and status colors) and Material theme mapping; verify contrast unit tests for all text token pairs pass WCAG AA.
+- [x] 1.4 Implement warm-beige light and espresso dark theme palettes as a `ThemeExtension`, map them to Material, add a persisted light/dark system-aware mode and a toggle in the dashboard and onboarding; verify contrast unit tests for both palettes, theme persistence and the widget toggle.
 - [x] 1.5 Implement `DateOnly`, `AppFailure` with `AppFailureL10n` in the same file, a clock abstraction, stable hash and the `KeyValueStore` interface with a shared_preferences implementation; verify unit tests for date round-trips, failure localization and corrupt-value fallback.
 - [x] 1.6 Implement runtime config for `CURRENTS_API_KEY` and `HOROSCOPE_BACKEND_URL` via `--dart-define`, endpoint constants, a Dio factory and HTTP-to-`AppFailure` mapping; verify unit tests cover network, 401, 402, 429, 5xx and empty responses.
 
 ## 2. Profile
 
-- [x] 2.1 Implement profile domain: optional display name, interest catalog mapped to Currents categories with three defaults, birth-date validation, completed-age calculation and western zodiac calculation; verify unit tests for leap dates, future dates, age before/on/after birthday, name length, default interests and all sign boundaries.
+- [x] 2.1 Implement profile domain: optional display name, interest catalog mapped to Currents categories without preselecting interests, birth-date validation, completed-age calculation and western zodiac calculation; verify unit tests for leap dates, future dates, age before/on/after birthday, name length, empty interests and all sign boundaries.
 - [x] 2.2 Implement versioned profile persistence for name, birth date and interests, including clear/reset; verify round-trip, missing-document, corrupt-document and reset unit tests.
 - [x] 2.3 Implement `ProfileBloc`: load, blocking onboarding start, immediate save of name, date and interests, validation errors and reset; verify bloc tests for load states, onboarding save, auto-save, invalid date, interest toggle and reset.
 - [x] 2.4 Build the identity tile and interests tile with name, formatted birth date, age, zodiac symbol and localized name, interest chips, edit sheet and empty states; verify widget tests for content, editing and ru/en labels.

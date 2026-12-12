@@ -25,7 +25,7 @@ class HabitsTile extends StatelessWidget {
       action: TextButton.icon(
         key: const Key('habits-add-button'),
         onPressed: () => showHabitFormSheet(context),
-        icon: const Icon(Icons.add, size: 18),
+        icon: Icon(Icons.add, size: 18),
         label: Text(l10n.habitsAdd),
       ),
       child: BlocBuilder<HabitsBloc, HabitsState>(
@@ -159,7 +159,7 @@ class _EmptyHabits extends StatelessWidget {
       key: const Key('habits-empty-state'),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -172,7 +172,7 @@ class _EmptyHabits extends StatelessWidget {
           const SizedBox(height: 10),
           FilledButton.tonalIcon(
             onPressed: onAdd,
-            icon: const Icon(Icons.add, size: 18),
+            icon: Icon(Icons.add, size: 18),
             label: Text(l10n.habitsAdd),
           ),
         ],

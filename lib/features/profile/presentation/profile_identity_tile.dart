@@ -41,7 +41,7 @@ class ProfileIdentityTile extends StatelessWidget {
             key: const Key('profile-edit-button'),
             onPressed: onEdit,
             tooltip: l10n.profileEdit,
-            icon: const Icon(Icons.edit_outlined),
+            icon: Icon(Icons.edit_outlined),
           ),
           PopupMenuButton<String>(
             key: const Key('profile-menu-button'),
@@ -67,12 +67,12 @@ class ProfileIdentityTile extends StatelessWidget {
             children: <Widget>[
               CircleAvatar(
                 radius: 30,
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.background,
+                backgroundColor: context.appColors.primary,
+                foregroundColor: context.appColors.background,
                 child: Text(
                   _avatarLabel(name, profile.zodiac.symbol),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: AppColors.background,
+                    color: context.appColors.background,
                   ),
                 ),
               ),
@@ -162,7 +162,7 @@ class _InterestsSection extends StatelessWidget {
             TextButton.icon(
               key: const Key('profile-interests-edit-button'),
               onPressed: onEdit,
-              icon: const Icon(Icons.edit_outlined, size: 16),
+              icon: Icon(Icons.edit_outlined, size: 16),
               label: Text(l10n.profileEdit),
             ),
           ],
@@ -171,7 +171,7 @@ class _InterestsSection extends StatelessWidget {
         if (sortedInterests.isEmpty)
           Text(
             l10n.profileNoInterests,
-            style: theme.textTheme.bodySmall?.copyWith(color: AppColors.muted),
+            style: theme.textTheme.bodySmall?.copyWith(color: context.appColors.muted),
           )
         else
           Wrap(
@@ -202,15 +202,15 @@ class _MetaChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           if (icon != null) ...<Widget>[
-            Icon(icon, size: 14, color: AppColors.muted),
+            Icon(icon, size: 14, color: context.appColors.muted),
             const SizedBox(width: 6),
           ],
           Flexible(

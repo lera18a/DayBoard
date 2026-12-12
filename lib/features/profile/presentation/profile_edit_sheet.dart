@@ -116,7 +116,7 @@ class _ProfileEditSheetState extends State<ProfileEditSheet> {
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
                         tooltip: l10n.actionClose,
-                        icon: const Icon(Icons.close),
+                        icon: Icon(Icons.close),
                       ),
                     ],
                   ),
@@ -159,10 +159,10 @@ class _ProfileEditSheetState extends State<ProfileEditSheet> {
                       ),
                       child: Row(
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.event_outlined,
                             size: 18,
-                            color: AppColors.muted,
+                            color: context.appColors.muted,
                           ),
                           const SizedBox(width: 8),
                           Expanded(

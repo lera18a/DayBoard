@@ -17,16 +17,42 @@ double _contrastRatio(Color first, Color second) {
 
 void main() {
   final pairs = <String, (Color, Color)>{
-    'ink on white': (AppColors.ink, AppColors.background),
-    'ink on soft pink': (AppColors.ink, AppColors.pinkSurface),
-    'primary on white': (AppColors.primary, AppColors.background),
-    'white on primary': (AppColors.background, AppColors.primary),
-    'dark primary on soft pink': (AppColors.primaryDark, AppColors.pinkSurface),
-    'muted on white': (AppColors.muted, AppColors.background),
-    'muted on soft pink': (AppColors.muted, AppColors.pinkSurface),
-    'error on white': (AppColors.error, AppColors.background),
-    'success on white': (AppColors.success, AppColors.background),
-    'warning on white': (AppColors.warning, AppColors.background),
+    'light ink on background': (AppColors.ink, AppColors.background),
+    'light ink on soft surface': (AppColors.ink, AppColors.softSurface),
+    'light primary on background': (AppColors.primary, AppColors.background),
+    'light onPrimary on primary': (AppColors.onPrimary, AppColors.primary),
+    'light primaryDark on soft surface': (
+      AppColors.primaryDark,
+      AppColors.softSurface,
+    ),
+    'light muted on background': (AppColors.muted, AppColors.background),
+    'light muted on soft surface': (AppColors.muted, AppColors.softSurface),
+    'light error on background': (AppColors.error, AppColors.background),
+    'light success on background': (AppColors.success, AppColors.background),
+    'light warning on background': (AppColors.warning, AppColors.background),
+    'dark ink on background': (AppDarkColors.ink, AppDarkColors.background),
+    'dark ink on soft surface': (
+      AppDarkColors.ink,
+      AppDarkColors.softSurface,
+    ),
+    'dark primary on background': (
+      AppDarkColors.primary,
+      AppDarkColors.background,
+    ),
+    'dark onPrimary on primary': (
+      AppDarkColors.onPrimary,
+      AppDarkColors.primary,
+    ),
+    'dark primaryDark on soft surface': (
+      AppDarkColors.primaryDark,
+      AppDarkColors.softSurface,
+    ),
+    'dark muted on background': (AppDarkColors.muted, AppDarkColors.background),
+    'dark muted on soft surface': (
+      AppDarkColors.muted,
+      AppDarkColors.softSurface,
+    ),
+    'dark error on background': (AppDarkColors.error, AppDarkColors.background),
   };
 
   for (final entry in pairs.entries) {

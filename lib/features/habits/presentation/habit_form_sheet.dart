@@ -99,7 +99,7 @@ class _HabitFormSheetState extends State<HabitFormSheet> {
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: l10n.actionClose,
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),

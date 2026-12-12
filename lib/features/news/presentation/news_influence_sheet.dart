@@ -51,7 +51,7 @@ class NewsInfluenceSheet extends StatelessWidget {
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
                       tooltip: l10n.actionClose,
-                      icon: const Icon(Icons.close),
+                      icon: Icon(Icons.close),
                     ),
                   ],
                 ),
@@ -112,7 +112,7 @@ class NewsInfluenceSheet extends StatelessWidget {
                   onPressed: summary.hasMarks
                       ? () => _confirmReset(context)
                       : null,
-                  icon: const Icon(Icons.restart_alt, size: 18),
+                  icon: Icon(Icons.restart_alt, size: 18),
                   label: Text(l10n.newsResetAdaptation),
                 ),
               ],

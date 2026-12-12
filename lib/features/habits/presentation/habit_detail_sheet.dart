@@ -57,7 +57,7 @@ class HabitDetailSheet extends StatelessWidget {
                 IconButton(
                   onPressed: () => Navigator.of(context).pop(),
                   tooltip: l10n.actionClose,
-                  icon: const Icon(Icons.close),
+                  icon: Icon(Icons.close),
                 ),
               ],
             ),
@@ -66,7 +66,7 @@ class HabitDetailSheet extends StatelessWidget {
               '${l10n.habitsStreakLabel}: ${l10n.habitsStreakDays(streak)}',
               key: const Key('habit-streak-label'),
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: AppColors.muted,
+                color: context.appColors.muted,
               ),
             ),
             const SizedBox(height: 20),
@@ -97,13 +97,13 @@ class HabitDetailSheet extends StatelessWidget {
                     key: Key('habit-history-${entry.date.iso}'),
                     decoration: BoxDecoration(
                       color: entry.completed
-                          ? AppColors.primary
-                          : AppColors.pinkSurface,
+                          ? context.appColors.primary
+                          : context.appColors.softSurface,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: entry.completed
-                            ? AppColors.primary
-                            : AppColors.border,
+                            ? context.appColors.primary
+                            : context.appColors.border,
                       ),
                     ),
                     alignment: Alignment.center,
@@ -111,8 +111,8 @@ class HabitDetailSheet extends StatelessWidget {
                       '${entry.date.day}',
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: entry.completed
-                            ? AppColors.background
-                            : AppColors.muted,
+                            ? context.appColors.background
+                            : context.appColors.muted,
                       ),
                     ),
                   ),

@@ -1,4 +1,5 @@
 import 'package:day_board/core/di/dependency_injector.dart';
+import 'package:day_board/core/settings/theme_cubit.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
 import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
@@ -25,6 +26,9 @@ class DayBoardApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
+        BlocProvider<ThemeCubit>(
+          create: (_) => ThemeCubit(dependencies.themeModeRepository)..load(),
+        ),
         BlocProvider<DaySelectionCubit>(
           create: (_) => DaySelectionCubit(
             repository: dependencies.selectedDayRepository,
@@ -72,17 +76,23 @@ class DayBoardApp extends StatelessWidget {
           )..add(const ProfileStarted()),
         ),
       ],
-      child: MaterialApp(
-        title: 'Day Board',
-        debugShowCheckedModeBanner: false,
-        theme: buildAppTheme(),
-        locale: locale ?? const Locale('ru'),
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        home: const ProfileGate(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            title: 'Day Board',
+            debugShowCheckedModeBanner: false,
+            theme: buildAppTheme(),
+            darkTheme: buildDarkAppTheme(),
+            themeMode: themeMode,
+            locale: locale ?? const Locale('ru'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            home: const ProfileGate(),
+          );
+        },
       ),
     );
   }

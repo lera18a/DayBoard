@@ -28,7 +28,7 @@ Future<void> showTarotRevealDialog(
     context: context,
     barrierDismissible: true,
     barrierLabel: context.l10n.actionClose,
-    barrierColor: AppColors.ink.withValues(alpha: 0.6),
+    barrierColor: context.appColors.ink.withValues(alpha: 0.6),
     transitionDuration: animationsDisabled
         ? Duration.zero
         : const Duration(milliseconds: 280),
@@ -63,7 +63,7 @@ class _TarotRevealDialog extends StatelessWidget {
 
     return Material(
       key: const Key('tarot-reveal-dialog'),
-      color: AppColors.background,
+      color: context.appColors.background,
       child: SafeArea(
         child: Column(
           children: <Widget>[
@@ -81,7 +81,7 @@ class _TarotRevealDialog extends StatelessWidget {
                     key: const Key('tarot-reveal-close'),
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: l10n.actionClose,
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),
@@ -162,15 +162,15 @@ class _CardFront extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 340),
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: <Color>[AppColors.primary, AppColors.pinkAccent],
+        gradient: LinearGradient(
+          colors: <Color>[context.appColors.primaryDark, context.appColors.primary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(28),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.28),
+            color: context.appColors.primary.withValues(alpha: 0.28),
             blurRadius: 40,
             offset: const Offset(0, 18),
           ),
@@ -182,7 +182,7 @@ class _CardFront extends StatelessWidget {
           Text(
             l10n.tarotCardOfDay,
             style: theme.textTheme.labelLarge?.copyWith(
-              color: AppColors.background.withValues(alpha: 0.8),
+              color: context.appColors.onPrimary.withValues(alpha: 0.8),
               letterSpacing: 1.4,
             ),
           ),
@@ -190,7 +190,7 @@ class _CardFront extends StatelessWidget {
           Text(
             tarotSymbol(card),
             style: theme.textTheme.displayLarge?.copyWith(
-              color: AppColors.background,
+              color: context.appColors.onPrimary,
               fontSize: 88,
             ),
           ),
@@ -199,14 +199,14 @@ class _CardFront extends StatelessWidget {
             tarotCardName(card, l10n),
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineSmall?.copyWith(
-              color: AppColors.background,
+              color: context.appColors.onPrimary,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             l10n.tarotUpright,
             style: theme.textTheme.labelMedium?.copyWith(
-              color: AppColors.background.withValues(alpha: 0.8),
+              color: context.appColors.onPrimary.withValues(alpha: 0.8),
             ),
           ),
           const SizedBox(height: 20),
@@ -214,7 +214,7 @@ class _CardFront extends StatelessWidget {
             tarotCardMeaning(card, l10n),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyLarge?.copyWith(
-              color: AppColors.background,
+              color: context.appColors.onPrimary,
               height: 1.5,
             ),
           ),
@@ -233,18 +233,18 @@ class _CardBack extends StatelessWidget {
       width: 340,
       height: 420,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: <Color>[AppColors.primaryDark, AppColors.primary],
+        gradient: LinearGradient(
+          colors: <Color>[context.appColors.primaryDark, context.appColors.primary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.border, width: 2),
+        border: Border.all(color: context.appColors.border, width: 2),
       ),
       alignment: Alignment.center,
-      child: const Icon(
+      child: Icon(
         Icons.auto_awesome,
-        color: AppColors.background,
+        color: context.appColors.onPrimary,
         size: 64,
       ),
     );

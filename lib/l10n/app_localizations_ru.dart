@@ -15,6 +15,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appName => 'Day Board';
 
   @override
+  String get themeSwitchToDark => 'Включить тёмную тему';
+
+  @override
+  String get themeSwitchToLight => 'Включить светлую тему';
+
+  @override
   String get actionSave => 'Сохранить';
 
   @override

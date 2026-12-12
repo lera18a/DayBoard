@@ -1,5 +1,6 @@
 import 'package:day_board/core/config/app_config.dart';
 import 'package:day_board/core/network/dio_http_client.dart';
+import 'package:day_board/core/settings/theme_mode_repository.dart';
 import 'package:day_board/core/shared/day_selection/local_selected_day_repository.dart';
 import 'package:day_board/core/shared/day_selection/selected_day_repository.dart';
 import 'package:day_board/core/storage/shared_preferences_store.dart';
@@ -29,6 +30,7 @@ final class DependencyInjector {
     required this.config,
     required this.clock,
     required this.documents,
+    required this.themeModeRepository,
     required this.idGenerator,
     required this.profileRepository,
     required this.calendarRepository,
@@ -44,6 +46,7 @@ final class DependencyInjector {
   final AppConfig config;
   final Clock clock;
   final VersionedDocumentStore documents;
+  final ThemeModeRepository themeModeRepository;
   final IdGenerator idGenerator;
   final ProfileRepository profileRepository;
   final CalendarRepository calendarRepository;
@@ -69,6 +72,7 @@ final class DependencyInjector {
       config: config,
       clock: clock,
       documents: documents,
+      themeModeRepository: LocalThemeModeRepository(store),
       idGenerator: TimestampIdGenerator(clock: clock),
       profileRepository: LocalProfileRepository(documents),
       calendarRepository: LocalCalendarRepository(documents),

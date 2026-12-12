@@ -36,7 +36,7 @@ class EntertainmentTile extends StatelessWidget {
         key: const Key('entertainment-rules-button'),
         onPressed: () => showEntertainmentRulesDialog(context),
         tooltip: l10n.entertainmentRules,
-        icon: const Icon(Icons.info_outline),
+        icon: Icon(Icons.info_outline),
       ),
       child: BlocBuilder<EntertainmentBloc, EntertainmentState>(
         builder: (context, state) {
@@ -59,16 +59,16 @@ class EntertainmentTile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.pinkSurface,
+                  color: context.appColors.softSurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.appColors.border),
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.celebration_outlined,
                       size: 16,
-                      color: AppColors.muted,
+                      color: context.appColors.muted,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -221,7 +221,7 @@ class _HoroscopeSection extends StatelessWidget {
                 l10n.horoscopeCorsHint,
                 key: const Key('horoscope-cors-hint'),
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.muted,
+                  color: context.appColors.muted,
                 ),
               ),
             ],
@@ -231,7 +231,7 @@ class _HoroscopeSection extends StatelessWidget {
                 l10n.horoscopeSetupBody,
                 key: const Key('horoscope-setup-body'),
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.muted,
+                  color: context.appColors.muted,
                 ),
               ),
             ],
@@ -258,7 +258,7 @@ class _HoroscopeSection extends StatelessWidget {
               Text(
                 formatDateLong(value.date, locale),
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.muted,
+                  color: context.appColors.muted,
                 ),
               ),
             ],
@@ -271,7 +271,7 @@ class _HoroscopeSection extends StatelessWidget {
               l10n.horoscopeTranslationFallback,
               key: const Key('horoscope-translation-note'),
               style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.muted,
+                color: context.appColors.muted,
               ),
             ),
           ],
@@ -477,7 +477,7 @@ class _TarotSectionState extends State<_TarotSection>
                   child: Text(
                     l10n.tarotAlreadyDrawn,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: AppColors.muted,
+                      color: context.appColors.muted,
                     ),
                   ),
                 ),
@@ -537,18 +537,18 @@ class _TarotBack extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           child: Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: <Color>[AppColors.primaryDark, AppColors.primary],
+              gradient: LinearGradient(
+                colors: <Color>[context.appColors.primaryDark, context.appColors.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: context.appColors.border),
             ),
             alignment: Alignment.center,
-            child: const Icon(
+            child: Icon(
               Icons.auto_awesome,
-              color: AppColors.background,
+              color: context.appColors.onPrimary,
               size: 24,
             ),
           ),
@@ -576,8 +576,8 @@ class _RevealedTarot extends StatelessWidget {
       key: Key('tarot-revealed-${card.id}'),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: <Color>[AppColors.primary, AppColors.pinkAccent],
+        gradient: LinearGradient(
+          colors: <Color>[context.appColors.primaryDark, context.appColors.primary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -588,7 +588,7 @@ class _RevealedTarot extends StatelessWidget {
           Text(
             tarotSymbol(card),
             style: theme.textTheme.headlineMedium?.copyWith(
-              color: AppColors.background,
+              color: context.appColors.onPrimary,
             ),
           ),
           const SizedBox(width: 12),
@@ -599,24 +599,24 @@ class _RevealedTarot extends StatelessWidget {
                 Text(
                   tarotCardName(card, l10n),
                   style: theme.textTheme.titleSmall?.copyWith(
-                    color: AppColors.background,
+                    color: context.appColors.onPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   tarotCardMeaning(card, l10n),
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.background,
+                    color: context.appColors.onPrimary,
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 4),
-          const Icon(
+          Icon(
             Icons.open_in_full,
             size: 16,
-            color: AppColors.background,
+            color: context.appColors.onPrimary,
           ),
         ],
       ),
@@ -745,7 +745,7 @@ class _DiceSectionState extends State<_DiceSection>
             Text(
               l10n.diceAlreadyRolled,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.muted,
+                color: context.appColors.muted,
               ),
             ),
           ],
@@ -771,9 +771,9 @@ class _DieFace extends StatelessWidget {
         width: 58,
         height: 58,
         decoration: BoxDecoration(
-          color: AppColors.pinkSurface,
+          color: context.appColors.softSurface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border, width: 1.5),
+          border: Border.all(color: context.appColors.border, width: 1.5),
         ),
         alignment: Alignment.center,
         child: Text(
@@ -795,9 +795,9 @@ class _SectionSurface extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.pinkSurface,
+        color: context.appColors.softSurface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: child,
     );
@@ -817,7 +817,7 @@ class _SkeletonLine extends StatelessWidget {
       child: Container(
         height: 10,
         decoration: BoxDecoration(
-          color: AppColors.border,
+          color: context.appColors.border,
           borderRadius: BorderRadius.circular(999),
         ),
       ),
