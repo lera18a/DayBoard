@@ -50,6 +50,10 @@ JSON на русском + кэш
 
 ![Новое событие в тёмной теме](docs/screenshots/new-event-dark.png)
 
+## История работы
+
+[История общения и решений в PDF](docs/ai-history/day-board-conversation.pdf)
+
 ## Требования
 
 - Flutter 3.50+ (Dart 3.14+)
