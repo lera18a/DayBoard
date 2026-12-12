@@ -350,6 +350,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get habitsAdd => 'Добавить привычку';
 
   @override
+  String get habitsAddShort => 'Добавить';
+
+  @override
   String get habitsNew => 'Новая привычка';
 
   @override

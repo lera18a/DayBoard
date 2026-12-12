@@ -101,6 +101,7 @@
   "eventColorOrange": "Оранжевый",
   "habitsTitle": "Привычки",
   "habitsAdd": "Добавить привычку",
+  "habitsAddShort": "Добавить",
   "habitsNew": "Новая привычка",
   "habitsEdit": "Редактировать привычку",
   "habitsName": "Название",

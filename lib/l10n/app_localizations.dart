@@ -694,6 +694,12 @@ abstract class AppLocalizations {
   /// **'Add habit'**
   String get habitsAdd;
 
+  /// No description provided for @habitsAddShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get habitsAddShort;
+
   /// No description provided for @habitsNew.
   ///
   /// In en, this message translates to:

@@ -115,6 +115,7 @@
   "eventColorOrange": "Orange",
   "habitsTitle": "Habits",
   "habitsAdd": "Add habit",
+  "habitsAddShort": "Add",
   "habitsNew": "New habit",
   "habitsEdit": "Edit habit",
   "habitsName": "Name",

@@ -347,6 +347,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsAdd => 'Add habit';
 
   @override
+  String get habitsAddShort => 'Add';
+
+  @override
   String get habitsNew => 'New habit';
 
   @override

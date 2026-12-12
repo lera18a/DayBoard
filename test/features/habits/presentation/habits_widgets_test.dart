@@ -258,7 +258,7 @@ void main() {
     );
 
     expect(find.text('Привычки'), findsOneWidget);
-    expect(find.text('Добавить привычку'), findsOneWidget);
+    expect(find.text('Добавить'), findsOneWidget);
     expect(find.text('0 дней'), findsOneWidget);
   });
 

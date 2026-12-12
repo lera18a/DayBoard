@@ -26,7 +26,7 @@ class HabitsTile extends StatelessWidget {
         key: const Key('habits-add-button'),
         onPressed: () => showHabitFormSheet(context),
         icon: Icon(Icons.add, size: 18),
-        label: Text(l10n.habitsAdd),
+        label: Text(l10n.habitsAddShort),
       ),
       child: BlocBuilder<HabitsBloc, HabitsState>(
         builder: (context, state) {
