@@ -57,7 +57,7 @@ class CalendarMonthGrid extends StatelessWidget {
             crossAxisCount: 7,
             crossAxisSpacing: 4,
             mainAxisSpacing: 4,
-            childAspectRatio: compact ? 1.18 : 1,
+            childAspectRatio: compact ? 1.05 : 1,
           ),
           itemCount: days.length,
           itemBuilder: (context, index) {

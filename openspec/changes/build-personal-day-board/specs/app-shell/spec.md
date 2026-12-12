@@ -27,26 +27,48 @@ page, without full-page navigation between them.
 
 ### Requirement: Responsive layout
 
-The dashboard SHALL adapt its layout to the available content width: a single
-column below 760 px, and two content columns from 760 px and wider, with no
-horizontal scrolling or clipped content. From 760 px the calendar sits to the
-left of the profile, habits and events share one column followed by news, and
-the entertainment/horoscope column sits to the right of news.
+The dashboard SHALL use the Daybook layout: a left rail with profile, compact
+calendar and habits; a central column with the day timeline followed by news;
+and a right rail with the horoscope and local entertainment. The three-column
+layout SHALL apply at 1180 px of content width and wider; below that the same
+blocks SHALL stack in one column in reading order. No content may overflow
+horizontally.
 
 #### Scenario: Narrow screen
 
 - **WHEN** the viewport is 360 px wide
-- **THEN** tiles stack in one column in the order profile, calendar, habits, events, news and entertainment, and no content overflows horizontally
+- **THEN** tiles stack in one column in the order profile, calendar, habits, day timeline, news and entertainment, and no content overflows
 
 #### Scenario: Medium screen
 
 - **WHEN** the viewport is 900 px wide
-- **THEN** the calendar is left of the profile and the horoscope/entertainment column is right of news
+- **THEN** the same single-column stack is used and the day timeline remains readable
 
 #### Scenario: Wide screen
 
 - **WHEN** the viewport is 1440 px wide
-- **THEN** the compact calendar stays left of the profile and news keeps the entertainment column on its right
+- **THEN** the left rail, central timeline/news column and right horoscope rail are visible side by side
+
+### Requirement: Day timeline
+
+The central column SHALL show the selected day's events in chronological order,
+including all-day events first, with a localized event/habit count and an empty
+state that opens the event form.
+
+#### Scenario: Events exist
+
+- **WHEN** the selected day has timed and all-day events
+- **THEN** the timeline lists them in time order with their colours, times and descriptions, and tapping one opens the event editor
+
+#### Scenario: Empty day
+
+- **WHEN** the selected day has no events
+- **THEN** the timeline shows a localized empty state and an add-event action
+
+#### Scenario: Counts
+
+- **WHEN** the selected day has events and habits
+- **THEN** the timeline header shows localized plural counts for both
 
 ### Requirement: Locale support and switching
 
@@ -55,8 +77,8 @@ user-facing string, and SHALL keep the selected locale after a reload.
 
 #### Scenario: Switch to English
 
-- **WHEN** the user switches the locale from ru to en
-- **THEN** all visible interface strings, date formats and relative times change to English without a reload
+- **WHEN** the user switches the locale from ru to en with the RU/EN control in the dashboard or onboarding header
+- **THEN** all visible interface strings, date formats and relative times change to English without a reload, and the news feed reloads in English
 
 #### Scenario: Locale persists
 

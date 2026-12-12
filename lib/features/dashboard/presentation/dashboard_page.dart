@@ -1,8 +1,13 @@
+import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/domain/interest.dart';
+import 'package:day_board/core/ui/theme/app_colors.dart';
+import 'package:day_board/core/ui/widgets/language_toggle_button.dart';
 import 'package:day_board/core/ui/widgets/theme_toggle_button.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
+import 'package:day_board/features/calendar/presentation/calendar_bloc.dart';
+import 'package:day_board/features/calendar/presentation/calendar_l10n.dart';
 import 'package:day_board/features/calendar/presentation/calendar_tile.dart';
-import 'package:day_board/features/calendar/presentation/events_of_day_tile.dart';
+import 'package:day_board/features/calendar/presentation/day_timeline_tile.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_tile.dart';
 import 'package:day_board/features/habits/presentation/habits_tile.dart';
@@ -48,6 +53,9 @@ class _DashboardPageState extends State<DashboardPage> {
         context.read<EntertainmentBloc>().add(
           EntertainmentLocaleChanged(locale),
         );
+      }
+      if (_newsStarted) {
+        context.read<NewsBloc>().add(NewsLocaleChanged(locale));
       }
     }
   }
@@ -130,8 +138,26 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Scaffold(
         key: const Key('dashboard-page'),
         appBar: AppBar(
-          title: Text(context.l10n.appName),
-          actions: const <Widget>[ThemeToggleButton()],
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(context.l10n.appName),
+              Text(
+                formatDayHeading(
+                  DateOnly.today(context.read<CalendarBloc>().clock.now()),
+                  Localizations.localeOf(context),
+                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: context.appColors.muted,
+                ),
+              ),
+            ],
+          ),
+          actions: const <Widget>[
+            LanguageToggleButton(),
+            ThemeToggleButton(),
+          ],
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -156,13 +182,9 @@ class _DashboardLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final twoColumns = constraints.maxWidth >= 760;
-        final wide = constraints.maxWidth >= 1180;
+        final threeColumns = constraints.maxWidth >= 1180;
 
-        const profile = ProfileTilesView();
-        const calendar = CalendarTile(compact: true);
-
-        if (!twoColumns) {
+        if (!threeColumns) {
           return const Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -170,7 +192,9 @@ class _DashboardLayout extends StatelessWidget {
               SizedBox(height: 16),
               CalendarTile(compact: true),
               SizedBox(height: 16),
-              _HabitsAndEvents(),
+              HabitsTile(),
+              SizedBox(height: 16),
+              DayTimelineTile(),
               SizedBox(height: 16),
               NewsTile(),
               SizedBox(height: 16),
@@ -179,68 +203,47 @@ class _DashboardLayout extends StatelessWidget {
           );
         }
 
-        final calendarWidth = wide ? 360.0 : 320.0;
-        final sidebarWidth = wide ? 400.0 : 360.0;
+        final leftWidth = constraints.maxWidth >= 1320 ? 300.0 : 280.0;
+        final rightWidth = constraints.maxWidth >= 1320 ? 388.0 : 352.0;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              key: const Key('dashboard-top-row'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                SizedBox(
-                  key: const Key('dashboard-calendar-slot'),
-                  width: calendarWidth,
-                  child: calendar,
-                ),
-                const SizedBox(width: 16),
-                const Expanded(child: profile),
-              ],
+            SizedBox(
+              key: const Key('dashboard-left-column'),
+              width: leftWidth,
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  ProfileTilesView(),
+                  SizedBox(height: 16),
+                  CalendarTile(compact: true),
+                  SizedBox(height: 16),
+                  HabitsTile(),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            Row(
-              key: const Key('dashboard-content-row'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: const <Widget>[
-                      _HabitsAndEvents(),
-                      SizedBox(height: 16),
-                      NewsTile(),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                SizedBox(
-                  key: const Key('dashboard-side-column'),
-                  width: sidebarWidth,
-                  child: const EntertainmentTile(),
-                ),
-              ],
+            const SizedBox(width: 16),
+            Expanded(
+              key: const Key('dashboard-center-column'),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DayTimelineTile(),
+                  SizedBox(height: 16),
+                  NewsTile(),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            SizedBox(
+              key: const Key('dashboard-side-column'),
+              width: rightWidth,
+              child: const EntertainmentTile(),
             ),
           ],
         );
       },
-    );
-  }
-}
-
-class _HabitsAndEvents extends StatelessWidget {
-  const _HabitsAndEvents();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Column(
-      key: Key('dashboard-main-column'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        HabitsTile(),
-        SizedBox(height: 16),
-        EventsOfDayTile(),
-      ],
     );
   }
 }

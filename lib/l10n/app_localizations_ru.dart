@@ -237,6 +237,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calendarAddEvent => 'Добавить событие';
 
   @override
+  String get timelineTitle => 'Лента дня';
+
+  @override
+  String timelineEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count события',
+      many: '$count событий',
+      few: '$count события',
+      one: '$count событие',
+      zero: 'Нет событий',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timelineHabitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count привычки',
+      many: '$count привычек',
+      few: '$count привычки',
+      one: '$count привычка',
+      zero: 'Нет привычек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineEmptyTitle => 'Пока пусто';
+
+  @override
+  String get timelineEmptyBody => 'На этот день нет событий. Добавьте первое.';
+
+  @override
   String get calendarNewEvent => 'Новое событие';
 
   @override

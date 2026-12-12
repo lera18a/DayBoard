@@ -366,13 +366,16 @@ assignment requires visible, explainable logic.
   `assets/fonts`. Weights are applied through `fontVariations`; if the web
   renderer does not honor a variation, the fallback is the nearest static
   weight from the same family, not a different font.
-- Dashboard layout: at `>= 760` px of content width the top row is a compact
-  calendar (320–360 px) on the left and the profile card on the right; below it
-  the main column stacks habits, events and news, with the horoscope and local
-  entertainment in a 360–400 px sidebar to the right of news. Below 760 px the
-  same blocks become a single column (profile, calendar, habits, events, news,
-  entertainment). Tiles use the same shell widget so states and spacing stay
-  consistent.
+- Dashboard layout (Daybook): at `>= 1180` px a 280–300 px left rail holds the
+  profile, compact calendar and habits; the central column holds the day
+  timeline followed by news; the 352–388 px right rail holds the horoscope and
+  local entertainment. Below 1180 px the blocks stack in that reading order.
+  The timeline lists timed events in chronological order with all-day events
+  first, shows localized event/habit plural counts and opens the event editor.
+- The RU/EN control in the dashboard and onboarding headers persists the chosen
+  locale, changes date formatting immediately and sends `NewsLocaleChanged` so
+  the feed reloads in the new language. It follows the same `KeyValueStore`
+  pattern as the theme choice.
 - Motion: 150–300 ms transitions; the tarot selection lift, 700 ms card flip,
   900 ms dice roll, skeleton shimmer and hover lift are skipped or shortened
   when `MediaQuery.disableAnimations` is set.

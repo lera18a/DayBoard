@@ -114,6 +114,38 @@ void main() {
     expect(repository.storedProfile?.name, 'Anna');
   });
 
+  testWidgets('switches between English and Russian from the header', (
+    tester,
+  ) async {
+    final repository = FakeProfileRepository(
+      storedProfile: UserProfile(
+        name: 'Anna',
+        birthDate: DateOnly(1996, 12, 11),
+        interests: <Interest>{Interest.technology},
+      ),
+    );
+
+    await tester.pumpWidget(
+      buildProfileTestApp(repository: repository, clock: clock),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hi, Anna!'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('language-toggle-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Russian'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Привет, Anna!'), findsOneWidget);
+    expect(find.text('Календарь'), findsOneWidget);
+
+    final dashboardContext = tester.element(
+      find.byKey(const Key('dashboard-page')),
+    );
+    expect(dashboardContext.read<NewsBloc>().locale, 'ru');
+  });
+
   testWidgets('toggles between the light and dark themes', (tester) async {
     final repository = FakeProfileRepository(
       storedProfile: UserProfile(

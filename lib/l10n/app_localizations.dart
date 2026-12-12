@@ -514,6 +514,36 @@ abstract class AppLocalizations {
   /// **'Add event'**
   String get calendarAddEvent;
 
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day timeline'**
+  String get timelineTitle;
+
+  /// No description provided for @timelineEventsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No events} one{{count} event} other{{count} events}}'**
+  String timelineEventsCount(int count);
+
+  /// No description provided for @timelineHabitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No habits} one{{count} habit} other{{count} habits}}'**
+  String timelineHabitsCount(int count);
+
+  /// No description provided for @timelineEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get timelineEmptyTitle;
+
+  /// No description provided for @timelineEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No events for this day. Add the first one.'**
+  String get timelineEmptyBody;
+
   /// No description provided for @calendarNewEvent.
   ///
   /// In en, this message translates to:

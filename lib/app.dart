@@ -1,4 +1,5 @@
 import 'package:day_board/core/di/dependency_injector.dart';
+import 'package:day_board/core/settings/locale_cubit.dart';
 import 'package:day_board/core/settings/theme_cubit.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
 import 'package:day_board/core/ui/theme/app_theme.dart';
@@ -28,6 +29,12 @@ class DayBoardApp extends StatelessWidget {
       providers: <BlocProvider<dynamic>>[
         BlocProvider<ThemeCubit>(
           create: (_) => ThemeCubit(dependencies.themeModeRepository)..load(),
+        ),
+        BlocProvider<LocaleCubit>(
+          create: (_) => LocaleCubit(
+            dependencies.localeRepository,
+            initial: locale ?? const Locale('ru'),
+          )..load(),
         ),
         BlocProvider<DaySelectionCubit>(
           create: (_) => DaySelectionCubit(
@@ -78,19 +85,23 @@ class DayBoardApp extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
-          return MaterialApp(
-            title: 'Day Board',
-            debugShowCheckedModeBanner: false,
-            theme: buildAppTheme(),
-            darkTheme: buildDarkAppTheme(),
-            themeMode: themeMode,
-            locale: locale ?? const Locale('ru'),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-              AppLocalizations.delegate,
-              ...GlobalMaterialLocalizations.delegates,
-            ],
-            home: const ProfileGate(),
+          return BlocBuilder<LocaleCubit, Locale>(
+            builder: (context, activeLocale) {
+              return MaterialApp(
+                title: 'Day Board',
+                debugShowCheckedModeBanner: false,
+                theme: buildAppTheme(),
+                darkTheme: buildDarkAppTheme(),
+                themeMode: themeMode,
+                locale: activeLocale,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+                  AppLocalizations.delegate,
+                  ...GlobalMaterialLocalizations.delegates,
+                ],
+                home: const ProfileGate(),
+              );
+            },
           );
         },
       ),

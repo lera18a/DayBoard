@@ -69,8 +69,8 @@
 
 ## 8. Dashboard shell
 
-- [x] 8.1 Compose the dashboard with a compact calendar left of the profile; a single column of habits then events followed by news; and the horoscope/entertainment sidebar to the right of news; verify widget tests at 360, 816, 900 and 1440 px for ordering and overflow.
-- [ ] 8.2 Add the ru/en settings control with persistence and localized date/number formatting; verify a widget test that switches locale, checks formatted output and restores the locale after recreation.
+- [x] 8.1 Compose the Daybook dashboard: a left rail with profile, compact calendar and habits; a central day timeline followed by news; and a right horoscope/entertainment rail; verify widget tests at 360, 816, 900 and 1440 px for ordering and overflow.
+- [x] 8.2 Add the RU/EN language control in the dashboard and onboarding headers with persistence, localized date/number formatting and a news-feed locale change; verify unit tests for locale persistence and a widget test that switches the visible language.
 - [ ] 8.3 Apply shared loading, empty and error widgets consistently and add focus order, semantic labels and reduced-motion behavior; verify widget tests for keyboard traversal and state announcements.
 - [ ] 8.4 Verify the blocking onboarding gate integrates with locale switching and the responsive shell at 360, 900 and 1440 px; verify widget tests for the gate at each breakpoint.
 

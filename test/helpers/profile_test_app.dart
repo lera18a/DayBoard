@@ -1,4 +1,6 @@
 import 'package:day_board/core/config/app_config.dart';
+import 'package:day_board/core/settings/locale_cubit.dart';
+import 'package:day_board/core/settings/locale_repository.dart';
 import 'package:day_board/core/settings/theme_cubit.dart';
 import 'package:day_board/core/settings/theme_mode_repository.dart';
 import 'package:day_board/core/shared/day_selection/day_selection_cubit.dart';
@@ -54,6 +56,12 @@ Widget buildProfileTestApp({
           LocalThemeModeRepository(InMemoryKeyValueStore()),
         )..load(),
       ),
+      BlocProvider<LocaleCubit>(
+        create: (_) => LocaleCubit(
+          LocalLocaleRepository(InMemoryKeyValueStore()),
+          initial: locale,
+        )..load(),
+      ),
       BlocProvider<DaySelectionCubit>(
         create: (_) => DaySelectionCubit(
           repository: selectedDay,
@@ -103,17 +111,21 @@ Widget buildProfileTestApp({
     ],
     child: BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (context, themeMode) {
-        return MaterialApp(
-          theme: buildAppTheme(),
-          darkTheme: buildDarkAppTheme(),
-          themeMode: themeMode,
-          locale: locale,
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          home: const ProfileGate(),
+        return BlocBuilder<LocaleCubit, Locale>(
+          builder: (context, activeLocale) {
+            return MaterialApp(
+              theme: buildAppTheme(),
+              darkTheme: buildDarkAppTheme(),
+              themeMode: themeMode,
+              locale: activeLocale,
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              home: const ProfileGate(),
+            );
+          },
         );
       },
     ),

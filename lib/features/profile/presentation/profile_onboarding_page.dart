@@ -2,6 +2,7 @@ import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
+import 'package:day_board/core/ui/widgets/language_toggle_button.dart';
 import 'package:day_board/core/ui/widgets/theme_toggle_button.dart';
 import 'package:day_board/core/domain/interest.dart';
 import 'package:day_board/features/profile/domain/profile_validation.dart';
@@ -95,6 +96,7 @@ class _ProfileOnboardingPageState extends State<ProfileOnboardingPage> {
                               ),
                             ),
                           ),
+                          const LanguageToggleButton(),
                           const ThemeToggleButton(),
                         ],
                       ),

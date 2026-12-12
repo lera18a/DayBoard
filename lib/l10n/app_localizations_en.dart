@@ -235,6 +235,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarAddEvent => 'Add event';
 
   @override
+  String get timelineTitle => 'Day timeline';
+
+  @override
+  String timelineEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '$count event',
+      zero: 'No events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timelineHabitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits',
+      one: '$count habit',
+      zero: 'No habits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineEmptyTitle => 'Nothing planned';
+
+  @override
+  String get timelineEmptyBody => 'No events for this day. Add the first one.';
+
+  @override
   String get calendarNewEvent => 'New event';
 
   @override
