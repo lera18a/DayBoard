@@ -1,5 +1,7 @@
 # Day Board
 
+> **История общения в PDF:** [docs/ai-history/day-board-conversation.pdf](docs/ai-history/day-board-conversation.pdf)
+
 Персональный веб-дашборд: профиль, календарь с событиями, ежедневные привычки,
 новости и развлекательные карточки.
 
@@ -44,7 +46,7 @@ JSON на русском + кэш
 
 | Светлая тема · RU | Светлая тема · EN |
 | --- | --- |
-| ![Дашборд Day Board на русском](docs/screenshots/dashboard-ru-light.png) | ![Day Board dashboard in English](docs/screenshots/dashboard-en-light.png) |
+| ![Дашборд Day Board на русском](docs/screenshots/dashboard-light-ru.png) | ![Day Board dashboard in English](docs/screenshots/dashboard-light-en.png) |
 
 **Тёмная тема · форма нового события**
 
