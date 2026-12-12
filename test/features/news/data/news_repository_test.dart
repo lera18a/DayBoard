@@ -33,7 +33,6 @@ Map<String, dynamic> rawArticle({
 void main() {
   const config = AppConfig(
     currentsApiKey: 'key',
-    vedikaApiKey: '',
   );
   final now = DateTime.utc(2026, 12, 11, 12);
   final article = NewsArticle(

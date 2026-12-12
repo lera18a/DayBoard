@@ -414,11 +414,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get horoscopeCorsHint =>
-      'If the key is set, run the web app on port 5173 (--web-port=5173) or allow this origin in Vedika. Vedika CORS does not accept every local port.';
+      'If the horoscope does not load, make sure the Java backend is running on port 8082.';
 
   @override
-  String get horoscopeBalanceHint =>
-      'Vedika has no active trial or balance. Check Billing in the Vedika dashboard, activate the 14-day trial or add funds.';
+  String get horoscopeSetupBody =>
+      'Start the Java backend and LibreTranslate. See README.md.';
 
   @override
   String get timeJustNow => 'just now';
@@ -951,11 +951,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get horoscopeTranslationFallback => 'Translation may be incomplete.';
+  String get horoscopeTranslationFallback =>
+      'Translation unavailable — showing the English text.';
 
   @override
-  String get horoscopeSetupBody =>
-      'Add VEDIKA_API_KEY with --dart-define and restart the app. See README.md.';
+  String get horoscopeAttribution => 'Powered by FreeHoroscopeAPI';
 
   @override
   String get affirmationTitle => 'Daily affirmation';

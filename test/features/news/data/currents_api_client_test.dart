@@ -32,7 +32,6 @@ Map<String, dynamic> articleJson({
 void main() {
   const config = AppConfig(
     currentsApiKey: 'news-key',
-    vedikaApiKey: 'vedika-key',
     currentsBaseUrl: 'https://api.currentsapi.services/v1',
     newsPageSize: 20,
   );
@@ -150,7 +149,7 @@ void main() {
     final http = FakeJsonHttpClient((uri, headers) async {
       fail('The HTTP client must not be called');
     });
-    const noKeyConfig = AppConfig(currentsApiKey: '', vedikaApiKey: '');
+    const noKeyConfig = AppConfig(currentsApiKey: '');
     final client = CurrentsApiClient(httpClient: http, config: noKeyConfig);
 
     final result = await client.fetch(language: 'ru');

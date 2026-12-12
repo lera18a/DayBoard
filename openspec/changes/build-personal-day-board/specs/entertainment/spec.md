@@ -2,9 +2,10 @@
 
 ## Purpose
 
-Defines the entertainment tile: a Vedika horoscope for today, a local daily
-affirmation, a 78-card upright tarot draw and a dice roll, all for the current
-day only, with visible entertainment disclaimers and explicit no-repeat rules.
+Defines the entertainment tile: a FreeHoroscopeAPI horoscope for today
+translated to Russian by a local backend, a local daily affirmation, a 78-card
+upright tarot draw and a dice roll, all for the current day only, with visible
+entertainment disclaimers and explicit no-repeat rules.
 
 ## ADDED Requirements
 
@@ -26,29 +27,35 @@ change when another calendar day is selected.
 ### Requirement: Horoscope by sign and date
 
 When a birth date exists, the application SHALL request the daily horoscope for
-the calculated zodiac sign, today's local date and the active locale, and SHALL
-show the prediction, theme, energy rating, lucky colour, lucky number,
-compatible sign and moon phase.
+the calculated zodiac sign, today's local date and the active locale from the
+Java backend, and SHALL show the prediction, date, translation-fallback note
+when applicable and the FreeHoroscopeAPI attribution.
 
 #### Scenario: Horoscope loaded
 
 - **WHEN** the horoscope request succeeds for a Sagittarius profile
-- **THEN** the tile shows the prediction and metadata for Sagittarius and today
+- **THEN** the tile shows the prediction, the date and a link labeled "Powered by FreeHoroscopeAPI"
 
 #### Scenario: Locale switch
 
 - **WHEN** the application locale changes
 - **THEN** the horoscope uses the new language and its own cache entry
 
+#### Scenario: Translation unavailable
+
+- **WHEN** the backend returns the English text with `translated: false`
+- **THEN** the tile shows the English text plus a localized note that translation is unavailable
+
 ### Requirement: Horoscope cache
 
-The application SHALL cache the horoscope per sign, date and locale and SHALL
-NOT repeat the paid request for the same key.
+The application SHALL cache the horoscope on the client per sign, date and
+locale and the backend SHALL cache per sign and language, and neither SHALL
+repeat the upstream request for the same key while the entry is fresh.
 
 #### Scenario: Reopen today
 
 - **WHEN** the user reloads the page on the same day
-- **THEN** the cached horoscope is shown without a new API request
+- **THEN** the cached horoscope is shown without a new backend request
 
 #### Scenario: Different language
 
@@ -57,13 +64,13 @@ NOT repeat the paid request for the same key.
 
 ### Requirement: Horoscope failure
 
-When Vedika is unavailable or returns an error, the horoscope section SHALL
+When the backend is unavailable or returns an error, the horoscope section SHALL
 show a localized message and a retry control while tarot, dice and affirmation
 remain usable.
 
-#### Scenario: API error
+#### Scenario: Backend error
 
-- **WHEN** Vedika returns an error or cannot be reached
+- **WHEN** the backend returns an error or cannot be reached
 - **THEN** only the horoscope section shows the error and retry
 
 #### Scenario: Retry succeeds
@@ -71,21 +78,21 @@ remain usable.
 - **WHEN** the user retries and the request succeeds
 - **THEN** the horoscope replaces the error and is cached
 
-### Requirement: Missing key setup
+### Requirement: Horoscope source setup
 
-When no Vedika key is configured, the horoscope section SHALL show a localized
-setup message and SHALL not call the API; the rest of the entertainment tile
-SHALL remain usable.
+The horoscope SHALL require no API key in the Flutter application and SHALL
+explain in a localized message how to start the backend when it is unreachable;
+the rest of the entertainment tile SHALL remain usable.
 
-#### Scenario: No key
+#### Scenario: Backend not running
 
-- **WHEN** the application starts without `VEDIKA_API_KEY`
-- **THEN** the horoscope section shows a key/setup message, no request is made and tarot, dice and affirmation stay usable
+- **WHEN** the application starts and the backend is unreachable
+- **THEN** the horoscope section shows a localized backend setup hint, no sensitive data is requested and tarot, dice and affirmation stay usable
 
-#### Scenario: Key configured
+#### Scenario: Backend running
 
-- **WHEN** a Vedika key is provided
-- **THEN** requests use the production endpoint and the horoscope is shown
+- **WHEN** the Java backend is running on the configured URL
+- **THEN** requests use it for the daily horoscope and translation
 
 ### Requirement: Daily affirmation
 

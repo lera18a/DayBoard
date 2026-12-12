@@ -415,11 +415,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get horoscopeCorsHint =>
-      'Если ключ указан, запустите веб-приложение на порту 5173 (--web-port=5173) или добавьте этот origin в Vedika. CORS Vedika принимает не все локальные порты.';
+      'Если гороскоп не загружается, проверьте, что Java-бэкенд запущен на порту 8082.';
 
   @override
-  String get horoscopeBalanceHint =>
-      'У Vedika не активирован trial или закончился баланс. Проверьте Billing в личном кабинете Vedika, активируйте 14-дневный trial или пополните баланс.';
+  String get horoscopeSetupBody =>
+      'Запустите Java-бэкенд и LibreTranslate. Подробнее — в README.md.';
 
   @override
   String get timeJustNow => 'только что';
@@ -965,11 +965,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get horoscopeTranslationFallback => 'Перевод может быть неполным.';
+  String get horoscopeTranslationFallback =>
+      'Перевод недоступен — показан английский текст.';
 
   @override
-  String get horoscopeSetupBody =>
-      'Добавьте VEDIKA_API_KEY через --dart-define и перезапустите приложение. Подробнее — в README.md.';
+  String get horoscopeAttribution => 'Powered by FreeHoroscopeAPI';
 
   @override
   String get affirmationTitle => 'Установка дня';

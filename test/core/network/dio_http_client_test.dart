@@ -25,7 +25,7 @@ final class _FakeAdapter implements HttpClientAdapter {
 }
 
 void main() {
-  const config = AppConfig(currentsApiKey: 'key', vedikaApiKey: 'key');
+  const config = AppConfig(currentsApiKey: 'key');
 
   DioHttpClient client(Future<ResponseBody> Function(RequestOptions) onFetch) {
     final dio = Dio()..httpClientAdapter = _FakeAdapter(onFetch);

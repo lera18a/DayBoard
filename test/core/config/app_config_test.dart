@@ -2,36 +2,37 @@ import 'package:day_board/core/config/app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('uses Vedika sandbox when no key is configured', () {
-    const config = AppConfig(currentsApiKey: '', vedikaApiKey: '');
-
-    expect(config.hasCurrentsKey, isFalse);
-    expect(config.isVedikaDemo, isTrue);
-    expect(config.vedikaBaseUrl, 'https://api.vedika.io/sandbox');
-  });
-
-  test('uses production Vedika when a key is configured', () {
-    const config = AppConfig(
-      currentsApiKey: 'news-key',
-      vedikaApiKey: 'vedika-key',
-    );
+  test('detects the Currents key', () {
+    const config = AppConfig(currentsApiKey: 'news-key');
 
     expect(config.hasCurrentsKey, isTrue);
-    expect(config.isVedikaDemo, isFalse);
-    expect(config.vedikaBaseUrl, 'https://api.vedika.io');
   });
 
-  test('treats whitespace-only keys as missing', () {
-    const config = AppConfig(currentsApiKey: '  ', vedikaApiKey: '  ');
+  test('treats a whitespace-only Currents key as missing', () {
+    const config = AppConfig(currentsApiKey: '  ');
 
     expect(config.hasCurrentsKey, isFalse);
-    expect(config.isVedikaDemo, isTrue);
   });
 
-  test('environment config is demo by default in tests', () {
+  test('defaults the horoscope backend to localhost:8082', () {
+    const config = AppConfig(currentsApiKey: '');
+
+    expect(config.horoscopeBackendUrl, 'http://localhost:8082');
+  });
+
+  test('accepts a custom horoscope backend URL', () {
+    const config = AppConfig(
+      currentsApiKey: '',
+      horoscopeBackendUrl: 'http://localhost:9000',
+    );
+
+    expect(config.horoscopeBackendUrl, 'http://localhost:9000');
+  });
+
+  test('environment config is empty by default in tests', () {
     final config = AppConfig.fromEnvironment();
 
-    expect(config.isVedikaDemo, isTrue);
     expect(config.hasCurrentsKey, isFalse);
+    expect(config.horoscopeBackendUrl, 'http://localhost:8082');
   });
 }

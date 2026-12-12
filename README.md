@@ -10,20 +10,48 @@
 - Привычки: ежедневные отметки, история за 30 дней, серия.
 - Новости: реальные статьи Currents API, кэш, персонализация по интересам и
   оценкам, причины выбора и топ-20 с подгрузкой.
-- Развлечения: гороскоп Vedika, установка дня, 78 карт Таро и кубик — только
-  на сегодня, с дисклеймером и правилами.
+- Развлечения: гороскоп FreeHoroscopeAPI с переводом на русский, установка
+  дня, 78 карт Таро и кубик — только на сегодня, с дисклеймером и правилами.
 - ru/en локализация и адаптивная вёрстка.
+
+## Как устроен гороскоп
+
+```text
+Flutter web (порт 5173)
+        |
+        v
+Java-бэкенд (порт 8082)  GET /api/horoscope?sign=leo&lang=ru
+        |
+        +--> FreeHoroscopeAPI (английский текст)
+        |
+        +--> LibreTranslate (английский -> русский)
+        |
+        v
+JSON на русском + кэш
+```
+
+- FreeHoroscopeAPI не требует ключа и отдаёт только английский текст.
+- Java-бэкенд переводит текст через локальный LibreTranslate и кэширует ответы
+  по паре «знак + язык» на 6 часов.
+- Если перевод недоступен, бэкенд возвращает английский текст с
+  `"translated": false`. Приложение показывает пометку «Перевод недоступен —
+  показан английский текст».
+- В плитке гороскопа есть обязательная ссылка **Powered by FreeHoroscopeAPI**.
 
 ## Требования
 
 - Flutter 3.50+ (Dart 3.14+)
+- Java 21+ (для бэкенда; подойдёт JDK 21 или новее)
+- Python 3.10+ (для локального LibreTranslate)
 - Chrome для веб-запуска
 - Ключ Currents API (бесплатный тариф)
-- Ключ Vedika (14-дневный trial или платный баланс)
+- Интернет при первом запуске LibreTranslate — скачиваются модели перевода
+
+Ключ для гороскопа не нужен: FreeHoroscopeAPI работает без авторизации.
 
 ## Быстрый старт
 
-### 1. Откройте проект
+### 1. Установите зависимости Flutter
 
 ```bash
 flutter pub get
@@ -37,69 +65,134 @@ flutter pub get
 4. Откройте личный кабинет / Dashboard.
 5. Скопируйте **API key**.
 
-
 ### 3. Создайте `keys.json`
 
-В корне проекта уже лежит `keys.json` с пустыми значениями. Вставьте ключи:
+В корне проекта лежит `keys.json` (он в `.gitignore`). Укажите ключ новостей и
+адрес бэкенда:
 
 ```json
 {
   "CURRENTS_API_KEY": "вставьте_ключ_Currents",
-  "VEDIKA_API_KEY": "вставьте_ключ_Vedika"
+  "HOROSCOPE_BACKEND_URL": "http://localhost:8082"
 }
 ```
 
-`keys.json` добавлен в `.gitignore` и не попадёт в репозиторий. Если файла нет,
-создайте его вручную с этим содержимым.
+`HOROSCOPE_BACKEND_URL` можно не указывать — по умолчанию используется
+`http://localhost:8082`.
 
-### 4. Запустите приложение
+### 4. Запустите LibreTranslate
+
+Откройте отдельный терминал:
+
+```bash
+cd server
+./scripts/start-libretranslate.sh
+```
+
+Скрипт при первом запуске создаст виртуальное окружение
+`server/.libretranslate-venv`, установит LibreTranslate и скачает модели
+английский ↔ русский. Это занимает несколько минут и требует интернета.
+Оставьте терминал открытым.
+
+Проверка перевода:
+
+```bash
+curl -X POST http://localhost:5001/translate \
+  -H 'Content-Type: application/json' \
+  -d '{"q":"Hello","source":"en","target":"ru","format":"text"}'
+```
+
+Ожидаемый ответ: `{"translatedText":"Привет"}`.
+
+> На macOS порт 5000 часто занят AirPlay Receiver, поэтому по умолчанию
+> используется **5001**. Другой порт можно задать так:
+> `LIBRETRANSLATE_PORT=5002 ./scripts/start-libretranslate.sh` и затем
+> `LIBRETRANSLATE_URL=http://localhost:5002 java -jar ...`.
+
+Ручной запуск без скрипта:
+
+```bash
+cd server
+python3 -m venv .libretranslate-venv
+.libretranslate-venv/bin/pip install --upgrade pip
+.libretranslate-venv/bin/pip install "libretranslate>=1.9,<2"
+.libretranslate-venv/bin/libretranslate \
+  --host 127.0.0.1 --port 5001 --load-only en,ru
+```
+
+### 5. Запустите Java-бэкенд
+
+Откройте ещё один терминал:
+
+```bash
+cd server
+./mvnw package
+java -jar target/dayboard-server.jar
+```
+
+Бэкенд слушает **порт 8082** (8080 и 8081 не используются, чтобы не
+конфликтовать с другими сервисами). Проверка:
+
+```bash
+curl http://localhost:8082/health
+curl 'http://localhost:8082/api/horoscope?sign=leo&lang=ru'
+```
+
+Ответ гороскопа:
+
+```json
+{
+  "sign": "leo",
+  "date": "2026-12-12",
+  "period": "daily",
+  "horoscope": "Сегодня Львы могут...",
+  "sourceLanguage": "en",
+  "translated": true,
+  "attribution": {
+    "text": "Powered by FreeHoroscopeAPI",
+    "url": "https://freehoroscopeapi.com/"
+  }
+}
+```
+
+Настройки бэкенда через переменные окружения:
+
+| Переменная | По умолчанию | Назначение |
+| --- | --- | --- |
+| `PORT` | `8082` | Порт Java-бэкенда |
+| `FREE_HOROSCOPE_BASE` | `https://freehoroscopeapi.com` | Адрес источника |
+| `LIBRETRANSLATE_URL` | `http://localhost:5001` | Адрес LibreTranslate |
+| `LIBRETRANSLATE_API_KEY` | пусто | Ключ, если используется публичный LibreTranslate |
+| `CACHE_TTL_SECONDS` | `21600` | Время жизни кэша (6 часов) |
+
+Ключ для публичного `libretranslate.com` храните только в переменной окружения
+или серверном `.env`, не в `keys.json` и не в git.
+
+### 6. Запустите приложение
 
 ```bash
 flutter run -d chrome --web-port=5173 \
   --dart-define-from-file=keys.json
 ```
 
-Ключи читаются при запуске/сборке. Если вы открываете готовый `build/web`,
-пересоберите его с ключами — старый бандл новые ключи не увидит.
-
 Эквивалент без файла:
 
 ```bash
 flutter run -d chrome --web-port=5173 \
   --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ \
-  --dart-define=VEDIKA_API_KEY=ВАШ_КЛЮЧ
+  --dart-define=HOROSCOPE_BACKEND_URL=http://localhost:8082
 ```
 
-### 5. Соберите веб-версию
+Ключи читаются при запуске/сборке. Если вы открываете готовый `build/web`,
+пересоберите его с ключами — старый бандл новые ключи не увидит.
+
+### 7. Соберите веб-версию
 
 ```bash
 flutter build web --dart-define-from-file=keys.json
 ```
 
 Готовая сборка — в `build/web`.
-
-Для Vedika запускайте web на **порту 5173**. CORS Vedika принимает не все
-локальные порты; при другом порту гороскоп покажет сетевую ошибку.
-
-## Другие ключи
-
-Если в проекте появляется ещё один API, используется тот же шаблон:
-
-```bash
-flutter run -d chrome --web-port=5173 \
-  --dart-define=CURRENTS_API_KEY=КЛЮЧ_НОВОСТЕЙ \
-  --dart-define=VEDIKA_API_KEY=КЛЮЧ_ГОРОСКОПА
-```
-
-Для Vedika (гороскоп): зарегистрируйтесь на <https://vedika.io/signup>,
-откройте 14-дневный trial, возьмите **API key** в Dashboard и передайте его
-через `--dart-define=VEDIKA_API_KEY=...`.
-
-Без ключа Vedika гороскоп показывает состояние настройки, а Таро, кубик и
-установка продолжают работать.
-
-**402 от Vedika** — trial не активирован или на балансе нет средств. Откройте
-Dashboard → Billing, активируйте 14-дневный trial или пополните баланс.
 
 ## Почему новости могут не появиться
 
@@ -111,17 +204,38 @@ Dashboard → Billing, активируйте 14-дневный trial или п�
 - **Ключи не подхватились** — проверьте, что `--dart-define` передан при
   `flutter run` или при `flutter build web`; готовый старый билд нужно
   пересобрать.
-- **Гороскоп: «Нет соединения»** — проверьте `VEDIKA_API_KEY` и запуск на
-  порту 5173; при другом origin Vedika может блокировать CORS.
-- **Гороскоп: 402** — у Vedika не активирован trial или пустой баланс;
-  проверьте Billing в Dashboard.
+
+## Если гороскоп не загружается
+
+- **«Нет соединения»** — не запущен Java-бэкенд на порту 8082. Проверьте
+  `curl http://localhost:8082/health`.
+- **Показан английский текст с пометкой** — LibreTranslate не запущен или
+  вернул ошибку. Проверьте `curl http://localhost:5001/languages` и лог
+  бэкенда.
+- **5001 занят** — задайте другой порт LibreTranslate и перезапустите бэкенд с
+  `LIBRETRANSLATE_URL`.
+- **8082 занят** — задайте `PORT=8083` для бэкенда и
+  `HOROSCOPE_BACKEND_URL=http://localhost:8083` для приложения.
+- **Первый перевод долгий** — LibreTranslate скачивает и загружает модель
+  английский → русский. Последующие запросы быстрее; бэкенд кэширует ответы.
+- **CORS** — Java-бэкенд отдаёт `Access-Control-Allow-Origin: *`, поэтому
+  веб-приложение может работать на любом локальном порту.
 
 ## Проверки
+
+Flutter:
 
 ```bash
 flutter analyze --no-pub
 flutter test --no-pub
-flutter build web --dart-define=CURRENTS_API_KEY=ВАШ_КЛЮЧ
+flutter build web --dart-define-from-file=keys.json
+```
+
+Бэкенд:
+
+```bash
+cd server
+./mvnw test
 ```
 
 ## Структура
@@ -134,9 +248,15 @@ lib/
     calendar/  месяц и события
     habits/    привычки, история, серии
     news/      Currents API, кэш и карточки
-    entertainment/  Vedika, установка, Таро, кубик
+    entertainment/  гороскоп, установка, Таро, кубик
   l10n/        ARB ru/en
+server/
+  src/         Java-бэкенд гороскопа и перевод
+  scripts/     запуск локального LibreTranslate
 ```
+
+`server/target/`, `server/.libretranslate-venv/` и модели перевода не
+коммитятся.
 
 ## Состояние проекта
 

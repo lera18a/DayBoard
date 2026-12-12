@@ -7,7 +7,7 @@
 - [x] 1.3 Add TikTok Sans variable TTF and its OFL license under `assets/fonts`, register the family and the license; verify a widget test renders the family and `flutter analyze` is clean.
 - [x] 1.4 Implement theme tokens (white, purple, soft pink, gray-black plus derived border, muted and status colors) and Material theme mapping; verify contrast unit tests for all text token pairs pass WCAG AA.
 - [x] 1.5 Implement `DateOnly`, `AppFailure` with `AppFailureL10n` in the same file, a clock abstraction, stable hash and the `KeyValueStore` interface with a shared_preferences implementation; verify unit tests for date round-trips, failure localization and corrupt-value fallback.
-- [x] 1.6 Implement runtime config for `CURRENTS_API_KEY` and `VEDIKA_API_KEY` via `--dart-define`, endpoint constants, a Dio factory and HTTP-to-`AppFailure` mapping; verify unit tests cover network, 401, 402, 429, 5xx and empty responses.
+- [x] 1.6 Implement runtime config for `CURRENTS_API_KEY` and `HOROSCOPE_BACKEND_URL` via `--dart-define`, endpoint constants, a Dio factory and HTTP-to-`AppFailure` mapping; verify unit tests cover network, 401, 402, 429, 5xx and empty responses.
 
 ## 2. Profile
 
@@ -59,12 +59,12 @@
 
 ## 7. Entertainment
 
-- [x] 7.1 Implement the Vedika client for `/v2/daily/horoscope/{sign}` with today's date, lang, bearer auth, production base and no-key guard; verify unit tests for request parameters, ru/en lang, missing key, 401, 402, 429 and network failure.
-- [x] 7.2 Implement horoscope caching per sign/date/lang with a capped cache, in-flight de-duplication and manual retry; verify bloc tests that a repeated selection makes no second request and that a new date/sign/language does.
+- [x] 7.1 Implement the Java backend (`server/`) for `GET /api/horoscope?sign&lang`: validate input, fetch FreeHoroscopeAPI `/api/v1/get-horoscope/daily`, translate `en -> ru` through local LibreTranslate, cache by sign/language and return CORS headers plus attribution; verify JUnit tests for sign/language validation, translation, fallback and caching.
+- [x] 7.2 Implement the Flutter backend client and horoscope caching per sign/date/lang with a capped cache, in-flight de-duplication and manual retry; verify unit tests for request parameters, translated/fallback responses, transport failures and a repeated selection making no second request.
 - [x] 7.3 Implement the local affirmation catalog for ru/en with deterministic date+sign selection; verify unit tests for stability within a day, range and both locales.
 - [x] 7.4 Implement the 78-card upright tarot deck with localized Major/Minor names and short meanings, five face-down candidates, one card per day, no repeat and no history; verify unit and bloc tests for deck size, draw, ignored second draw and persistence.
 - [x] 7.5 Implement the dice roll with one value 1..6 per day, no re-roll and no history; verify unit and bloc tests for range, ignored second roll and persistence.
-- [x] 7.6 Build the entertainment tile: today-only heading, disclaimer, horoscope loading/error/setup/demo states, affirmation, face-down tarot selection, dice roll, rules dialog and save feedback; verify widget tests for hidden initial state, reveal after action, rules, demo, error retry and both locales.
+- [x] 7.6 Build the entertainment tile: today-only heading, disclaimer, horoscope loading/error/translation-fallback states, FreeHoroscopeAPI attribution, affirmation, face-down tarot selection, dice roll, rules dialog and save feedback; verify widget tests for hidden initial state, reveal after action, rules, error retry, fallback note and both locales.
 - [x] 7.7 Verify today-only behavior, sign and locale changes, per-day restoration after reload and responsive layout at 360/900/1440 px; verify widget tests for app recreation and no-repeat results.
 
 ## 8. Dashboard shell
@@ -79,11 +79,11 @@
 - [ ] 9.1 Add integration tests on Chrome for habit creation, completion and persistence across an app recreation with the same storage; verify the test passes with fakes and no network.
 - [ ] 9.2 Add integration tests for interest change re-ranking, article marks and adaptation reset; verify order changes and reset behavior end to end.
 - [ ] 9.3 Add integration tests for selected-day propagation into habits, horoscope cache, tarot and dice; verify each tile switches and restores its per-day state.
-- [ ] 9.4 Run the manual acceptance script with real Currents and Vedika keys, including invalid-key and quota error states, and record the result in `docs/ai-history.md`.
+- [ ] 9.4 Run the manual acceptance script with a real Currents key, the running Java backend and LibreTranslate, including invalid-key, quota, backend-down and translation-fallback states, and record the result in `docs/ai-history.md`.
 
 ## 10. Delivery
 
-- [ ] 10.1 Write `README.md` with setup, key acquisition steps (Currents signup, Vedika trial and key), run/build commands, architecture, ranking formula, entertainment rules, limitations and verification commands; verify every documented command works from a clean checkout.
+- [ ] 10.1 Write `README.md` with setup, key acquisition steps (Currents signup), self-hosted LibreTranslate and Java backend startup, run/build commands, architecture, ranking formula, entertainment rules, limitations and verification commands; verify every documented command works from a clean checkout.
 - [ ] 10.2 Maintain `docs/ai-history.md` with prompts, decisions, OpenSpec changes and verification runs; verify it covers every group and links the relevant commits.
 - [ ] 10.3 Capture screenshots of wide and narrow layouts, loading/empty/error states, tarot and dice actions under `docs/screenshots/`; verify the files are referenced from README.
 - [ ] 10.4 Run `flutter analyze`, `flutter test`, the integration suite and `flutter build web`; verify zero analyzer issues, green tests and a successful build, then commit with conventional messages.

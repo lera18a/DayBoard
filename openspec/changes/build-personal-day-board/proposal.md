@@ -33,11 +33,12 @@ the product end to end.
   diversity. Show per-article reasons and a panel explaining which data
   influenced the order. Changing interests recomputes the feed; resetting
   adaptation clears the learned weights.
-- Entertainment: daily Vedika horoscope for the profile sign, date and locale
-  with local caching; locally generated daily affirmation; local tarot draw
-  with one card per day and an explicit re-draw rule; local dice roll shown as
-  the day's number with an explicit re-roll rule. All four are labeled as
-  entertainment, never as prediction or real news.
+- Entertainment: daily FreeHoroscopeAPI horoscope for the profile sign and
+  locale, translated to Russian by a local Java backend with local caching;
+  locally generated daily affirmation; local tarot draw with one card per day
+  and an explicit re-draw rule; local dice roll shown as the day's number with
+  an explicit re-roll rule. All four are labeled as entertainment, never as
+  prediction or real news.
 - Persist profile, interests, events, habits and their history, news marks,
   adaptation state, cached feed, horoscope cache and per-day tarot/dice
   results across reloads using browser-local storage.
@@ -78,6 +79,6 @@ None. The project has no existing specs.
 - Adds unit, widget and integration tests, including a reload persistence
   scenario.
 - Requires external API keys for full data: `CURRENTS_API_KEY` and
-  `VEDIKA_API_KEY`, provided at build/run time and documented in README.
+  `CURRENTS_API_KEY`, provided at build/run time and documented in README, plus a keyless local horoscope backend.
 - No backend, database or authentication is introduced; all user data is
   browser-local.

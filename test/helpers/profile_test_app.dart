@@ -74,7 +74,6 @@ Widget buildProfileTestApp({
           marksRepository: newsMarks,
           config: const AppConfig(
             currentsApiKey: '',
-            vedikaApiKey: '',
           ),
           clock: clock,
           initialLocale: locale.languageCode,

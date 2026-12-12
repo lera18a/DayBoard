@@ -110,9 +110,7 @@ final class EntertainmentReady extends EntertainmentState {
       tarot: tarot ?? this.tarot,
       dice: dice ?? this.dice,
       isSaving: isSaving ?? this.isSaving,
-      saveFailure: clearSaveFailure
-          ? null
-          : (saveFailure ?? this.saveFailure),
+      saveFailure: clearSaveFailure ? null : (saveFailure ?? this.saveFailure),
     );
   }
 }
@@ -258,7 +256,7 @@ final class EntertainmentBloc
         language: language,
       );
       final value = cached.getOrElse((_) => null);
-      if (value != null) {
+      if (value != null && !value.translationFallback) {
         emit(_withHoroscope(HoroscopeLoaded(value)));
         return;
       }
@@ -285,23 +283,20 @@ final class EntertainmentBloc
     if (_sign != sign || _today != date || _language != language) {
       return;
     }
-    result.fold(
-      (failure) => emit(_withHoroscope(HoroscopeFailure(failure))),
-      (horoscope) {
+    result.fold((failure) => emit(_withHoroscope(HoroscopeFailure(failure))), (
+      horoscope,
+    ) {
+      if (!horoscope.translationFallback) {
         unawaited(horoscopeCache.write(horoscope));
-        emit(_withHoroscope(HoroscopeLoaded(horoscope)));
-      },
-    );
+      }
+      emit(_withHoroscope(HoroscopeLoaded(horoscope)));
+    });
   }
 
   EntertainmentReady _withHoroscope(HoroscopeState horoscope) {
     final current = state;
     if (current is EntertainmentReady) {
-      return current.copyWith(
-        horoscope: horoscope,
-        sign: _sign,
-        date: _today,
-      );
+      return current.copyWith(horoscope: horoscope, sign: _sign, date: _today);
     }
     return EntertainmentReady(
       date: _today,

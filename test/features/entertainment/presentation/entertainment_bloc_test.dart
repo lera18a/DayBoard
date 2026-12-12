@@ -4,6 +4,7 @@ import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/date_only.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
 import 'package:day_board/features/entertainment/domain/entertainment_snapshot.dart';
+import 'package:day_board/features/entertainment/domain/horoscope.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -77,8 +78,7 @@ void main() {
   });
 
   test('shows a horoscope failure while keeping local entertainment', () async {
-    final source = FakeHoroscopeSource()
-      ..failure = const NetworkFailure();
+    final source = FakeHoroscopeSource()..failure = const NetworkFailure();
     final bloc = createBloc(source: source);
 
     bloc.add(const EntertainmentStarted());
@@ -214,5 +214,47 @@ void main() {
     expect(source.lastSign, ZodiacSign.leo);
     expect(source.calls, 2);
     expect(state.sign, ZodiacSign.leo);
+  });
+
+  test('does not cache an English translation fallback', () async {
+    final source = FakeHoroscopeSource(
+      horoscope: Horoscope(
+        sign: ZodiacSign.sagittarius,
+        date: DateOnly(2026, 12, 11),
+        language: 'ru',
+        prediction: 'English prediction',
+        fetchedAt: DateTime.utc(2026, 12, 11, 10),
+        translationFallback: true,
+      ),
+    );
+    final cache = FakeHoroscopeCache();
+    final bloc = createBloc(source: source, cache: cache);
+
+    await startWithSign(bloc);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(cache.writeCalls, 0);
+  });
+
+  test('ignores a cached translation fallback and retries', () async {
+    final fallback = Horoscope(
+      sign: ZodiacSign.sagittarius,
+      date: DateOnly(2026, 12, 11),
+      language: 'ru',
+      prediction: 'English prediction',
+      fetchedAt: DateTime.utc(2026, 12, 11, 10),
+      translationFallback: true,
+    );
+    final cache = FakeHoroscopeCache(
+      entries: <String, Horoscope>{'sagittarius|2026-12-11|ru': fallback},
+    );
+    final source = FakeHoroscopeSource();
+    final bloc = createBloc(source: source, cache: cache);
+
+    final state = await startWithSign(bloc);
+
+    expect(source.calls, 1);
+    final horoscope = (state.horoscope as HoroscopeLoaded).horoscope;
+    expect(horoscope.translationFallback, isFalse);
   });
 }

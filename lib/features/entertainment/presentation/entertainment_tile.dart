@@ -1,6 +1,8 @@
 import 'package:day_board/core/domain/app_failure.dart';
 import 'package:day_board/core/domain/zodiac_sign.dart';
+import 'package:day_board/core/ui/format/app_date_format.dart';
 import 'package:day_board/core/ui/format/zodiac_l10n.dart';
+import 'package:day_board/core/ui/link_launcher.dart';
 import 'package:day_board/core/ui/theme/app_colors.dart';
 import 'package:day_board/core/ui/widgets/section_tile.dart';
 import 'package:day_board/features/entertainment/domain/entertainment_snapshot.dart';
@@ -8,13 +10,17 @@ import 'package:day_board/features/entertainment/domain/tarot_card.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_bloc.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_l10n.dart';
 import 'package:day_board/features/entertainment/presentation/entertainment_rules_dialog.dart';
-import 'package:day_board/l10n/app_localizations.dart';
 import 'package:day_board/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EntertainmentTile extends StatelessWidget {
-  const EntertainmentTile({super.key});
+  const EntertainmentTile({
+    super.key,
+    this.linkLauncher = const UrlLinkLauncher(),
+  });
+
+  final LinkLauncher linkLauncher;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +94,7 @@ class EntertainmentTile extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              _HoroscopeSection(state: state),
+              _HoroscopeSection(state: state, linkLauncher: linkLauncher),
               if (sign != null) ...<Widget>[
                 const SizedBox(height: 16),
                 _AffirmationSection(sign: sign),
@@ -136,9 +142,8 @@ class EntertainmentTile extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   l10n.entertainmentSaveFailed,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ],
             ],
@@ -150,9 +155,10 @@ class EntertainmentTile extends StatelessWidget {
 }
 
 class _HoroscopeSection extends StatelessWidget {
-  const _HoroscopeSection({required this.state});
+  const _HoroscopeSection({required this.state, required this.linkLauncher});
 
   final EntertainmentReady state;
+  final LinkLauncher linkLauncher;
 
   @override
   Widget build(BuildContext context) {
@@ -206,16 +212,6 @@ class _HoroscopeSection extends StatelessWidget {
               horoscope.failure.localizedMessage(l10n),
               style: theme.textTheme.bodySmall,
             ),
-            if (horoscope.failure is UnauthorizedFailure) ...<Widget>[
-              const SizedBox(height: 8),
-              Text(
-                l10n.horoscopeSetupBody,
-                key: const Key('horoscope-setup-body'),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.muted,
-                ),
-              ),
-            ],
             if (horoscope.failure is NetworkFailure) ...<Widget>[
               const SizedBox(height: 8),
               Text(
@@ -226,11 +222,11 @@ class _HoroscopeSection extends StatelessWidget {
                 ),
               ),
             ],
-            if (horoscope.failure is PaymentRequiredFailure) ...<Widget>[
+            if (horoscope.failure is UnauthorizedFailure) ...<Widget>[
               const SizedBox(height: 8),
               Text(
-                l10n.horoscopeBalanceHint,
-                key: const Key('horoscope-balance-hint'),
+                l10n.horoscopeSetupBody,
+                key: const Key('horoscope-setup-body'),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: AppColors.muted,
                 ),
@@ -242,7 +238,7 @@ class _HoroscopeSection extends StatelessWidget {
     }
 
     final value = (horoscope as HoroscopeLoaded).horoscope;
-    final compatible = _compatibleLabel(value.compatibleSign, l10n);
+    final locale = Localizations.localeOf(context);
     return _SectionSurface(
       key: const Key('horoscope-section'),
       child: Column(
@@ -256,86 +252,58 @@ class _HoroscopeSection extends StatelessWidget {
                   style: theme.textTheme.titleSmall,
                 ),
               ),
-              if (value.isDemo)
-                Container(
-                  key: const Key('horoscope-demo-badge'),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.pinkAccent,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    l10n.horoscopeDemo,
-                    style: theme.textTheme.labelSmall,
-                  ),
+              Text(
+                formatDateLong(value.date, locale),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.muted,
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
           Text(value.prediction, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              _InfoChip(
-                label:
-                    '${l10n.horoscopeThemeLabel}: ${value.theme}',
-              ),
-              _InfoChip(label: l10n.horoscopeEnergy(value.rating)),
-              _InfoChip(
-                label: l10n.horoscopeLuckyColor(value.luckyColor),
-              ),
-              _InfoChip(
-                label: l10n.horoscopeLuckyNumber(value.luckyNumber),
-              ),
-              _InfoChip(
-                label: l10n.horoscopeCompatible(compatible),
-              ),
-              _InfoChip(label: l10n.horoscopeMoon(value.moonPhase)),
-            ],
-          ),
-          if (value.moonPhaseEffect.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 8),
-            Text(
-              value.moonPhaseEffect,
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
           if (value.translationFallback) ...<Widget>[
             const SizedBox(height: 8),
             Text(
               l10n.horoscopeTranslationFallback,
+              key: const Key('horoscope-translation-note'),
               style: theme.textTheme.labelSmall?.copyWith(
                 color: AppColors.muted,
               ),
             ),
           ],
-          if (value.isDemo) ...<Widget>[
-            const SizedBox(height: 8),
-            Text(
-              l10n.horoscopeDemoDateNote,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.muted,
+          const SizedBox(height: 10),
+          InkWell(
+            key: const Key('horoscope-attribution'),
+            onTap: () =>
+                linkLauncher.open(Uri.parse('https://freehoroscopeapi.com/')),
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      l10n.horoscopeAttribution,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.open_in_new,
+                    size: 12,
+                    color: theme.colorScheme.primary,
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ],
       ),
     );
-  }
-
-  String _compatibleLabel(String raw, AppLocalizations l10n) {
-    final normalized = raw.trim().toLowerCase();
-    for (final sign in ZodiacSign.values) {
-      if (sign.name == normalized) {
-        return sign.label(l10n);
-      }
-    }
-    return raw;
   }
 }
 
@@ -394,10 +362,7 @@ class _TarotSection extends StatelessWidget {
                 child: Text(l10n.tarotTitle, style: theme.textTheme.titleSmall),
               ),
               if (draw != null)
-                Text(
-                  l10n.tarotCardOfDay,
-                  style: theme.textTheme.labelSmall,
-                ),
+                Text(l10n.tarotCardOfDay, style: theme.textTheme.labelSmall),
             ],
           ),
           const SizedBox(height: 10),
@@ -410,10 +375,8 @@ class _TarotSection extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: 5,
                 separatorBuilder: (context, index) => const SizedBox(width: 8),
-                itemBuilder: (context, index) => _TarotBack(
-                  index: index,
-                  onTap: onDraw,
-                ),
+                itemBuilder: (context, index) =>
+                    _TarotBack(index: index, onTap: onDraw),
               ),
             ),
           ] else ...<Widget>[
@@ -653,28 +616,6 @@ class _SectionSurface extends StatelessWidget {
         border: Border.all(color: AppColors.border),
       ),
       child: child,
-    );
-  }
-}
-
-class _InfoChip extends StatelessWidget {
-  const _InfoChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall,
-      ),
     );
   }
 }

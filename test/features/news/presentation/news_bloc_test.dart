@@ -13,8 +13,8 @@ import '../../../helpers/fixed_clock.dart';
 
 void main() {
   final clock = FixedClock(DateTime.utc(2026, 12, 11, 12));
-  const config = AppConfig(currentsApiKey: 'key', vedikaApiKey: '');
-  const noKeyConfig = AppConfig(currentsApiKey: '', vedikaApiKey: '');
+  const config = AppConfig(currentsApiKey: 'key');
+  const noKeyConfig = AppConfig(currentsApiKey: '');
 
   NewsArticle article(String id) {
     return NewsArticle(

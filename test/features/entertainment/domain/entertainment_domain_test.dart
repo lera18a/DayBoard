@@ -44,15 +44,7 @@ void main() {
       date: DateOnly(2026, 12, 11),
       language: 'ru',
       prediction: 'Prediction',
-      theme: 'career',
-      rating: 4,
-      luckyColor: 'Gold',
-      luckyNumber: 7,
-      compatibleSign: 'leo',
-      moonPhase: 'New moon',
-      moonPhaseEffect: 'Calm',
       fetchedAt: DateTime.utc(2026, 12, 11, 10),
-      isDemo: true,
       translationFallback: false,
     );
 

@@ -9,7 +9,7 @@ import 'package:fpdart/fpdart.dart';
 final class LocalHoroscopeCache implements HoroscopeCacheRepository {
   const LocalHoroscopeCache(this._documents);
 
-  static const String _documentKey = 'horoscope-cache';
+  static const String _documentKey = 'horoscope-cache-v2';
   static const int _maxEntries = 120;
 
   final VersionedDocumentStore _documents;
@@ -69,7 +69,8 @@ final class LocalHoroscopeCache implements HoroscopeCacheRepository {
         sign: horoscope.sign,
         date: horoscope.date,
         language: horoscope.language,
-      )] = horoscope.toJson();
+      )] = horoscope
+          .toJson();
       while (entries.length > _maxEntries) {
         entries.remove(entries.keys.first);
       }

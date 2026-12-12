@@ -34,7 +34,7 @@ Widget buildNewsTestApp({
 }) {
   final effectiveConfig =
       config ??
-      const AppConfig(currentsApiKey: 'key', vedikaApiKey: '');
+      const AppConfig(currentsApiKey: 'key');
   final launcher = linkLauncher ?? RecordingLinkLauncher();
   final marks = marksRepository ?? FakeNewsMarksRepository();
 

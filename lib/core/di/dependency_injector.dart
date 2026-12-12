@@ -8,9 +8,9 @@ import 'package:day_board/core/utils/clock.dart';
 import 'package:day_board/core/utils/id_generator.dart';
 import 'package:day_board/features/calendar/data/local_calendar_repository.dart';
 import 'package:day_board/features/calendar/domain/calendar_repository.dart';
+import 'package:day_board/features/entertainment/data/backend_horoscope_client.dart';
 import 'package:day_board/features/entertainment/data/local_entertainment_repository.dart';
 import 'package:day_board/features/entertainment/data/local_horoscope_cache.dart';
-import 'package:day_board/features/entertainment/data/vedika_horoscope_client.dart';
 import 'package:day_board/features/entertainment/domain/entertainment_repository.dart';
 import 'package:day_board/features/entertainment/domain/horoscope_source.dart';
 import 'package:day_board/features/habits/data/local_habit_repository.dart';
@@ -78,7 +78,7 @@ final class DependencyInjector {
       selectedDayRepository: LocalSelectedDayRepository(documents),
       entertainmentRepository: LocalEntertainmentRepository(documents),
       horoscopeCacheRepository: LocalHoroscopeCache(documents),
-      horoscopeSource: VedikaHoroscopeClient(
+      horoscopeSource: BackendHoroscopeClient(
         httpClient: httpClient,
         config: config,
       ),

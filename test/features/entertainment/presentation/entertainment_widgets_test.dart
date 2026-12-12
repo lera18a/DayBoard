@@ -52,6 +52,8 @@ void main() {
 
     expect(find.byKey(const Key('entertainment-tile')), findsOneWidget);
     expect(find.text('Prediction'), findsOneWidget);
+    expect(find.byKey(const Key('horoscope-attribution')), findsOneWidget);
+    expect(find.text('Powered by FreeHoroscopeAPI'), findsOneWidget);
     expect(find.byKey(const Key('affirmation-section')), findsOneWidget);
     expect(find.byKey(const Key('tarot-card-back-0')), findsOneWidget);
     expect(find.text('Card of the day'), findsNothing);
@@ -102,30 +104,21 @@ void main() {
     expect(find.text('Rules'), findsNothing);
   });
 
-  testWidgets('shows demo horoscope and date note', (tester) async {
+  testWidgets('shows a translation fallback note', (tester) async {
     final source = FakeHoroscopeSource(
       horoscope: Horoscope(
         sign: ZodiacSign.sagittarius,
         date: DateOnly(2026, 12, 11),
-        language: 'en',
-        prediction: 'Demo prediction',
-        theme: 'career',
-        rating: 3,
-        luckyColor: 'Coral',
-        luckyNumber: 8,
-        compatibleSign: 'capricorn',
-        moonPhase: 'New moon',
-        moonPhaseEffect: 'Calm',
+        language: 'ru',
+        prediction: 'English prediction',
         fetchedAt: DateTime.utc(2026, 12, 11, 10),
-        isDemo: true,
         translationFallback: true,
       ),
     );
     await pumpEntertainment(tester, source: source);
 
-    expect(find.byKey(const Key('horoscope-demo-badge')), findsOneWidget);
-    expect(find.textContaining('Demo data'), findsOneWidget);
-    expect(find.textContaining('Translation may be incomplete'), findsOneWidget);
+    expect(find.byKey(const Key('horoscope-translation-note')), findsOneWidget);
+    expect(find.textContaining('English prediction'), findsOneWidget);
   });
 
   testWidgets('shows horoscope error and retries without blocking the rest', (
@@ -173,10 +166,7 @@ void main() {
     );
 
     expect(find.text('Десятка Жезлов'), findsOneWidget);
-    expect(
-      find.textContaining('завершение цикла'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('завершение цикла'), findsOneWidget);
   });
 
   testWidgets('does not overflow at narrow and wide sizes', (tester) async {
@@ -194,11 +184,7 @@ void main() {
     final repository = FakeEntertainmentRepository();
     final cache = FakeHoroscopeCache();
 
-    await pumpEntertainment(
-      tester,
-      repository: repository,
-      cache: cache,
-    );
+    await pumpEntertainment(tester, repository: repository, cache: cache);
     await tapVisible(tester, find.byKey(const Key('tarot-card-back-0')));
     await tapVisible(tester, find.byKey(const Key('dice-roll-button')));
 
@@ -209,11 +195,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
 
-    await pumpEntertainment(
-      tester,
-      repository: repository,
-      cache: cache,
-    );
+    await pumpEntertainment(tester, repository: repository, cache: cache);
 
     expect(find.text('Card of the day'), findsOneWidget);
     expect(

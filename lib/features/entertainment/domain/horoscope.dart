@@ -9,32 +9,18 @@ final class Horoscope {
     required this.date,
     required this.language,
     required this.prediction,
-    required this.theme,
-    required this.rating,
-    required this.luckyColor,
-    required this.luckyNumber,
-    required this.compatibleSign,
-    required this.moonPhase,
-    required this.moonPhaseEffect,
     required this.fetchedAt,
-    required this.isDemo,
     required this.translationFallback,
+    this.period = 'daily',
   });
 
   final ZodiacSign sign;
   final DateOnly date;
   final String language;
   final String prediction;
-  final String theme;
-  final int rating;
-  final String luckyColor;
-  final int luckyNumber;
-  final String compatibleSign;
-  final String moonPhase;
-  final String moonPhaseEffect;
   final DateTime fetchedAt;
-  final bool isDemo;
   final bool translationFallback;
+  final String period;
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
@@ -42,16 +28,9 @@ final class Horoscope {
       'date': date.iso,
       'language': language,
       'prediction': prediction,
-      'theme': theme,
-      'rating': rating,
-      'luckyColor': luckyColor,
-      'luckyNumber': luckyNumber,
-      'compatibleSign': compatibleSign,
-      'moonPhase': moonPhase,
-      'moonPhaseEffect': moonPhaseEffect,
       'fetchedAt': fetchedAt.toUtc().toIso8601String(),
-      'isDemo': isDemo,
       'translationFallback': translationFallback,
+      'period': period,
     };
   }
 
@@ -60,19 +39,12 @@ final class Horoscope {
     final date = json['date'];
     final language = json['language'];
     final prediction = json['prediction'];
-    final theme = json['theme'];
-    final rating = json['rating'];
-    final luckyColor = json['luckyColor'];
-    final luckyNumber = json['luckyNumber'];
-    final compatibleSign = json['compatibleSign'];
-    final moonPhase = json['moonPhase'];
-    final moonPhaseEffect = json['moonPhaseEffect'];
     final fetchedAt = json['fetchedAt'];
-    final isDemo = json['isDemo'];
     final translationFallback = json['translationFallback'];
+    final period = json['period'];
 
     final parsedSign = sign is String ? _signByName(sign) : null;
-    final parsedDate = date is String ? DateOnly.parse(date) : null;
+    final parsedDate = date is String ? DateOnly.tryParse(date) : null;
     final parsedFetchedAt = fetchedAt is String
         ? DateTime.tryParse(fetchedAt)
         : null;
@@ -81,15 +53,8 @@ final class Horoscope {
         parsedDate == null ||
         language is! String ||
         prediction is! String ||
-        theme is! String ||
-        rating is! int ||
-        luckyColor is! String ||
-        luckyNumber is! int ||
-        compatibleSign is! String ||
-        moonPhase is! String ||
-        moonPhaseEffect is! String ||
+        prediction.trim().isEmpty ||
         parsedFetchedAt == null ||
-        isDemo is! bool ||
         translationFallback is! bool) {
       throw const FormatException('Invalid horoscope');
     }
@@ -99,16 +64,9 @@ final class Horoscope {
       date: parsedDate,
       language: language,
       prediction: prediction,
-      theme: theme,
-      rating: rating,
-      luckyColor: luckyColor,
-      luckyNumber: luckyNumber,
-      compatibleSign: compatibleSign,
-      moonPhase: moonPhase,
-      moonPhaseEffect: moonPhaseEffect,
       fetchedAt: parsedFetchedAt.toUtc(),
-      isDemo: isDemo,
       translationFallback: translationFallback,
+      period: period is String && period.isNotEmpty ? period : 'daily',
     );
   }
 
@@ -128,16 +86,9 @@ final class Horoscope {
         other.date == date &&
         other.language == language &&
         other.prediction == prediction &&
-        other.theme == theme &&
-        other.rating == rating &&
-        other.luckyColor == luckyColor &&
-        other.luckyNumber == luckyNumber &&
-        other.compatibleSign == compatibleSign &&
-        other.moonPhase == moonPhase &&
-        other.moonPhaseEffect == moonPhaseEffect &&
         other.fetchedAt == fetchedAt &&
-        other.isDemo == isDemo &&
-        other.translationFallback == translationFallback;
+        other.translationFallback == translationFallback &&
+        other.period == period;
   }
 
   @override
@@ -146,15 +97,8 @@ final class Horoscope {
     date,
     language,
     prediction,
-    theme,
-    rating,
-    luckyColor,
-    luckyNumber,
-    compatibleSign,
-    moonPhase,
-    moonPhaseEffect,
     fetchedAt,
-    isDemo,
     translationFallback,
+    period,
   );
 }

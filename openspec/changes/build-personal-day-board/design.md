@@ -9,11 +9,13 @@ architecture, localization, routing, storage or networking yet.
 Constraints that shape the design:
 
 - Web is the primary target; data survives reload via browser-local storage.
-- Currents API and Vedika both allow browser CORS (verified with preflight
-  requests); both need keys supplied at build time.
+- Currents API allows browser CORS and needs a key supplied at build time.
+- FreeHoroscopeAPI needs no key, allows browser CORS and returns English text
+  only. A local Java backend adds Russian translation via LibreTranslate and
+  keeps the translation dependency out of the browser.
 - Currents free tier: 250 requests/day, 20 articles per request, 7-day window.
-- Vedika has no free production tier; the keyless sandbox ignores the requested
-  date and returns fixtures. Production calls cost about $0.02 each.
+- LibreTranslate is self-hosted locally (Python virtual environment, port 5001)
+  and downloads English ↔ Russian models on first start.
 - The project rules require layered features, bloc, `context.l10n`, sealed
   `AppFailure` with a l10n extension, and no cross-feature imports.
 - The only durable process artifacts required by the assignment are README,
@@ -34,15 +36,17 @@ Constraints that shape the design:
 
 **Non-Goals:**
 
-- No backend, accounts, cross-device sync or authentication.
+- No accounts, cross-device sync or authentication.
+- No production hosting for the horoscope service; the Java backend runs
+  locally next to the Flutter app and only fetches/translates the horoscope.
 - No recurring events, reminders, invitations or time-zone conversion for
   events.
 - No dark theme, custom tile ordering or drag-and-drop layout.
 - No deep-link routing; the dashboard is a single page with modal sheets and
   dialogs.
 - No CMS or generated news; the app never fabricates articles.
-- No AI-generated horoscope fallback; only Vedika output or an explicit demo
-  label.
+- No AI-generated horoscope fallback; only FreeHoroscopeAPI text, with the
+  English original shown and labeled when translation fails.
 
 ## Decisions
 
@@ -301,23 +305,27 @@ score = 40·match + 30·weight + direct + 20·recency
 Alternative: server-side personalization. Rejected: no backend and the
 assignment requires visible, explainable logic.
 
-### Vedika horoscope
+### FreeHoroscopeAPI horoscope with local translation
 
-- Endpoint `GET /v2/daily/horoscope/{sign}?date=today&lang=ru|en`, bearer key
-  from `--dart-define=VEDIKA_API_KEY`. Entertainment always uses today's local
-  date, independent of the calendar selection.
-- Cache key `sign|date|lang`; payloads are stored in a capped map (120 entries)
-  and reused. No automatic retries, so a paid call is never repeated by a
-  rebuild or animation. In-flight requests for the same key share one future.
-- With a key, production base URL; without one, the horoscope section shows a
-  setup message and makes no request (the Vedika sandbox does not send CORS
-  headers for browser calls). If a response is explicitly marked as a sample,
-  the demo badge is still shown.
-- Error mapping: 401 invalid key, 402 insufficient balance, 429/5xx/network →
-  the horoscope section shows an error and retry; tarot, dice and affirmation
-  remain usable.
-- Locale changes use a separate cache entry; translation fallback is surfaced
-  with a small note.
+- Source `GET https://freehoroscopeapi.com/api/v1/get-horoscope/daily?sign=leo`
+  returns `data.date`, `data.period`, `data.sign` and `data.horoscope` in
+  English. No key and no CORS problem.
+- A local Java 21 service (`server/`, port 8082) exposes
+  `GET /api/horoscope?sign=leo&lang=en|ru`. It fetches FreeHoroscopeAPI,
+  translates `en -> ru` through a local LibreTranslate instance (port 5001)
+  when `lang=ru`, and caches by `sign|language` for 6 hours.
+- If translation fails, the service returns the English text with
+  `translated: false` and `warning: translation_unavailable`; the client shows
+  the English text plus a localized note. A horoscope is never fabricated.
+- The client cache key remains `sign|date|lang`; payloads are stored in a capped
+  map and reused. In-flight requests for the same key share one future.
+- The tile always shows the required "Powered by FreeHoroscopeAPI" link to
+  `https://freehoroscopeapi.com/`.
+- Error mapping: backend unreachable/timeout/5xx → the horoscope section shows
+  an error and retry; tarot, dice and affirmation remain usable.
+- Locale changes use a separate cache entry and a separate backend request.
+- The Java service allows `Access-Control-Allow-Origin: *` for the local Flutter
+  web origin and validates the sign and language before calling upstream.
 
 ### Local entertainment
 
@@ -359,14 +367,17 @@ assignment requires visible, explainable logic.
 ### API keys and security
 
 - Keys come from `--dart-define`; no key, token or personal data is committed.
-- Missing keys do not crash the app: Currents shows a setup message, Vedika
-  falls back to the clearly labeled sandbox demo.
+- Missing services do not crash the app: Currents shows a setup message, and
+  the horoscope shows a localized backend hint while local entertainment stays
+  usable.
 - External article links open in a new tab with `noopener`; article text is
   rendered as plain text, never as HTML.
 - Birth date is personal data stored only in the browser; it is never logged or
-  sent anywhere except the zodiac sign to Vedika.
-- README documents how to obtain both keys, the free-tier limits and the fact
-  that client-side keys are visible in the browser.
+  sent anywhere except the zodiac sign to FreeHoroscopeAPI through the local
+  backend.
+- README documents how to obtain the Currents key, start the Java backend and
+  self-host LibreTranslate, plus the fact that client-side Currents keys are
+  visible in the browser.
 
 ### Testing strategy
 
@@ -403,10 +414,11 @@ assignment requires visible, explainable logic.
   behind the same repository interface.
 - **Currents free quota is small** → cache-first, two requests per refresh,
   no request per rebuild, explicit refresh, quota error with retry-after.
-- **Vedika sandbox ignores the selected date** → visible demo badge and note;
-  production key enables per-date horoscopes; demo is never presented as real.
-- **Vedika has no free production tier** → 14-day trial documented; horoscope
-  cache prevents duplicate charges; the rest of the app works without the key.
+- **FreeHoroscopeAPI returns English only** → the local Java service translates
+  via LibreTranslate and labels the English fallback when translation fails.
+- **The horoscope needs two local services** → README and a start script make
+  LibreTranslate and the backend one-command operations; the rest of the app
+  works without them.
 - **Ranking feels arbitrary** → every score component maps to a visible reason;
   the influence panel shows the same summary the algorithm uses; deterministic
   tests pin the behavior.

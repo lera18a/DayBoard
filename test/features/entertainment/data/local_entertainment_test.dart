@@ -30,15 +30,7 @@ void main() {
     date: date,
     language: 'ru',
     prediction: 'Prediction',
-    theme: 'career',
-    rating: 4,
-    luckyColor: 'Gold',
-    luckyNumber: 7,
-    compatibleSign: 'leo',
-    moonPhase: 'New moon',
-    moonPhaseEffect: 'Calm',
     fetchedAt: DateTime.utc(2026, 12, 11, 10),
-    isDemo: false,
     translationFallback: false,
   );
 
@@ -137,7 +129,7 @@ void main() {
       final cache = LocalHoroscopeCache(
         VersionedDocumentStore(
           InMemoryKeyValueStore(<String, String>{
-            'horoscope-cache': 'not json',
+            'horoscope-cache-v2': 'not json',
           }),
         ),
       );
